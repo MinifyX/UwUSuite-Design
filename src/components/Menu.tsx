@@ -56,7 +56,8 @@ export interface MenuProps {
 
 /**
  * A small popup list of actions. Closes on selection, Escape and clicks outside. Long menus scroll
- * (at most 520 px or three quarters of the window high).
+ * (at most 520 px or three quarters of the window high), and one with no room on its side opens to
+ * the other.
  */
 export function Menu({
   trigger,
@@ -107,6 +108,28 @@ export function Menu({
     };
   }, [open]);
 
+  // Opens to the other side where this one has no room, e.g. on the last card of a list.
+  // CSS anchor positioning would do this, but not yet in every webview the apps run in.
+  const [place, setPlace] = useState<{ flipped: boolean; maxHeight?: number }>({ flipped: false });
+  useLayoutEffect(() => {
+    if (!open || !list.current || !root.current) return setPlace({ flipped: false });
+    // What cuts the menu off: the nearest scrolling box (a bar may lie over the window's edge).
+    let box = root.current.parentElement;
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+    const edge = box?.getBoundingClientRect();
+    const trigger = root.current.getBoundingClientRect();
+    const below = Math.min(edge?.bottom ?? Infinity, window.innerHeight) - trigger.bottom;
+    const above = trigger.top - Math.max(edge?.top ?? 0, 0);
+    const [room, other] = side === "above" ? [above, below] : [below, above];
+    // offsetHeight, not the rect: the pop-in animation scales the box. 14 = the gap and a margin.
+    const needed = list.current.offsetHeight + 14;
+    const flipped = needed > room && other > room;
+    const fits = Math.max(room, other) - 14;
+    // No room on either side: the bigger one, and the menu scrolls inside it.
+    setPlace({ flipped, maxHeight: needed - 14 > fits ? Math.max(fits, 120) : undefined });
+  }, [open, side]);
+  const opensAbove = (side === "above") !== place.flipped;
+
   const moveFocus = (key: string) => {
     const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>("[role=menuitem]:not(:disabled)") ?? [])];
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
@@ -136,9 +159,10 @@ export function Menu({
             // Tab leaves the menu: it closes, and Tab carries on from the button that opened it.
             if (event.key === "Tab") closeToTrigger();
           }}
+          style={{ maxHeight: place.maxHeight }}
           className={clsx(
             "absolute z-[var(--uwu-z-menu)] flex max-h-[min(75vh,520px)] w-max max-w-[min(360px,calc(100vw-48px))] min-w-[200px] animate-pop flex-col overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float",
-            side === "above" ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
+            opensAbove ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
             align === "end" ? "right-0" : "left-0",
           )}
         >
