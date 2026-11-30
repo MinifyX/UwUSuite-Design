@@ -216,6 +216,26 @@ describe("Menu", () => {
     expect(onSelect).toHaveBeenCalledOnce();
     expect(screen.queryByRole("menu")).toBeNull();
   });
+  it("opens upwards when there is no room below", () => {
+    const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(300);
+    const rect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({ top: window.innerHeight - 60, bottom: window.innerHeight - 30 } as DOMRect);
+    render(
+      <Menu
+        trigger={({ toggle, ...props }) => (
+          <button type="button" onClick={toggle} {...props}>
+            Mehr
+          </button>
+        )}
+        items={[{ label: "Archivieren", onSelect: () => {} }]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mehr" }));
+    expect(screen.getByRole("menu").className).toContain("bottom-[calc(100%+6px)]");
+    height.mockRestore();
+    rect.mockRestore();
+  });
   it("moves with Home/End, closes on Tab and gives focus back to its button", () => {
     render(
       <Menu

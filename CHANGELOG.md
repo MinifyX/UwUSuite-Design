@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.18.1
+
+- **`Menu`**: opens to the other side when its own has no room (the nearest scrolling box or the
+  window ends there) and the other has more. With too little room on both sides it takes the bigger one and scrolls. Before, a long menu low on the page was cut off.
+
 ## 1.18.0
 
 Two components that the server web UIs each built for themselves. Apps need no changes.
