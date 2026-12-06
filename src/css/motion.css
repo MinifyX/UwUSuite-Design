@@ -75,6 +75,21 @@
   }
 }
 
+/* UploadButton: the done check lands with a little overshoot. */
+@keyframes uwu-upload-check {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.25) rotate(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @keyframes uwu-spin {
   to {
     transform: rotate(360deg);
@@ -158,6 +173,10 @@
     animation: uwu-slide-up var(--uwu-duration-enter) var(--uwu-ease-out) backwards;
     animation-delay: calc(var(--uwu-i, 0) * var(--uwu-stagger-step));
     animation-delay: calc(min(sibling-index() - 1, 8) * var(--uwu-stagger-step));
+  }
+
+  :root:not([data-motion="reduced"]) .uwu-upload-check {
+    animation: uwu-upload-check var(--uwu-duration-reveal) var(--uwu-ease-spring) backwards;
   }
 
   :root:not([data-motion="reduced"]) .uwu-nav-indicator[data-ready] {

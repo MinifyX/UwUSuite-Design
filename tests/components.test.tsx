@@ -12,6 +12,7 @@ import { Menu } from "../src/components/Menu";
 import { Badge } from "../src/components/Pill";
 import { ProgressBar } from "../src/components/ProgressBar";
 import { ResizeHandle } from "../src/components/ResizeHandle";
+import { UploadButton } from "../src/components/UploadButton";
 import { Segmented } from "../src/components/Segmented";
 import { Section } from "../src/components/Section";
 import { Switch, Toggle } from "../src/components/Switch";
@@ -439,6 +440,54 @@ describe("ProgressBar", () => {
     expect(fill.style.width).toBe("95%");
     rerender(<ProgressBar share={0.001} kind="usage" />);
     expect(fill.style.width).toBe("2%");
+  });
+});
+
+describe("UploadButton", () => {
+  const file = new File(["x"], "bericht.pdf", { type: "application/pdf" });
+  const drop = (types: string[], files: File[]) => ({ dataTransfer: { types, files, dropEffect: "none" } });
+
+  it("takes a dropped file, swells while it hovers and ignores drags without files", () => {
+    const onFiles = vi.fn();
+    render(<UploadButton onFiles={onFiles} />);
+    const button = screen.getByRole("button", { name: "Datei ablegen oder wählen" });
+    fireEvent.dragEnter(button, drop(["text/plain"], []));
+    expect(button.dataset.over).toBeUndefined();
+    fireEvent.dragEnter(button, drop(["Files"], [file]));
+    expect(button.dataset.over).toBe("true");
+    expect(button.textContent).toContain("Loslassen zum Hochladen");
+    fireEvent.drop(button, drop(["Files"], [file, file]));
+    expect(onFiles).toHaveBeenCalledWith([file]); // single unless multiple
+    expect(button.dataset.over).toBeUndefined();
+  });
+
+  it("shows progress while uploading, refuses drops then, and announces done", () => {
+    const onFiles = vi.fn();
+    const { rerender } = render(
+      <UploadButton onFiles={onFiles} status="uploading" progress={0.42} fileName="bericht.pdf" />,
+    );
+    const button = screen.getByRole("button", { name: /bericht\.pdf/ });
+    expect(button.textContent).toContain("42\u00a0%");
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByRole("progressbar", { name: "bericht.pdf" }).getAttribute("value")).toBe("42");
+    expect(screen.getByRole("status").textContent).toBe("bericht.pdf wird hochgeladen");
+    fireEvent.drop(button, drop(["Files"], [file]));
+    expect(onFiles).not.toHaveBeenCalled();
+    rerender(<UploadButton onFiles={onFiles} status="done" fileName="bericht.pdf" />);
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    expect(screen.getByRole("status").textContent).toBe("bericht.pdf: Hochgeladen");
+    expect(button.className).toContain("bg-pink-solid");
+  });
+
+  it("opens the picker on click and hands over the picked files", () => {
+    const onFiles = vi.fn();
+    const { container } = render(<UploadButton onFiles={onFiles} multiple />);
+    const input = container.querySelector("input[type=file]") as HTMLInputElement;
+    const click = vi.spyOn(input, "click");
+    fireEvent.click(screen.getByRole("button"));
+    expect(click).toHaveBeenCalled();
+    fireEvent.change(input, { target: { files: [file, file] } });
+    expect(onFiles).toHaveBeenCalledWith([file, file]);
   });
 });
 
