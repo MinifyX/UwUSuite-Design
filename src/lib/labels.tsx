@@ -31,6 +31,12 @@ export interface Labels {
   noResults: string;
   resultCount: string;
   commandHints: string;
+  /** UploadButton: idle, a file hovering, the start ("{name}"), done, failed. */
+  uploadIdle: string;
+  uploadRelease: string;
+  uploadStarted: string;
+  uploadDone: string;
+  uploadFailed: string;
 }
 
 export const LABELS_DE: Labels = {
@@ -57,6 +63,11 @@ export const LABELS_DE: Labels = {
   noResults: "Keine Treffer",
   resultCount: "Treffer: {count}",
   commandHints: "↑ ↓ wählen · Enter ausführen · Esc schließen",
+  uploadIdle: "Datei ablegen oder wählen",
+  uploadRelease: "Loslassen zum Hochladen",
+  uploadStarted: "{name} wird hochgeladen",
+  uploadDone: "Hochgeladen",
+  uploadFailed: "Hochladen fehlgeschlagen",
 };
 
 export const LABELS_EN: Labels = {
@@ -83,6 +94,11 @@ export const LABELS_EN: Labels = {
   noResults: "No results",
   resultCount: "Results: {count}",
   commandHints: "↑ ↓ choose · Enter run · Esc close",
+  uploadIdle: "Drop a file or choose one",
+  uploadRelease: "Release to upload",
+  uploadStarted: "Uploading {name}",
+  uploadDone: "Uploaded",
+  uploadFailed: "Upload failed",
 };
 
 const LabelsContext = createContext<Labels>(LABELS_DE);

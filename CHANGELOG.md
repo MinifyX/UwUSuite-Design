@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.19.0
+
+- **`UploadButton`** (new): a pill that takes files by drop or by click. It swells while a file
+  hovers, fills with the file name and percent while the app uploads, and turns into the accent
+  colour with a check that pops in when done; `error` shows the reason and a click picks again.
+  The app keeps the upload and sets `status`, `progress` and `fileName`. Screen readers get a
+  native `<progress>` and a polite status line. Without motion the states only change colour.
+- **`UwuLabels`**: `uploadIdle`, `uploadRelease`, `uploadStarted`, `uploadDone`, `uploadFailed`.
+
 ## 1.18.1
 
 - **`Menu`**: opens to the other side when its own has no room (the nearest scrolling box or the

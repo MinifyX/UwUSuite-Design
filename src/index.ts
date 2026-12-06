@@ -34,6 +34,8 @@ export type { CountUpProps } from "./components/CountUp.js";
 export { NavIndicator } from "./components/NavIndicator.js";
 export type { NavIndicatorProps } from "./components/NavIndicator.js";
 export type { ProgressBarProps } from "./components/ProgressBar.js";
+export { UploadButton } from "./components/UploadButton.js";
+export type { UploadButtonProps, UploadStatus } from "./components/UploadButton.js";
 export { ResizeHandle, keyedWidth } from "./components/ResizeHandle.js";
 export type { ResizeHandleProps } from "./components/ResizeHandle.js";
 export { StatusDot, StatusLine } from "./components/Status.js";

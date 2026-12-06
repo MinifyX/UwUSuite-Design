@@ -34,6 +34,8 @@ import {
   Toaster,
   Toggle,
   Tooltip,
+  UploadButton,
+  type UploadStatus,
   useTabsId,
 } from "../../src";
 import { Panel, Rules, Section, Sub } from "./ui";
@@ -281,6 +283,12 @@ export function Components() {
           </Card>
         </div>
       </Sub>
+      <Sub title="Hochladen">
+        <Panel className="flex flex-wrap items-center gap-4">
+          <UploadDemo />
+          <UploadButton status="error" error="Zu groß (max. 25 MB)" onFiles={() => {}} />
+        </Panel>
+      </Sub>
       <Sub title="Bewegung">
         <MotionDemo />
       </Sub>
@@ -516,4 +524,28 @@ function MotionDemo() {
       </div>
     </div>
   );
+}
+
+/** Pretends to upload whatever is dropped: 2 s of progress, then done; a click picks again. */
+function UploadDemo() {
+  const [status, setStatus] = useState<UploadStatus>("idle");
+  const [progress, setProgress] = useState(0);
+  const [name, setName] = useState("");
+  const timer = useRef<number>(undefined);
+  const start = (files: File[]) => {
+    window.clearInterval(timer.current);
+    setName(files[0]!.name);
+    setProgress(0);
+    setStatus("uploading");
+    let p = 0;
+    timer.current = window.setInterval(() => {
+      p = Math.min(1, p + 0.1);
+      setProgress(p);
+      if (p >= 1) {
+        window.clearInterval(timer.current);
+        setStatus("done");
+      }
+    }, 200);
+  };
+  return <UploadButton status={status} progress={progress} fileName={name} onFiles={start} />;
 }
