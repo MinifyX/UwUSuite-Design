@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.1
+
+- **`Menu`**: is fixed to the window now, so a scrolling sidebar or list no longer cuts it off (a
+  menu at the right edge of a narrow sidebar lost the start of every line). It stays inside the
+  window: it opens to the other side where its own has no room and moves sideways off the window's
+  edge. It closes when the page behind it scrolls or the window changes size. Apps need no changes.
+
 ## 1.19.0
 
 - **`UploadButton`** (new): a pill that takes files by drop or by click. It swells while a file

@@ -55,9 +55,9 @@ export interface MenuProps {
 }
 
 /**
- * A small popup list of actions. Closes on selection, Escape and clicks outside. Long menus scroll
- * (at most 520 px or three quarters of the window high), and one with no room on its side opens to
- * the other.
+ * A small popup list of actions. Closes on selection, Escape, clicks outside and scrolling. Long
+ * menus scroll (at most 520 px or three quarters of the window high); the menu always stays inside
+ * the window, also from a narrow, scrolling sidebar.
  */
 export function Menu({
   trigger,
@@ -108,26 +108,53 @@ export function Menu({
     };
   }, [open]);
 
-  // Opens to the other side where this one has no room, e.g. on the last card of a list.
-  // CSS anchor positioning would do this, but not yet in every webview the apps run in.
-  const [place, setPlace] = useState<{ flipped: boolean; maxHeight?: number }>({ flipped: false });
+  // The menu is fixed to the window, so a scrolling sidebar or card list does not cut it off, and
+  // it stays inside the window: it opens to the other side where its own has no room and moves
+  // sideways off the window's edge. CSS anchor positioning would do this, but not yet in every
+  // webview the apps run in.
+  const probe = useRef<HTMLSpanElement>(null);
+  const [place, setPlace] = useState<{
+    flipped: boolean;
+    left?: number;
+    top?: number;
+    maxHeight?: number;
+  }>({ flipped: false });
   useLayoutEffect(() => {
     if (!open || !list.current || !root.current) return setPlace({ flipped: false });
-    // What cuts the menu off: the nearest scrolling box (a bar may lie over the window's edge).
-    let box = root.current.parentElement;
-    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
-    const edge = box?.getBoundingClientRect();
     const trigger = root.current.getBoundingClientRect();
-    const below = Math.min(edge?.bottom ?? Infinity, window.innerHeight) - trigger.bottom;
-    const above = trigger.top - Math.max(edge?.top ?? 0, 0);
+    // Where "fixed" starts: the window, or a transformed ancestor (a dialog popping in).
+    const origin = probe.current?.getBoundingClientRect() ?? { left: 0, top: 0 };
+    const below = window.innerHeight - trigger.bottom;
+    const above = trigger.top;
     const [room, other] = side === "above" ? [above, below] : [below, above];
     // offsetHeight, not the rect: the pop-in animation scales the box. 14 = the gap and a margin.
     const needed = list.current.offsetHeight + 14;
     const flipped = needed > room && other > room;
     const fits = Math.max(room, other) - 14;
     // No room on either side: the bigger one, and the menu scrolls inside it.
-    setPlace({ flipped, maxHeight: needed - 14 > fits ? Math.max(fits, 120) : undefined });
-  }, [open, side]);
+    const maxHeight = needed - 14 > fits ? Math.max(fits, 120) : undefined;
+    const height = maxHeight ?? needed - 14;
+    const width = list.current.offsetWidth;
+    const upwards = (side === "above") !== flipped;
+    const top = upwards ? trigger.top - 6 - height : trigger.bottom + 6;
+    const wanted = align === "end" ? trigger.right - width : trigger.left;
+    const left = Math.max(8, Math.min(wanted, window.innerWidth - width - 8));
+    setPlace({ flipped, maxHeight, left: left - origin.left, top: top - origin.top });
+  }, [open, side, align]);
+  // A fixed menu would stay behind when what it belongs to scrolls away or the window changes size.
+  useEffect(() => {
+    if (!open) return;
+    const onScroll = (event: Event) => {
+      if (!list.current?.contains(event.target as Node)) closeRef.current();
+    };
+    const onResize = () => closeRef.current();
+    document.addEventListener("scroll", onScroll, true);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("scroll", onScroll, true);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
   const opensAbove = (side === "above") !== place.flipped;
 
   const moveFocus = (key: string) => {
@@ -139,6 +166,7 @@ export function Menu({
 
   return (
     <div ref={root} className={clsx("relative inline-flex", className)}>
+      {open && <span ref={probe} aria-hidden className="pointer-events-none fixed top-0 left-0 size-0" />}
       {trigger({
         open,
         toggle: () => setOpen(!open),
@@ -159,11 +187,12 @@ export function Menu({
             // Tab leaves the menu: it closes, and Tab carries on from the button that opened it.
             if (event.key === "Tab") closeToTrigger();
           }}
-          style={{ maxHeight: place.maxHeight }}
+          data-side={opensAbove ? "above" : "below"}
+          style={{ maxHeight: place.maxHeight, left: place.left, top: place.top }}
           className={clsx(
-            "absolute z-[var(--uwu-z-menu)] flex max-h-[min(75vh,520px)] w-max max-w-[min(360px,calc(100vw-48px))] min-w-[200px] animate-pop flex-col overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float",
-            opensAbove ? "bottom-[calc(100%+6px)]" : "top-[calc(100%+6px)]",
-            align === "end" ? "right-0" : "left-0",
+            "fixed z-[var(--uwu-z-menu)] flex max-h-[min(75vh,520px)] w-max max-w-[min(360px,calc(100vw-48px))] min-w-[200px] animate-pop flex-col overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float",
+            place.top === undefined && "invisible",
+            opensAbove ? "origin-bottom" : "origin-top",
           )}
         >
           {sections(items).map((section, sectionIndex) =>
