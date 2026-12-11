@@ -233,8 +233,37 @@ describe("Menu", () => {
       />,
     );
     fireEvent.click(screen.getByRole("button", { name: "Mehr" }));
-    expect(screen.getByRole("menu").className).toContain("bottom-[calc(100%+6px)]");
+    expect(screen.getByRole("menu").dataset.side).toBe("above");
     height.mockRestore();
+    rect.mockRestore();
+  });
+  it("stays inside the window when its button sits at the left edge", () => {
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(280);
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
+      this: HTMLElement,
+    ) {
+      // The probe marks where "fixed" starts: the window's corner here.
+      if (this.tagName === "SPAN") return { left: 0, top: 0 } as DOMRect;
+      return { left: 100, right: 130, top: 40, bottom: 70 } as DOMRect;
+    });
+    render(
+      <Menu
+        align="end"
+        trigger={({ toggle, ...props }) => (
+          <button type="button" onClick={toggle} {...props}>
+            Mehr
+          </button>
+        )}
+        items={[{ label: "Aus „Alle Postfächer“ ausblenden", onSelect: () => {} }]}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Mehr" }));
+    const menu = screen.getByRole("menu");
+    expect(menu.style.left).toBe("8px");
+    expect(menu.style.top).toBe("76px");
+    fireEvent.scroll(document);
+    expect(screen.queryByRole("menu")).toBeNull();
+    width.mockRestore();
     rect.mockRestore();
   });
   it("moves with Home/End, closes on Tab and gives focus back to its button", () => {
