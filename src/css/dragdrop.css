@@ -1,0 +1,214 @@
+/*
+ * Drag and drop (src/lib/dragDrop.ts, docs/motion.md): the card that follows the pointer, drop
+ * targets lighting up, the landing bounce. Static by default; every movement only runs under
+ * no-preference and without data-motion="reduced", where the result is just there.
+ */
+
+/* The ghost: a zero-size anchor at the pointer, moved through custom properties (CSP-safe). */
+.uwu-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--uwu-z-tooltip);
+  pointer-events: none;
+  transform: translate(var(--uwu-drag-x, -999px), var(--uwu-drag-y, -999px));
+}
+
+.uwu-drag-ghost[data-hidden] {
+  visibility: hidden;
+}
+
+/* The stack floats just above and right of the pointer, so the row under it stays readable,
+   tilted like a card picked up. */
+.uwu-drag-stack {
+  position: absolute;
+  bottom: 12px;
+  left: 10px;
+  width: 248px;
+  transform: rotate(var(--uwu-drag-tilt, -2deg));
+  transform-origin: -10px calc(100% + 12px);
+}
+
+.uwu-drag-card {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: var(--uwu-space-3) var(--uwu-space-4) var(--uwu-space-3) var(--uwu-space-4);
+  border: 1px solid var(--uwu-border);
+  border-radius: var(--uwu-radius-card);
+  background: var(--uwu-surface);
+  box-shadow: var(--uwu-shadow-drag);
+  color: var(--uwu-ink);
+  font-family: var(--uwu-font);
+}
+
+/* A pink edge on the front card, like the selected row it came from. */
+.uwu-drag-card::before {
+  content: "";
+  position: absolute;
+  top: var(--uwu-space-3);
+  bottom: var(--uwu-space-3);
+  left: 0;
+  width: 3px;
+  border-radius: 0 var(--uwu-radius-pill) var(--uwu-radius-pill) 0;
+  background: var(--uwu-pink-solid);
+}
+
+.uwu-drag-title,
+.uwu-drag-detail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.uwu-drag-title {
+  font-size: var(--uwu-text-body);
+  font-weight: 650;
+  line-height: var(--uwu-leading-tight);
+}
+
+.uwu-drag-detail {
+  color: var(--uwu-muted);
+  font-size: var(--uwu-text-meta);
+  line-height: var(--uwu-leading-tight);
+}
+
+/* The cards behind the first one: blank, fanned out a little. */
+.uwu-drag-card[data-back] {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--uwu-elevated);
+  transform: translate(6px, 5px) rotate(3.5deg);
+}
+
+.uwu-drag-card[data-back]::before {
+  content: none;
+}
+
+.uwu-drag-card[data-back="2"] {
+  z-index: -2;
+  transform: translate(-5px, 8px) rotate(-3deg);
+}
+
+.uwu-drag-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--uwu-radius-pill);
+  background: var(--uwu-pink-solid);
+  box-shadow: 0 0 0 2px var(--uwu-surface);
+  color: var(--uwu-on-pink);
+  font-family: var(--uwu-font);
+  font-size: var(--uwu-text-meta);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* What a drag offers to the OS: one transparent pixel, the ghost above draws the rest. */
+.uwu-drag-blank {
+  position: fixed;
+  top: -10px;
+  left: -10px;
+  width: 1px;
+  height: 1px;
+}
+
+/* Drop targets. Unlayered, so it beats the row's own bg-* and hover utilities while dragging. */
+[data-uwu-drop="over"] {
+  background-color: var(--uwu-pink-tint-strong);
+  box-shadow: inset 0 0 0 2px var(--uwu-pink-solid);
+  color: var(--uwu-pink-ink);
+}
+
+/* Can't take this drag: same folder, read-only share, an account root. The OS shows not-allowed. */
+[data-uwu-drop="blocked"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@keyframes uwu-drag-lift {
+  from {
+    opacity: 0.4;
+    transform: scale(0.92) rotate(0deg);
+  }
+}
+
+/* The target takes a breath when the card comes over it. */
+@keyframes uwu-drop-in {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 0 0 2px var(--uwu-pink-solid),
+      0 0 0 6px var(--uwu-pink-tint);
+  }
+  45% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 0 0 2px var(--uwu-pink-solid),
+      0 0 0 0 var(--uwu-pink-tint);
+  }
+}
+
+/* The folder that took the mail bounces once. */
+@keyframes uwu-drop-land {
+  0% {
+    transform: scale(1);
+    background-color: var(--uwu-pink-tint-strong);
+  }
+  35% {
+    transform: scale(1.045);
+  }
+  65% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes uwu-count-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  55% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .uwu-drag-stack {
+    transition: transform var(--uwu-duration-fast) var(--uwu-ease-out);
+    animation: uwu-drag-lift var(--uwu-duration-enter) var(--uwu-ease-pop) backwards;
+  }
+
+  :root:not([data-motion="reduced"]) [data-uwu-drop] {
+    transition:
+      background-color var(--uwu-duration-fast) var(--uwu-ease-out),
+      opacity var(--uwu-duration-base) var(--uwu-ease-out);
+  }
+
+  :root:not([data-motion="reduced"]) [data-uwu-drop="over"] {
+    animation: uwu-drop-in 360ms var(--uwu-ease-out);
+  }
+
+  :root:not([data-motion="reduced"]) [data-uwu-landed] {
+    animation: uwu-drop-land 520ms var(--uwu-ease-out);
+  }
+
+  :root:not([data-motion="reduced"]) [data-uwu-landed] .uwu-badge {
+    animation: uwu-count-pop 420ms var(--uwu-ease-spring) 160ms;
+  }
+}

@@ -53,14 +53,17 @@ describe("motion", () => {
     expect(pill.hasAttribute("data-on")).toBe(false);
   });
 
-  it("keeps every new animation and transition behind no-preference and data-motion", () => {
-    const css = readFileSync(join(ROOT, "src/css/motion.css"), "utf8");
-    const gate = css.indexOf("@media (prefers-reduced-motion: no-preference)");
-    expect(gate).toBeGreaterThan(0);
-    expect(css.slice(0, gate).replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\b(animation|transition)\s*:/);
-    for (const [, selector] of css.slice(gate).matchAll(/([^{}]+)\{[^{}]*\b(?:animation|transition)\s*:/g))
-      expect(selector).toContain(':root:not([data-motion="reduced"])');
-  });
+  it.each(["motion.css", "dragdrop.css"])(
+    "keeps every animation and transition in %s behind no-preference and data-motion",
+    (file) => {
+      const css = readFileSync(join(ROOT, "src/css", file), "utf8");
+      const gate = css.indexOf("@media (prefers-reduced-motion: no-preference)");
+      expect(gate).toBeGreaterThan(0);
+      expect(css.slice(0, gate).replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/\b(animation|transition)\s*:/);
+      for (const [, selector] of css.slice(gate).matchAll(/([^{}]+)\{[^{}]*\b(?:animation|transition)\s*:/g))
+        expect(selector).toContain(':root:not([data-motion="reduced"])');
+    },
+  );
 });
 
 function Nav({ active }: { active: string }) {

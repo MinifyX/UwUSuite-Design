@@ -45,6 +45,21 @@ under reduced motion and never delay input.
 | Page change       | Give the element that changes per page `key={route}` and `className="uwu-page"` (fade); put `uwu-stagger` on a grid or list so its children come in one after the other.                                                                                                                     | Main content area. Not lists that page or scroll.                        |
 | Sliding pill      | Put `<NavIndicator />` inside the nav. It finds the row with `aria-current` or `aria-selected="true"`, draws the active background as one pill and slides it. The rows' own active background goes transparent while it is there; text colour, weight and high-contrast outline stay theirs. | Sidebars, rails, header navs, segmented tabs.                            |
 
+## Drag and drop
+
+`src/lib/dragDrop.ts` with `dragdrop.css`. The row calls `startDrag(event, { data, cards, count })`
+in `onDragStart`; a target spreads `useDropTarget({ accepts, onDrop, onSpringOpen }).props`.
+
+- The ghost: the front card shows title and detail (sender, subject), up to two blank cards fan
+  out behind it, a badge counts more than one. It floats above-right of the pointer so the row
+  under it stays readable, rests at −2° and swings up to ±9° with the movement.
+- Targets: `data-uwu-drop` is `ready`, `over` (pink tint, `--uwu-pink-solid` ring, a short breath)
+  or `blocked` (dimmed; the OS shows not-allowed). Collapsed folders open after 600 ms.
+- Drop: the card flies (360 ms) into the target, the target bounces (`data-uwu-landed`) and its
+  `Badge` pops; the list closes the gap with `useFlip` (280 ms).
+- The drop's data is kept in the module, never read back from the DataTransfer.
+- Reduced motion: no tilt, no flight, no bounce; the card follows the pointer and is gone on drop.
+
 ## Reduced motion
 
 Darstellung → Animationen: System · An · Aus resolves against

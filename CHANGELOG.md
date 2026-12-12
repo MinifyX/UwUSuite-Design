@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.21.0
+
+Drag and drop, first for moving mail into folders in UwUMail (webmail and app).
+
+- **`startDrag`**, **`useDropTarget`** (new, `src/lib/dragDrop.ts`): the browser's drag runs
+  underneath, but the card is ours: sender and subject on a card that follows the pointer and tilts
+  with the movement; with several rows two more cards fan out behind it and a pink badge counts
+  them. Targets light up pink (`data-uwu-drop="over"`, a short breath on entering), targets that
+  can't take the drag are dimmed (`"blocked"`). On drop the card flies into the target, which
+  bounces once and pops its `Badge`. What a drop carries stays in the package, never in the
+  DataTransfer, so drags from other apps or pages move nothing. `onSpringOpen` opens a collapsed
+  folder after 600 ms.
+- **`useDragAutoScroll`**: a list (the folder tree) scrolls while a drag rests near its edge.
+- **`useFlip`**: rows glide to their new places when rows leave or come (`data-uwu-flip`).
+- **`dragdrop.css`** (in `tailwind.css` and `plain.css`), token **`--uwu-shadow-drag`**
+  (`shadow-drag`). `Badge` carries the class `uwu-badge`.
+- All movement only under `prefers-reduced-motion: no-preference` and without
+  `data-motion="reduced"`; otherwise the result is just there.
+- Styleguide: new section „Ziehen & Ablegen“ with a working demo.
+
 ## 1.20.0
 
 Fixes from the UwUMail UI check, for every app.
