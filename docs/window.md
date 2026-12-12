@@ -29,7 +29,7 @@ From UwUMirror:
 
 - **Bar:** 38 px (`--uwu-titlebar-height`), `surface` with a hairline below,
   14 px left padding.
-- **Brand:** Nyu at about 22 px, then the wordmark. Both are drag regions.
+- **Brand:** the wordmark with the app icon's symbol (no Nyu since 2.0). It is a drag region.
 - **Middle:** optional tabs or a search field. These are not drag regions.
 - **Actions:** 30 px round buttons, 18 px icons, `muted` that turns `ink` on
   hover.
