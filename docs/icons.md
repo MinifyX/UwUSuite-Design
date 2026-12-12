@@ -124,6 +124,10 @@ spam filter).
 Carriers get no own icon; their name stands next to it. Close neighbours: a retry is `refresh`, uploading a file into
 something is `import` or `addImage`, a failed check is `error`.
 
+Devices and places (2.1): `tablet`, `laptop`, `cast` (Miracast, Chromecast), `shareScreen` (send
+this screen), `wired` (a cable, adb over USB), `music`, `videos`, `removable` (a USB stick or SD
+card), `gridView` and `listView`. A phone is `device`; `phone` is the telephone handset.
+
 `secret` (the round key) is a password or a secret value. A key that is a
 file or a format, like an SSH key, is `sshKey`.
 

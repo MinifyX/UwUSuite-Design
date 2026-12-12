@@ -1,14 +1,14 @@
 import { clsx } from "clsx";
 import type { KeyboardEvent, ReactNode } from "react";
 
-export interface SegmentedOption<T extends string> {
+export interface SegmentedOption<T extends string | number> {
   value: T;
   label: ReactNode;
   /** This one choice can't be picked right now (the others still can). */
   disabled?: boolean;
 }
 
-export interface SegmentedProps<T extends string> {
+export interface SegmentedProps<T extends string | number> {
   value: T;
   onChange: (value: T) => void;
   options: SegmentedOption<T>[];
@@ -21,8 +21,8 @@ export interface SegmentedProps<T extends string> {
   className?: string;
 }
 
-/** Two to four choices of which exactly one is on, e.g. System · Hell · Dunkel. */
-export function Segmented<T extends string>({
+/** Two to four choices of which exactly one is on, e.g. System · Hell · Dunkel, or 30 · 60 fps. */
+export function Segmented<T extends string | number>({
   value,
   onChange,
   options,
@@ -77,7 +77,7 @@ export function Segmented<T extends string>({
         const off = !usable(option);
         return (
           <button
-            key={option.value}
+            key={String(option.value)}
             type="button"
             role="radio"
             aria-checked={checked}

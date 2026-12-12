@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.1.0
+
+What the app audit found built twice or more across the apps, now in the package.
+
+- **Nyu at run time:** `loadNyuPoses(folder, { app })` reads the poses from a served folder with
+  the Nyu repo's `uwu.json`. For builds that can't reach the private package (the UwUMail server's
+  public source): without the folder there is simply no Nyu. `setNyuPoses(…, { missing: "none" })`
+  does the same by hand; a picture that fails to load counts as missing, never a broken image. Nyu
+  on screen updates when poses arrive later.
+- **Nyu:** the pose `ordner` for UwUFiles (`NYU_APP_POSES.UwUFiles`), the scenes `design` and
+  `assist` (UwUSSH onboarding).
+- **`Menu`:** `at={{ x, y }}` opens it at the pointer without a trigger (replaces five
+  `ContextMenu.tsx`), `checked` ticks, `shortcut` keys, `{ note }` lines.
+- **`Dialog`:** first focus skips `[data-secondary]` buttons (with only those, the dialog itself);
+  `padded`; `fixedHeight`.
+- **`PasswordInput`, `SecretField`, `SecretText`, `Fingerprint`** (with the OpenSSH `randomart`),
+  from UwULock and UwUSSH, as the 2.0 security patterns describe.
+- **`StatusPill`**; `Segmented` takes numbers; `ProgressBar` `share={null}` (unknown, striped) and
+  `striped`.
+- **Icons:** `tablet`, `laptop`, `cast`, `shareScreen`, `wired`, `music`, `videos`, `removable`,
+  `gridView`, `listView`.
+- **`startPointerDrag`, `edgeByHalf`:** drag with pointer events, for Tauri on Windows (from the
+  identical `dnd.ts` of UwURDP and UwUSSH).
+- **`@uwusuite/design/boot.js`** (and `bootFile()`): the boot script as a file for a strict CSP.
+
 ## 2.0.0
 
 Nyu is the chibi catgirl now. Breaking: the vector Nyu is no longer a UI part.

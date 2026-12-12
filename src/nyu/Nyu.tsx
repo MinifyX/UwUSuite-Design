@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import type { CSSProperties, ReactNode } from "react";
+import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Nyu, the chibi catgirl (2.0, docs/nyu.md). The painted poses are private and live in
@@ -8,10 +8,13 @@ import type { CSSProperties, ReactNode } from "react";
  *   import { UWU_POSEN } from "@minifyx/nyu/uwu";
  *   setNyuPoses(UWU_POSEN, { app: "brief" });
  *
+ * or, where the build can't reach the private package (a public server image), at run time from
+ * a folder the private build fills: `loadNyuPoses("/nyu/", { app: "brief" })`.
+ *
  * Never put the images themselves into this (public) package.
  */
 
-/** Every pose in the Nyu repo's assets/: twelve moods and nine with an app's prop. */
+/** Every pose in the Nyu repo's assets/: thirteen moods and ten with an app's prop. */
 export const NYU_POSES = [
   "froh",
   "jubelt",
@@ -35,6 +38,7 @@ export const NYU_POSES = [
   "monitor",
   "ausweis",
   "lampe",
+  "ordner",
 ] as const;
 export type NyuPose = (typeof NYU_POSES)[number];
 
@@ -49,6 +53,7 @@ export const NYU_APP_POSES = {
   UwURDP: "monitor",
   UwUAuth: "ausweis",
   UwUStatus: "lampe",
+  UwUFiles: "ordner",
 } as const satisfies Record<string, NyuPose>;
 
 /**
@@ -87,6 +92,8 @@ export const NYU_SCENES = {
   family: "app",
   letter: "app",
   noAccount: "app",
+  design: "glitzer",
+  assist: "zeigt",
   loadError: null,
 } as const satisfies Record<string, NyuPose | "app" | null>;
 export type NyuSceneName = keyof typeof NYU_SCENES;
@@ -96,28 +103,82 @@ export interface NyuPoseSource {
   /** The same pose at twice the size, for sharp screens. */
   src2x?: string;
   /** Size of `src` in px, so the layout doesn't jump while it loads. */
-  width: number;
-  height: number;
+  width?: number;
+  height?: number;
 }
 
-let poses: Partial<Record<NyuPose, NyuPoseSource>> = {};
-let appPose: NyuPose = "box";
+/**
+ * What a pose without a picture shows: `outline`, a labelled dashed box (the default: a missing
+ * setNyuPoses() is easy to spot), or `none`, nothing at all (a build without the private poses,
+ * such as a server built from its public source).
+ */
+export type NyuMissing = "outline" | "none";
+
+export interface NyuPoseOptions {
+  /** This app's prop pose, used by the scenes marked "app" (see NYU_APP_POSES). */
+  app?: NyuPose;
+  missing?: NyuMissing;
+}
+
+interface NyuState {
+  poses: Partial<Record<NyuPose, NyuPoseSource>>;
+  app: NyuPose;
+  missing: NyuMissing;
+}
+let state: NyuState = { poses: {}, app: "box", missing: "outline" };
+const listeners = new Set<() => void>();
+const subscribe = (fn: () => void) => (listeners.add(fn), () => void listeners.delete(fn));
+const snapshot = () => state;
+function update(next: Partial<NyuState>) {
+  state = { ...state, ...next };
+  listeners.forEach((fn) => fn());
+}
+
+const known = (name: string): name is NyuPose => (NYU_POSES as readonly string[]).includes(name);
 
 /**
- * Registers the poses (once, before the first render). `app` is this app's prop pose, used by
- * the scenes marked "app" (see NYU_APP_POSES). Unknown names are ignored.
+ * Registers the poses (once at start; later calls update every Nyu on screen). Unknown names are
+ * ignored.
  */
-export function setNyuPoses(map: Partial<Record<string, NyuPoseSource>>, { app }: { app?: NyuPose } = {}) {
-  poses = Object.fromEntries(
-    Object.entries(map).filter(([name]) => (NYU_POSES as readonly string[]).includes(name)),
-  ) as typeof poses;
-  if (app) appPose = app;
+export function setNyuPoses(map: Partial<Record<string, NyuPoseSource>>, { app, missing }: NyuPoseOptions = {}) {
+  update({
+    poses: Object.fromEntries(Object.entries(map).filter(([name]) => known(name))) as NyuState["poses"],
+    ...(app && { app }),
+    ...(missing && { missing }),
+  });
+}
+
+/**
+ * Loads the poses at run time from a folder that the private build fills with the Nyu repo's
+ * `assets/` (its `uwu.json` lists the poses and their sizes). Until it has loaded, and for good if
+ * the folder is missing or empty, poses without a picture show nothing (`missing: "none"`), so a
+ * public build never shows outlines or broken images. Resolves to whether poses were found.
+ */
+export async function loadNyuPoses(base: string, { app }: { app?: NyuPose } = {}): Promise<boolean> {
+  const root = base.endsWith("/") ? base : `${base}/`;
+  update({ missing: "none", ...(app && { app }) });
+  try {
+    const res = await fetch(`${root}uwu.json`);
+    if (!res.ok) return false;
+    const list = (await res.json()) as Record<string, { width?: number; height?: number }>;
+    const map: Record<string, NyuPoseSource> = {};
+    for (const [name, size] of Object.entries(list ?? {}))
+      if (known(name)) map[name] = { src: `${root}${name}.webp`, src2x: `${root}${name}@2x.webp`, ...size };
+    setNyuPoses(map);
+    return Object.keys(map).length > 0;
+  } catch {
+    return false;
+  }
 }
 
 /** The pose a scene shows in this app, or null for none. */
 export function scenePose(name: NyuSceneName): NyuPose | null {
   const pose = NYU_SCENES[name];
-  return pose === "app" ? appPose : pose;
+  return pose === "app" ? state.app : pose;
+}
+
+function useNyuState() {
+  return useSyncExternalStore(subscribe, snapshot, snapshot);
 }
 
 export interface NyuProps {
@@ -140,9 +201,13 @@ export interface NyuProps {
  * registered the poses she is a labelled placeholder, so a missing setNyuPoses() is visible.
  */
 export function Nyu({ pose, size, alt = "", motion = "none", className, style }: NyuProps) {
+  const { poses, missing } = useNyuState();
+  const [failed, setFailed] = useState<string | null>(null);
   const source = poses[pose];
   const classes = clsx("nyu", motion !== "none" && `nyu-${motion}`, className);
-  if (!source)
+  // A picture that doesn't load counts as missing, so a broken image never shows.
+  if (!source || failed === source.src) {
+    if (missing === "none") return null;
     return (
       <span
         role={alt ? "img" : undefined}
@@ -155,6 +220,7 @@ export function Nyu({ pose, size, alt = "", motion = "none", className, style }:
         {pose}
       </span>
     );
+  }
   return (
     <img
       src={source.src}
@@ -164,6 +230,7 @@ export function Nyu({ pose, size, alt = "", motion = "none", className, style }:
       alt={alt}
       draggable={false}
       decoding="async"
+      onError={() => setFailed(source.src)}
       className={classes}
       style={size === undefined ? style : { ...style, height: size, width: "auto" }}
     />
@@ -176,6 +243,7 @@ export interface NyuSceneProps extends Omit<NyuProps, "pose"> {
 
 /** A scene by name (`empty`, `offline`, `welcome` …). Renders nothing for real errors. */
 export function NyuScene({ name, ...props }: NyuSceneProps) {
+  useNyuState(); // re-render when the app pose changes
   const pose = scenePose(name);
   return pose ? <Nyu pose={pose} {...props} /> : null;
 }

@@ -26,6 +26,10 @@ mkdirSync(join(dist, "tokens"), { recursive: true });
 for (const [file, text] of Object.entries(exportTokens(join(root, "src/css/tokens.css"))))
   writeFileSync(join(dist, "tokens", file), text);
 
+// The boot script as a file, for apps whose CSP forbids inline scripts (bootFile in appearance.ts).
+const { bootFile } = await import(pathToFileURL(join(dist, "lib/appearance.js")).href);
+writeFileSync(join(dist, "boot.js"), `${bootFile()}\n`);
+
 // Every entry point has to load in plain Node, not only through a bundler: apps run their tests
 // in vitest/Node against this package.
 const { exports } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));

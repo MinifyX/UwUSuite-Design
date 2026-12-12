@@ -237,6 +237,21 @@
   transform-origin: right;
 }
 
+/* ProgressBar stripes (installers, unknown progress). The stripes move only where motion is on. */
+.uwu-progress-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--uwu-surface) 28%, transparent) 8px 16px
+  );
+  background-size: 22.63px 22.63px;
+}
+@keyframes uwu-stripes {
+  to {
+    background-position: 22.63px 0;
+  }
+}
+
 /* An inactive window (useWindowActive) mutes its accent, like macOS and Windows do. */
 :root[data-window="inactive"] ::selection {
   background-color: var(--uwu-border);
@@ -297,6 +312,10 @@
 
   :root:not([data-motion="reduced"]) .uwu-scroll-header {
     transition: box-shadow var(--uwu-duration-base) var(--uwu-ease-out);
+  }
+
+  :root:not([data-motion="reduced"]) .uwu-progress-stripes {
+    animation: uwu-stripes 0.9s linear infinite;
   }
 
   :root:not([data-motion="reduced"])::view-transition-group(*) {

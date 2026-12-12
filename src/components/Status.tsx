@@ -29,3 +29,38 @@ export function StatusLine({ state, children }: { state: StatusState; children: 
     </p>
   );
 }
+
+/**
+ * A state at a glance: dot and one word in a pill („Bereit“, „Verbindet“), the whole sentence as
+ * tooltip and for screen readers. Next to a title or in a header; StatusLine says it in full.
+ */
+export function StatusPill({
+  state,
+  label,
+  title,
+  className,
+}: {
+  state: StatusState;
+  label: ReactNode;
+  /** The full sentence, e.g. „AirPlay ist bereit, 2 Geräte gefunden“. */
+  title?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      role="status"
+      title={title}
+      aria-label={title}
+      data-state={state}
+      className={clsx(
+        "inline-flex items-center gap-1.5 rounded-full bg-canvas px-2.5 py-0.5 text-caption font-semibold ring-1 ring-line ring-inset",
+        state === "error" && "text-warning-ink",
+        state === "danger" && "text-danger-ink",
+        className,
+      )}
+    >
+      <StatusDot state={state} />
+      {label}
+    </span>
+  );
+}

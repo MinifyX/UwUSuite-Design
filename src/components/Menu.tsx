@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Check } from "lucide-react";
 import { Icon } from "../icons/Icon.js";
 
 export interface MenuItem {
@@ -10,6 +11,15 @@ export interface MenuItem {
   /** Deletes or throws away something. */
   danger?: boolean;
   disabled?: boolean;
+  /** An on/off choice: draws a tick when true and becomes a menuitemcheckbox. */
+  checked?: boolean;
+  /** The key that does the same, e.g. shortcutText("mod+c"); shown on the right. */
+  shortcut?: string;
+}
+
+/** A line of explanation between the items, not selectable (e.g. why an item is disabled). */
+export interface MenuNote {
+  note: ReactNode;
 }
 
 /** A labelled section: the items after it, up to the next heading, belong to it. */
@@ -17,7 +27,7 @@ export interface MenuHeading {
   heading: ReactNode;
 }
 
-export type MenuEntry = MenuItem | MenuHeading | "separator";
+export type MenuEntry = MenuItem | MenuHeading | MenuNote | "separator";
 
 /**
  * Where the engine has popovers, the open menu goes into the top layer: no ancestor's stacking
@@ -25,11 +35,13 @@ export type MenuEntry = MenuItem | MenuHeading | "separator";
  * stays in its place in the DOM, so focus order, events and a modal dialog around it still work.
  * Without popovers it is a fixed element with the menu z-index, as before.
  */
+const ITEM = "[role^=menuitem]:not(:disabled)";
+
 const TOP_LAYER = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
 
 interface MenuSection {
   heading?: ReactNode;
-  entries: (MenuItem | "separator")[];
+  entries: (MenuItem | MenuNote | "separator")[];
 }
 
 /** Splits the entries at their headings; what comes before the first heading has none. */
@@ -43,8 +55,8 @@ function sections(items: MenuEntry[]): MenuSection[] {
 }
 
 export interface MenuProps {
-  /** Renders the button that opens the menu; spread the props onto it. */
-  trigger: (props: {
+  /** Renders the button that opens the menu; spread the props onto it. Leave out for a context menu. */
+  trigger?: (props: {
     open: boolean;
     toggle: () => void;
     "aria-haspopup": "menu";
@@ -60,6 +72,12 @@ export interface MenuProps {
   /** Opens and closes it from outside too, e.g. from a right-click on the row it belongs to. */
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * Opens at this point in the window instead of at the trigger: a context menu at the pointer
+   * (`{ x: event.clientX, y: event.clientY }`), together with `open`. It still stays inside the
+   * window, and closing gives focus back to what had it before.
+   */
+  at?: { x: number; y: number };
 }
 
 /**
@@ -75,6 +93,7 @@ export function Menu({
   className,
   open: controlled,
   onOpenChange,
+  at,
 }: MenuProps) {
   const [uncontrolled, setUncontrolled] = useState(false);
   const open = controlled ?? uncontrolled;
@@ -89,16 +108,19 @@ export function Menu({
   });
   /** Closes and puts focus back on the button that opened it, instead of losing it to <body>. */
   const closeToTrigger = () => {
-    root.current?.querySelector<HTMLElement>("[aria-haspopup]")?.focus();
+    (root.current?.querySelector<HTMLElement>("[aria-haspopup]") ?? before.current)?.focus();
     closeRef.current();
   };
+  // What had focus when it opened: a context menu has no button to go back to.
+  const before = useRef<HTMLElement | null>(null);
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    list.current?.querySelector<HTMLButtonElement>("[role=menuitem]:not(:disabled)")?.focus();
+    if (!list.current?.contains(document.activeElement)) before.current = document.activeElement as HTMLElement | null;
+    list.current?.querySelector<HTMLButtonElement>(ITEM)?.focus();
     const onPointer = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) closeRef.current();
     };
@@ -133,7 +155,8 @@ export function Menu({
   }, [open]);
   useLayoutEffect(() => {
     if (!open || !list.current || !root.current) return setPlace({ flipped: false });
-    const trigger = root.current.getBoundingClientRect();
+    const trigger = at ? { left: at.x, right: at.x, top: at.y, bottom: at.y } : root.current.getBoundingClientRect();
+    const gap = at ? 2 : 6;
     // Where "fixed" starts: the window (always in the top layer), or a transformed ancestor (a dialog popping in).
     const origin = (!TOP_LAYER && probe.current?.getBoundingClientRect()) || { left: 0, top: 0 };
     const below = window.innerHeight - trigger.bottom;
@@ -148,11 +171,11 @@ export function Menu({
     const height = maxHeight ?? needed - 14;
     const width = list.current.offsetWidth;
     const upwards = (side === "above") !== flipped;
-    const top = upwards ? trigger.top - 6 - height : trigger.bottom + 6;
+    const top = upwards ? trigger.top - gap - height : trigger.bottom + gap;
     const wanted = align === "end" ? trigger.right - width : trigger.left;
     const left = Math.max(8, Math.min(wanted, window.innerWidth - width - 8));
     setPlace({ flipped, maxHeight, left: left - origin.left, top: top - origin.top });
-  }, [open, side, align]);
+  }, [open, side, align, at?.x, at?.y]);
   // A fixed menu would stay behind when what it belongs to scrolls away or the window changes size.
   useEffect(() => {
     if (!open) return;
@@ -170,7 +193,7 @@ export function Menu({
   const opensAbove = (side === "above") !== place.flipped;
 
   const moveFocus = (key: string) => {
-    const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>("[role=menuitem]:not(:disabled)") ?? [])];
+    const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>(ITEM) ?? [])];
     const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
     const next = { Home: 0, End: buttons.length - 1, ArrowDown: index + 1, ArrowUp: index - 1 }[key]!;
     buttons[(next + buttons.length) % buttons.length]?.focus();
@@ -179,7 +202,7 @@ export function Menu({
   return (
     <div ref={root} className={clsx("relative inline-flex", className)}>
       {open && !TOP_LAYER && <span ref={probe} aria-hidden className="pointer-events-none fixed top-0 left-0 size-0" />}
-      {trigger({
+      {trigger?.({
         open,
         toggle: () => setOpen(!open),
         "aria-haspopup": "menu",
@@ -236,15 +259,23 @@ export function Menu({
   );
 }
 
-function Entries({ entries, close }: { entries: (MenuItem | "separator")[]; close: () => void }) {
+function Entries({ entries, close }: { entries: (MenuItem | MenuNote | "separator")[]; close: () => void }) {
+  // With one tick in the list every label lines up behind the same tick column.
+  const ticks = entries.some((item) => item !== "separator" && "onSelect" in item && item.checked !== undefined);
   return entries.map((item, index) =>
     item === "separator" ? (
       <hr key={index} role="separator" className="mx-2 my-1 shrink-0 border-hairline" />
+    ) : "note" in item ? (
+      <p key={index} role="presentation" className="px-3 py-1.5 text-caption text-muted">
+        {item.note}
+      </p>
     ) : (
       <button
         key={index}
         type="button"
-        role="menuitem"
+        role={item.checked === undefined ? "menuitem" : "menuitemcheckbox"}
+        aria-checked={item.checked}
+        aria-keyshortcuts={item.shortcut}
         disabled={item.disabled}
         onClick={() => {
           close();
@@ -255,8 +286,18 @@ function Entries({ entries, close }: { entries: (MenuItem | "separator")[]; clos
           item.danger && "text-danger-ink",
         )}
       >
+        {ticks && (
+          <span className="flex size-4 shrink-0 items-center justify-center text-accent-ink">
+            {item.checked && <Icon icon={Check} />}
+          </span>
+        )}
         {item.icon && <Icon icon={item.icon} className={item.danger ? undefined : "text-muted"} />}
-        {item.label}
+        <span className="min-w-0 flex-auto">{item.label}</span>
+        {item.shortcut && (
+          <kbd aria-hidden className="ms-4 shrink-0 font-[inherit] text-caption text-muted">
+            {item.shortcut}
+          </kbd>
+        )}
       </button>
     ),
   );
