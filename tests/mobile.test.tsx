@@ -141,6 +141,37 @@ describe("ListRow", () => {
     expect(open).toHaveBeenCalledOnce();
   });
 
+  it("folds its children with a sibling disclosure button", () => {
+    const open = vi.fn();
+    const toggle = vi.fn();
+    const { rerender } = render(
+      <ListRow title="Projekte" depth={1} onClick={open} expanded={false} onToggle={toggle} />,
+    );
+    const disclosure = screen.getByRole("button", { name: "Unterordner zeigen" });
+    expect(disclosure.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(disclosure);
+    expect(toggle).toHaveBeenCalledOnce();
+    expect(open).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Projekte" }));
+    expect(open).toHaveBeenCalledOnce();
+    // Never nested: the row's button does not hold the disclosure.
+    expect(screen.getByRole("button", { name: "Projekte" }).contains(disclosure)).toBe(false);
+    rerender(<ListRow title="Projekte" depth={1} onClick={open} expanded onToggle={toggle} />);
+    expect(screen.getByRole("button", { name: "Unterordner ausblenden" }).getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("marks its depth, clamped to 1–3", () => {
+    const { container } = render(
+      <>
+        <ListRow title="Oben" depth={0} />
+        <ListRow title="Tief" depth={7} />
+      </>,
+    );
+    const rows = container.querySelectorAll(".uwu-row");
+    expect(rows[0]!.hasAttribute("data-depth")).toBe(false);
+    expect(rows[1]!.getAttribute("data-depth")).toBe("3");
+  });
+
   it("is plain text without an action", () => {
     render(<ListRow title="Version" value="1.7.0" />);
     expect(screen.queryByRole("button")).toBeNull();
