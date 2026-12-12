@@ -7,7 +7,7 @@ import { Button, IconButton } from "../src/components/Button";
 import { SettingRow } from "../src/components/Card";
 import { CommandPalette } from "../src/components/CommandPalette";
 import { Dialog } from "../src/components/Dialog";
-import { Field, TextInput } from "../src/components/Field";
+import { controlClass, Field, TextInput } from "../src/components/Field";
 import { Menu } from "../src/components/Menu";
 import { Badge } from "../src/components/Pill";
 import { ProgressBar } from "../src/components/ProgressBar";
@@ -19,6 +19,7 @@ import { Switch, Toggle } from "../src/components/Switch";
 import { TabPanel, Tabs, useTabsId } from "../src/components/Tabs";
 import { detectPlatform, TitleBar } from "../src/components/TitleBar";
 import { createToasts, Toaster } from "../src/components/Toaster";
+import { Tooltip } from "../src/components/Tooltip";
 import { Wordmark } from "../src/components/Wordmark";
 import { UwuLabels } from "../src/lib/labels";
 
@@ -179,6 +180,29 @@ describe("Toggle and Segmented", () => {
     );
     expect(screen.getByRole("radio", { name: "A" }).className).toContain("contrast-high:outline-ink");
     expect(screen.getByRole("radio", { name: "B" }).className).not.toContain("outline");
+  });
+});
+
+describe("controlClass", () => {
+  it("drops w-full only when the caller gives a width of its own", () => {
+    expect(controlClass()).toContain("w-full");
+    expect(controlClass("sm:w-40")).toContain("w-full");
+    expect(controlClass("w-[4.5rem]").split(" ")).not.toContain("w-full");
+    expect(controlClass("mt-2 size-10").split(" ")).not.toContain("w-full");
+    expect(controlClass("min-w-0").split(" ")).toContain("w-full");
+  });
+});
+
+describe("Tooltip", () => {
+  it("wrapping a control adds no tab stop and describes the control", () => {
+    render(
+      <Tooltip content="Pakete" wrapsControl side="right">
+        <button type="button">P</button>
+      </Tooltip>,
+    );
+    const button = screen.getByRole("button", { name: "P" });
+    expect(button.parentElement!.hasAttribute("tabindex")).toBe(false);
+    expect(document.getElementById(button.getAttribute("aria-describedby")!)!.textContent).toBe("Pakete");
   });
 });
 
@@ -766,6 +790,30 @@ describe("CommandPalette", () => {
 });
 
 describe("Tabs and Section", () => {
+  it("renders link tabs as a nav: the browser keeps modified clicks, a plain click goes to onChange", () => {
+    const onChange = vi.fn();
+    render(
+      <Tabs
+        label="Einstellungen"
+        value="a"
+        onChange={onChange}
+        tabs={[
+          { id: "a", label: "Allgemein", href: "/settings/a" },
+          { id: "b", label: "VPN & Proxy", href: "/settings/b" },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("navigation", { name: "Einstellungen" })).toBeTruthy();
+    expect(screen.queryByRole("tablist")).toBeNull();
+    const vpn = screen.getByRole("link", { name: "VPN & Proxy" });
+    expect(vpn.getAttribute("href")).toBe("/settings/b");
+    expect(screen.getByRole("link", { name: "Allgemein" }).getAttribute("aria-current")).toBe("page");
+    expect(fireEvent.click(vpn, { ctrlKey: true })).toBe(true);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(fireEvent.click(vpn)).toBe(false);
+    expect(onChange).toHaveBeenCalledWith("b");
+  });
+
   it("ties tabs to panels and moves with the arrow keys, skipping disabled tabs", () => {
     function Harness() {
       const [tab, setTab] = useState<"a" | "b" | "c">("a");

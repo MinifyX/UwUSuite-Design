@@ -101,8 +101,11 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       title={label}
       aria-pressed={active}
       className={clsx(
-        "inline-flex shrink-0 items-center justify-center rounded-full transition-colors duration-150 disabled:opacity-40",
-        size === "md" ? "size-9" : "size-8",
+        "relative inline-flex shrink-0 items-center justify-center rounded-full transition-colors duration-150 disabled:opacity-40",
+        // On a phone an invisible margin makes the target 44 px without making the button look bigger.
+        size === "md"
+          ? "size-9 phone:after:absolute phone:after:-inset-1"
+          : "size-8 phone:after:absolute phone:after:-inset-1.5",
         active ? "bg-pink-tint text-pink-ink" : "text-muted hover:bg-pink-tint/60 hover:text-ink",
         className,
       )}
