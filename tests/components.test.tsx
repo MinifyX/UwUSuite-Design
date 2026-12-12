@@ -248,6 +248,21 @@ describe("Menu", () => {
     expect(onSelect).toHaveBeenCalledOnce();
     expect(screen.queryByRole("menu")).toBeNull();
   });
+  it("names the open menu", () => {
+    const trigger = ({ toggle, ...props }: { toggle: () => void }) => (
+      <button type="button" onClick={toggle} {...props}>
+        Mehr
+      </button>
+    );
+    const items = [{ label: "Löschen", onSelect: () => {} }];
+    const { unmount } = render(<Menu trigger={trigger} items={items} />);
+    fireEvent.click(screen.getByRole("button", { name: "Mehr" }));
+    expect(screen.getByRole("menu", { name: "Aktionen" })).toBeTruthy();
+    unmount();
+    render(<Menu trigger={trigger} items={items} label="Ordner-Aktionen" />);
+    fireEvent.click(screen.getByRole("button", { name: "Mehr" }));
+    expect(screen.getByRole("menu", { name: "Ordner-Aktionen" })).toBeTruthy();
+  });
   it("opens upwards when there is no room below", () => {
     const height = vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(300);
     const rect = vi
