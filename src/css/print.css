@@ -1,0 +1,57 @@
+/*
+ * Printing (1.24): always the light theme, no chrome, no motion. Mark anything that makes no sense
+ * on paper with data-uwu-no-print; put uwu-print-links on an article to print link targets.
+ */
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  html:root[data-contrast="high"] {
+    color-scheme: light;
+    --uwu-canvas: #ffffff;
+    --uwu-surface: #ffffff;
+    --uwu-elevated: #ffffff;
+    --uwu-ink: #1c1420;
+    --uwu-muted: #4f4552;
+    --uwu-border: #d9d0d6;
+    --uwu-shadow-float: none;
+  }
+
+  body {
+    background: #ffffff;
+  }
+
+  .uwu-titlebar,
+  .uwu-window-controls,
+  [role="tooltip"],
+  [data-uwu-toaster],
+  [data-uwu-no-print] {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+
+  .uwu-print-links a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--uwu-muted);
+    word-break: break-all;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  img,
+  figure,
+  table,
+  pre {
+    break-inside: avoid;
+  }
+}

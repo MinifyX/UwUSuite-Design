@@ -16,6 +16,31 @@
     text-size-adjust: 100%;
   }
 
+  /* Chinese, Japanese and Korean (1.24): no extra tracking, which tears glyphs apart, and the
+     system's own CJK faces right after UwU Sans (which has no CJK glyphs). Installed fonts only. */
+  :lang(ja) {
+    --uwu-cjk: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP";
+  }
+  :lang(zh) {
+    --uwu-cjk: "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC";
+  }
+  :lang(zh-TW),
+  :lang(zh-HK),
+  :lang(zh-Hant) {
+    --uwu-cjk: "PingFang TC", "Microsoft JhengHei UI", "Noto Sans CJK TC";
+  }
+  :lang(ko) {
+    --uwu-cjk: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR";
+  }
+  :lang(ja),
+  :lang(zh),
+  :lang(ko) {
+    font-family: "UwU Sans", var(--uwu-cjk), system-ui, sans-serif;
+    letter-spacing: 0;
+    word-break: normal;
+    line-break: strict;
+  }
+
   body {
     margin: 0;
     background: var(--uwu-canvas);
@@ -132,6 +157,13 @@
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+
+  /* No cross-fade or shared-element flight (viewTransition, 1.24): the new state is just there. */
+  :root[data-motion="reduced"]::view-transition-group(*),
+  :root[data-motion="reduced"]::view-transition-old(*),
+  :root[data-motion="reduced"]::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

@@ -1,4 +1,5 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { viewTransition } from "./states.js";
 
 /**
  * Theme, contrast and motion. Every app has the same three settings (docs/color.md, motion.md):
@@ -101,8 +102,13 @@ export function useAppearance(settings: Appearance): ResolvedAppearance {
   const contrast = useMediaQuery(QUERIES.contrast);
   const reducedMotion = useMediaQuery(QUERIES.reducedMotion);
   const resolved = resolveAppearance(settings, { dark, contrast, reducedMotion });
+  const applied = useRef(false);
   useEffect(() => {
-    applyAppearance(resolved);
+    // The first apply happens before anyone looks (bootScript already set it). Later changes,
+    // from the settings or the system, cross-fade over --uwu-duration-theme (1.24).
+    if (applied.current && resolved.motion === "full") void viewTransition(() => applyAppearance(resolved));
+    else applyAppearance(resolved);
+    applied.current = true;
   }, [resolved.theme, resolved.contrast, resolved.motion, resolved.accent]); // eslint-disable-line react-hooks/exhaustive-deps
   return resolved;
 }

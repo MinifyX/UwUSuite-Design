@@ -163,6 +163,91 @@
   background-color: var(--uwu-reveal-backdrop);
 }
 
+/*
+ * States and timing (1.24, docs/states.md): skeletons, new and leaving rows, the scroll header,
+ * bars that grow, the theme cross-fade, the inactive window. Static under reduced motion.
+ */
+
+@keyframes uwu-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes uwu-highlight {
+  from {
+    background-color: var(--uwu-accent-tint);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes uwu-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes uwu-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* A placeholder in the shape of what is coming. Decorative: the container says aria-busy. */
+.uwu-skeleton {
+  display: block;
+  border-radius: 8px;
+  background-color: var(--uwu-border);
+  background-image: linear-gradient(
+    90deg,
+    transparent 30%,
+    color-mix(in srgb, var(--uwu-surface) 60%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+}
+
+/* A header that gets a line and a soft shadow once its content scrolls under it (useScrolled). */
+.uwu-scroll-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--uwu-surface);
+  box-shadow: 0 1px 0 transparent;
+}
+.uwu-scroll-header[data-scrolled] {
+  box-shadow:
+    0 1px 0 var(--uwu-border),
+    0 6px 16px -10px rgb(28 20 32 / 0.25);
+}
+
+/* Bars of a chart: the bar's own origin, so a bar grows from the axis. */
+.uwu-grow-y {
+  transform-origin: bottom;
+}
+.uwu-grow-x {
+  transform-origin: left;
+}
+[dir="rtl"] .uwu-grow-x {
+  transform-origin: right;
+}
+
+/* An inactive window (useWindowActive) mutes its accent, like macOS and Windows do. */
+:root[data-window="inactive"] ::selection {
+  background-color: var(--uwu-border);
+}
+:root[data-window="inactive"] .uwu-titlebar {
+  color: var(--uwu-muted);
+}
+:root[data-window="inactive"] [data-uwu-indicator] .uwu-nav-indicator {
+  filter: saturate(0.2);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Put it on the element that changes per page, keyed by the route, so it remounts. */
   :root:not([data-motion="reduced"]) .uwu-page {
@@ -185,5 +270,37 @@
       width var(--uwu-duration-enter) var(--uwu-ease-out),
       height var(--uwu-duration-enter) var(--uwu-ease-out),
       opacity var(--uwu-duration-fast) var(--uwu-ease-out);
+  }
+}
+
+/* States and timing (1.24): the moving half. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .uwu-skeleton {
+    animation: uwu-shimmer 1.4s linear infinite;
+  }
+
+  /* Set data-uwu-new on a row that just arrived (a new mail, a synced note) for one render. */
+  :root:not([data-motion="reduced"]) [data-uwu-new] {
+    animation:
+      uwu-slide-up var(--uwu-duration-enter) var(--uwu-ease-out) backwards,
+      uwu-highlight var(--uwu-duration-highlight) var(--uwu-ease-out) var(--uwu-duration-enter) backwards;
+  }
+
+  :root:not([data-motion="reduced"]) .uwu-grow-y,
+  :root:not([data-motion="reduced"]) .uwu-grow-x {
+    animation: var(--uwu-grow, uwu-grow-y) var(--uwu-duration-count) var(--uwu-ease-out) backwards;
+    animation-delay: calc(var(--uwu-i, 0) * var(--uwu-stagger-step));
+  }
+  :root:not([data-motion="reduced"]) .uwu-grow-x {
+    --uwu-grow: uwu-grow-x;
+  }
+
+  :root:not([data-motion="reduced"]) .uwu-scroll-header {
+    transition: box-shadow var(--uwu-duration-base) var(--uwu-ease-out);
+  }
+
+  :root:not([data-motion="reduced"])::view-transition-group(*) {
+    animation-duration: var(--uwu-duration-theme);
+    animation-timing-function: var(--uwu-ease-out);
   }
 }

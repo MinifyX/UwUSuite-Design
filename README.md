@@ -24,6 +24,8 @@ package stays the source of truth.
 | Nyu: the catalogue of every app's shell, face kit, motion             | `src/nyu/`, `nyu.css`                    | [nyu](docs/nyu.md)                                         |
 | React components (Button … Dialog, Toaster, TitleBar)                 | `src/components/`                        | [components](docs/components.md), [window](docs/window.md) |
 | Motion tokens and keyframes                                           | `motion.css`                             | [motion](docs/motion.md)                                   |
+| Waiting, skeletons, selection, forms, offline, tray, updates, print   | `src/lib/states.ts`, `print.css`         | [states](docs/states.md)                                   |
+| Accent colours, uwu-lint, uwu-codemod, token export                   | `bin/`, `dist/tokens/`                   | [color](docs/color.md), [lint](docs/lint.md)               |
 | Tone of voice, copy, i18n                                             |                                          | [tone](docs/tone.md)                                       |
 | Names, wordmark, licence                                              |                                          | [brand](docs/brand.md)                                     |
 | macOS: menu bar, shortcuts, closing and quitting, Dock and tray icons | `src/tauri/`, `crates/uwu-macos`, `bin/` | [macos](docs/macos.md)                                     |
