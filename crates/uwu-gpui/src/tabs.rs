@@ -1,7 +1,8 @@
 use std::rc::Rc;
 
 use gpui::{
-    App, ElementId, FontWeight, MouseButton, Role, SharedString, Window, div, prelude::*, px,
+    App, ElementId, FontWeight, MouseButton, Role, ScrollHandle, SharedString, Window, div,
+    prelude::*, px,
 };
 
 use crate::{Icon, UwuThemeExt, tokens::size};
@@ -48,6 +49,10 @@ impl<T: Into<SharedString>> From<T> for TabItem {
 /// keeps the selection and the list; `on_select` gets the picked index, `on_close` (close button,
 /// middle click) the closed one. With `on_close` every closable tab gets a close button: always
 /// on the selected tab, on hover on the others, and in place of the ● of a dirty tab.
+///
+/// The row scrolls sideways when the tabs do not fit (the mouse wheel scrolls it too), so it
+/// needs no scroll container of its own. To bring a tab into view, pass a [`ScrollHandle`] with
+/// `track_scroll` and call `scroll_to_item(ix)` on it, for example when a tab is opened.
 #[derive(IntoElement)]
 pub struct Tabs {
     id: ElementId,
@@ -55,6 +60,7 @@ pub struct Tabs {
     selected: usize,
     on_select: Option<IndexHandler>,
     on_close: Option<IndexHandler>,
+    scroll: Option<ScrollHandle>,
 }
 
 impl Tabs {
@@ -65,6 +71,7 @@ impl Tabs {
             selected: 0,
             on_select: None,
             on_close: None,
+            scroll: None,
         }
     }
 
@@ -95,6 +102,12 @@ impl Tabs {
         self.on_close = Some(Box::new(f));
         self
     }
+
+    /// The handle the owner keeps to scroll a tab into view; item `ix` is tab `ix`.
+    pub fn track_scroll(mut self, handle: &ScrollHandle) -> Self {
+        self.scroll = Some(handle.clone());
+        self
+    }
 }
 
 impl RenderOnce for Tabs {
@@ -107,6 +120,9 @@ impl RenderOnce for Tabs {
             .id(self.id.clone())
             .role(Role::TabList)
             .flex()
+            .w_full()
+            .overflow_x_scroll()
+            .when_some(self.scroll.as_ref(), |d, h| d.track_scroll(h))
             .gap(px(4.))
             .border_b_1()
             .border_color(c.hairline)
@@ -188,6 +204,7 @@ impl RenderOnce for Tabs {
                     .focusable()
                     .tab_stop(true)
                     .cursor_pointer()
+                    .flex_none()
                     .flex()
                     .items_center()
                     .h(px(36.))

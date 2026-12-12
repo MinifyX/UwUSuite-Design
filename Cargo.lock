@@ -7556,6 +7556,7 @@ name = "uwu-gpui"
 version = "2.1.0"
 dependencies = [
  "gpui-kit",
+ "gpui-pre-wgpu",
  "image",
  "serde_json",
  "unicode-segmentation",
