@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { Icon } from "../icons/Icon.js";
+import { useLabels } from "../lib/labels.js";
 
 export interface MenuItem {
   label: ReactNode;
@@ -78,6 +79,8 @@ export interface MenuProps {
    * window, and closing gives focus back to what had it before.
    */
   at?: { x: number; y: number };
+  /** The menu's accessible name, e.g. "Aktionen für diese Mail". Defaults to the labels' `actions`. */
+  label?: string;
 }
 
 /**
@@ -94,7 +97,9 @@ export function Menu({
   open: controlled,
   onOpenChange,
   at,
+  label,
 }: MenuProps) {
+  const labels = useLabels();
   const [uncontrolled, setUncontrolled] = useState(false);
   const open = controlled ?? uncontrolled;
   const setOpen = (value: boolean) => {
@@ -214,6 +219,7 @@ export function Menu({
           ref={list}
           id={id}
           role="menu"
+          aria-label={label ?? labels.actions}
           popover={TOP_LAYER ? "manual" : undefined}
           onKeyDown={(event) => {
             if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {

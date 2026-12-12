@@ -119,6 +119,14 @@ auto reply), `securityOff` (reset or turn off a second factor), `guide`
 (how-to text, docs), `tip` (a hint worth knowing) and `learn` (train the
 spam filter).
 
+Also from the portal (2.3): `mailProblem` (mail that needs attention: a
+delivery warning, the account's spam filter), `spamFilter` (the server-wide
+spam filter, blocking), `options` (a page's own settings tab, next to the app's
+`settings`), `undelivered` (bounces, the delivery log), `unavailable` (not
+possible here, nothing to offer) and `continue` (the next step of a wizard;
+`next` stays the chevron for paging). Log views use `summary`, an upward step
+`moveUp`.
+
 `parcel` is a shipment: a parcel on its way or delivered (the Pakete view, a parcel chip on a mail).
 `receipt` is a payment, invoice or refund found in a mail (the Belege view, the receipt card on a mail).
 Carriers get no own icon; their name stands next to it. Close neighbours: a retry is `refresh`, uploading a file into
