@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
+  AccentPicker,
   applyUiFont,
   FONT_CHOICES,
   FONT_NAMES,
@@ -8,6 +9,7 @@ import {
   Select,
   useAppearance,
   Wordmark,
+  type Accent,
   type ContrastSetting,
   type FontChoice,
   type MotionSetting,
@@ -33,11 +35,12 @@ interface Settings {
   theme: ThemeSetting;
   contrast: ContrastSetting;
   motion: MotionSetting;
+  accent: Accent;
   font: FontChoice;
 }
 
 function load(): Settings {
-  const fallback: Settings = { theme: "system", contrast: "system", motion: "system", font: "uwu" };
+  const fallback: Settings = { theme: "system", contrast: "system", motion: "system", accent: "pink", font: "uwu" };
   try {
     return { ...fallback, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
   } catch {
@@ -114,6 +117,7 @@ function App() {
                 { value: "off", label: "Aus" },
               ]}
             />
+            <AccentPicker value={settings.accent} onChange={(accent) => update({ accent })} />
             <Select
               aria-label="Schrift"
               value={settings.font}
@@ -136,7 +140,7 @@ function App() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="flex h-9 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink/85 hover:bg-pink-tint/50"
+                  className="flex h-9 items-center rounded-xl px-3 text-[13.5px] font-medium text-ink/85 hover:bg-accent-tint/50"
                 >
                   {label}
                 </a>

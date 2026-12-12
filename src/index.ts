@@ -5,6 +5,8 @@ export { Field, TextInput, TextArea, Select, CONTROL_CLASS } from "./components/
 export type { FieldProps } from "./components/Field.js";
 export { Switch, Toggle } from "./components/Switch.js";
 export type { SwitchProps, ToggleProps } from "./components/Switch.js";
+export { AccentPicker } from "./components/AccentPicker.js";
+export type { AccentPickerProps } from "./components/AccentPicker.js";
 export { Segmented } from "./components/Segmented.js";
 export type { SegmentedOption, SegmentedProps } from "./components/Segmented.js";
 export { Tabs, TabPanel, useTabsId } from "./components/Tabs.js";
@@ -89,8 +91,23 @@ export { endDrag, startDrag, useActiveDrag, useDragAutoScroll, useDropTarget, us
 export type { DragCard, DragOptions, DropState, DropTargetOptions } from "./lib/dragDrop.js";
 
 // Settings
-export { applyAppearance, bootScript, resolveAppearance, useAppearance, QUERIES } from "./lib/appearance.js";
-export type { Appearance, ContrastSetting, MotionSetting, ResolvedAppearance, ThemeSetting } from "./lib/appearance.js";
+export {
+  ACCENT_LABELS,
+  ACCENTS,
+  applyAppearance,
+  bootScript,
+  resolveAppearance,
+  useAppearance,
+  QUERIES,
+} from "./lib/appearance.js";
+export type {
+  Accent,
+  Appearance,
+  ContrastSetting,
+  MotionSetting,
+  ResolvedAppearance,
+  ThemeSetting,
+} from "./lib/appearance.js";
 export {
   applyUiFont,
   FONT_CHOICES,

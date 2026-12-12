@@ -354,9 +354,9 @@
 
   .uwu-nav-button[data-tint] {
     border-color: transparent;
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
-    box-shadow: 0 6px 18px -6px var(--uwu-pink-solid);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
+    box-shadow: 0 6px 18px -6px var(--uwu-accent-solid);
   }
 
   .uwu-nav-button:disabled {
@@ -375,15 +375,15 @@
 
   [data-platform="android"] .uwu-nav-button[data-label] {
     width: auto;
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
   }
 
   [data-platform="android"] .uwu-nav-button[data-tint] {
     height: 40px;
     padding: 0 20px;
     border-radius: 20px;
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-nav-button:focus-visible,
@@ -447,7 +447,7 @@
 
   .uwu-tab[aria-current="page"] {
     background: var(--uwu-glass-selected);
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
   }
 
   .uwu-tab-label {
@@ -530,7 +530,7 @@
     width: 56px;
     height: 56px;
     border-radius: 28px;
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
     animation: uwu-search-back 250ms var(--uwu-ease-push);
   }
 
@@ -578,7 +578,7 @@
   :where(.uwu-mshell, .uwu-screen, .uwu-sheet, .uwu-fullscreen)
     :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select):focus-visible {
     box-shadow: none;
-    caret-color: var(--uwu-pink-solid);
+    caret-color: var(--uwu-accent-solid);
   }
 
   .uwu-searchbar:focus-within,
@@ -677,7 +677,7 @@
 
   .uwu-tabbar[data-platform="android"] .uwu-tab[aria-current="page"] .uwu-tab-icon {
     background: var(--uwu-m3-indicator);
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
   }
 
   .uwu-tabbar[data-platform="android"] .uwu-tab-badge {
@@ -803,7 +803,7 @@
 
   .uwu-row[aria-selected="true"],
   .uwu-row[data-selected] {
-    background: var(--uwu-pink-tint);
+    background: var(--uwu-accent-tint);
   }
 
   .uwu-row-icon {
@@ -813,8 +813,8 @@
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: var(--uwu-pink-tint);
-    color: var(--uwu-pink-ink);
+    background: var(--uwu-accent-tint);
+    color: var(--uwu-accent-ink);
   }
 
   .uwu-row-icon svg {
@@ -843,8 +843,8 @@
   }
 
   .uwu-row-icon[data-tone="solid"] {
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-row-icon[data-tone="none"] {
@@ -908,7 +908,7 @@
   }
 
   .uwu-row[data-tone="accent"] {
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
     font-weight: 600;
   }
 
@@ -927,7 +927,7 @@
   /* Android: Material 3 list items, one container tone, 2 px gaps instead of hairlines. */
   [data-platform="android"] .uwu-list-header {
     padding: 22px 30px 8px;
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
     font-size: var(--uwu-type-subheadline);
   }
 
@@ -982,7 +982,7 @@
 
   /* No tile on Android: the solid tone's glyph takes the accent ink instead of on-pink. */
   [data-platform="android"] .uwu-row-icon[data-tone="solid"] {
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
   }
 
   [data-platform="android"] .uwu-row-icon svg {
@@ -1046,8 +1046,8 @@
   }
 
   .uwu-swipe-action[data-tone="accent"] {
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-swipe-action[data-tone="success"] {
@@ -1097,7 +1097,7 @@
   .uwu-ptr-indicator svg {
     width: 22px;
     height: 22px;
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
     stroke-width: 2.4;
   }
 
@@ -1497,8 +1497,8 @@
   }
 
   .uwu-mtoast-icon[data-tone="info"] {
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-mtoast-icon svg {
@@ -1525,7 +1525,7 @@
   .uwu-mtoast-action {
     flex: none;
     padding: 6px 4px;
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
     font-weight: 700;
   }
 
@@ -1582,7 +1582,7 @@
     padding: 0 16px;
     border-radius: 16px;
     background: var(--uwu-m3-indicator);
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
     box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
     font-size: var(--uwu-type-subheadline);
     font-weight: 650;
@@ -1599,7 +1599,7 @@
   }
 
   :root[data-contrast="high"] .uwu-fab {
-    border: 1.5px solid var(--uwu-pink-ink);
+    border: 1.5px solid var(--uwu-accent-ink);
   }
 
   .uwu-searchbar {
@@ -1749,7 +1749,7 @@
     flex: none;
     width: 20px;
     height: 20px;
-    color: var(--uwu-pink-solid);
+    color: var(--uwu-accent-solid);
   }
 
   .uwu-sidebar-row > span:first-of-type {
@@ -1767,12 +1767,12 @@
   }
 
   .uwu-sidebar-row[aria-current="page"] {
-    background: var(--uwu-pink-solid);
-    color: var(--uwu-on-pink);
+    background: var(--uwu-accent-solid);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-sidebar-row[aria-current="page"] :is(svg, .uwu-sidebar-row-count) {
-    color: var(--uwu-on-pink);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-sidebar-row:focus-visible {

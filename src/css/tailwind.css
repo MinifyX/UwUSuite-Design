@@ -41,6 +41,17 @@
   --color-line: var(--uwu-border);
   --color-control: var(--uwu-control);
 
+  --color-accent: var(--uwu-accent);
+  --color-accent-solid: var(--uwu-accent-solid);
+  --color-accent-solid-hover: var(--uwu-accent-solid-hover);
+  --color-on-accent: var(--uwu-on-accent);
+  --color-accent-ink: var(--uwu-accent-ink);
+  --color-accent-tint: var(--uwu-accent-tint);
+  --color-accent-tint-strong: var(--uwu-accent-tint-strong);
+  --color-brand-pink: var(--uwu-brand-pink);
+  --color-brand-pink-solid: var(--uwu-brand-pink-solid);
+
+  /* Deprecated since 1.23: the old names of the accent (uwu-codemod accent). */
   --color-pink: var(--uwu-pink);
   --color-pink-solid: var(--uwu-pink-solid);
   --color-pink-solid-hover: var(--uwu-pink-solid-hover);

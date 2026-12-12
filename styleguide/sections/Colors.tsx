@@ -19,15 +19,17 @@ const GROUPS: [string, Swatch[]][] = [
     ],
   ],
   [
-    "Marke: zwei Pinks",
+    "Akzent: zwei Stärken",
     [
-      ["--uwu-pink", "Marke: Punkte, Auswahl, Fokus, Logo"],
-      ["--uwu-pink-solid", "Gefüllte Buttons mit Text, Badges, „UwU“"],
-      ["--uwu-pink-solid-hover", "Hover darauf"],
-      ["--uwu-on-pink", "Text auf pink-solid"],
-      ["--uwu-pink-ink", "Pinker Text auf Tönung"],
-      ["--uwu-pink-tint", "Aktive Zeile, gewählte Pille"],
-      ["--uwu-pink-tint-strong", "Gedrückt, Textauswahl"],
+      ["--uwu-accent", "Punkte, Auswahl, Badges"],
+      ["--uwu-accent-solid", "Gefüllte Buttons mit Text, Fokusring"],
+      ["--uwu-accent-solid-hover", "Hover darauf"],
+      ["--uwu-on-accent", "Text auf accent-solid"],
+      ["--uwu-accent-ink", "Akzent-Text auf Tönung"],
+      ["--uwu-accent-tint", "Aktive Zeile, gewählte Pille"],
+      ["--uwu-accent-tint-strong", "Gedrückt, Textauswahl"],
+      ["--uwu-brand-pink", "Marke: Logo, Nyu, Website – folgt nie dem Akzent"],
+      ["--uwu-brand-pink-solid", "„UwU“ in der Wortmarke"],
     ],
   ],
   [
@@ -124,9 +126,9 @@ function ratio(x?: string, y?: string) {
 const PAIRS: [string, string, string][] = [
   ["--uwu-ink", "--uwu-canvas", "Text"],
   ["--uwu-muted", "--uwu-surface", "Zweiter Text"],
-  ["--uwu-on-pink", "--uwu-pink-solid", "Primärer Button"],
-  ["--uwu-on-pink", "--uwu-pink", "Weiß auf Marken-Pink"],
-  ["--uwu-pink-ink", "--uwu-pink-tint", "Aktive Zeile"],
+  ["--uwu-on-accent", "--uwu-accent-solid", "Primärer Button"],
+  ["--uwu-on-accent", "--uwu-accent", "Weiß auf dem hellen Akzent (absichtlich zu schwach)"],
+  ["--uwu-accent-ink", "--uwu-accent-tint", "Aktive Zeile"],
   ["--uwu-success-ink", "--uwu-surface", "„Bereit“"],
   ["--uwu-warning-ink", "--uwu-surface", "Hinweis"],
   ["--uwu-danger-ink", "--uwu-surface", "Fehler"],
@@ -204,18 +206,27 @@ export function Colors() {
           })}
         </div>
         <p className="text-meta text-muted">
-          ✓ besteht WCAG AA (4,5 : 1 für Text). ✗ ist ein Negativbeispiel: So nicht, Text auf Pink gehört auf
-          pink-solid.
+          ✓ besteht WCAG AA (4,5 : 1 für Text). ✗ ist ein Negativbeispiel: So nicht, Text auf dem Akzent gehört auf
+          accent-solid.
         </p>
       </Sub>
       <Rules
         items={[
-          [true, "Text mit Pink-Füllung immer auf pink-solid. Das Marken-Pink schafft mit weißem Text nur 3,1 : 1."],
+          [
+            true,
+            "Text auf einer Akzentfüllung immer auf accent-solid. Der helle Akzent schafft mit weißem Text nur 3,1 : 1.",
+          ],
           [true, "Text in einer Zustandsfarbe nimmt die -ink-Variante, Punkte und Icons die einfache."],
-          [true, "Pink heißt „ausgewählt“ oder „Fokus“. „Online“ und „fertig“ sind Minze, „Achtung“ ist Bernstein."],
+          [
+            true,
+            "Der Akzent heißt „ausgewählt“ oder „Fokus“. „Online“ und „fertig“ sind Minze, „Achtung“ ist Bernstein.",
+          ],
           [true, "Bühnen (Spiegelbild, Remote-Desktop, Terminal) bleiben in beiden Designs dunkel."],
-          [false, "Kein Pink für „online“, „ok“ oder Erfolg, keine zweite Akzentfarbe neben Pink."],
-          [false, "Nyu, die App-Kachel und Installer werden nie umgefärbt, auch nicht im dunklen Design."],
+          [false, "Kein Akzent für „online“, „ok“ oder Erfolg, keine zweite Akzentfarbe daneben."],
+          [
+            false,
+            "Nyu, Logo, App-Kachel und Installer werden nie umgefärbt, auch nicht mit anderem Akzent oder im dunklen Design.",
+          ],
         ]}
       />
     </Section>

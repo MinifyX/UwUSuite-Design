@@ -17,9 +17,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 /** One primary button per view; it carries the action the view is for. docs/components.md */
 export const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-pink-solid text-on-pink shadow-primary hover:bg-pink-solid-hover",
+  primary: "bg-accent-solid text-on-accent shadow-primary hover:bg-accent-solid-hover",
   secondary: "border border-line bg-surface text-ink hover:border-faint/50 hover:bg-elevated",
-  ghost: "text-ink hover:bg-pink-tint/60",
+  ghost: "text-ink hover:bg-accent-tint/60",
   danger: "border border-line bg-surface text-danger-ink hover:bg-danger-tint",
 };
 
@@ -106,7 +106,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
         size === "md"
           ? "size-9 phone:after:absolute phone:after:-inset-1"
           : "size-8 phone:after:absolute phone:after:-inset-1.5",
-        active ? "bg-pink-tint text-pink-ink" : "text-muted hover:bg-pink-tint/60 hover:text-ink",
+        active ? "bg-accent-tint text-accent-ink" : "text-muted hover:bg-accent-tint/60 hover:text-ink",
         className,
       )}
       {...rest}

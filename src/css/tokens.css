@@ -5,13 +5,14 @@
  *
  * Rules (docs/color.md):
  * - Components never use raw hex values. A missing colour becomes a token here.
- * - Two pinks: white text on --uwu-pink reaches only 3.1:1, so anything with text on a pink fill
- *   uses --uwu-pink-solid (4.5:1). --uwu-pink is for dots, badges, selection, focus and the logo.
+ * - Two accents: white text on --uwu-accent reaches only 3.1:1 (the pink), so anything with text on
+ *   an accent fill uses --uwu-accent-solid (4.5:1). --uwu-accent is for dots, badges and selection.
  * - The same split for every state colour: the plain token for dots, icons and fills, the -ink
  *   token for text. tests/contrast.test.ts checks every text pair against WCAG AA.
- * - --uwu-pink reaches 3:1 on --uwu-surface, not on --uwu-canvas. On the canvas it is decoration
- *   (logo, sparkles, a dot next to bold text); a mark that alone carries a state uses pink-solid.
- * - Pink means "selected" or "focus". It never means "online" or "ok" — that is --uwu-success.
+ * - --uwu-accent reaches 3:1 on --uwu-surface, not on --uwu-canvas. On the canvas it is decoration
+ *   (sparkles, a dot next to bold text); a mark that alone carries a state uses accent-solid.
+ * - The accent follows the person's choice (data-accent); --uwu-brand-pink never does (logo, Nyu).
+ * - The accent means "selected" or "focus". It never means "online" or "ok" — that is --uwu-success.
  *
  * Themes: <html data-theme="light|dark">, <html data-contrast="high">, <html data-motion="reduced">,
  * set by applyAppearance() (src/lib/appearance.ts).
@@ -33,14 +34,35 @@
      (WCAG 1.4.11). --uwu-border stays for cards and dividers. */
   --uwu-control: #8a7d8b;
 
-  /* Brand */
-  --uwu-pink: #ff4d8d;
-  --uwu-pink-solid: #e11d74;
-  --uwu-pink-solid-hover: #c8165f;
-  --uwu-on-pink: #ffffff;
-  --uwu-pink-ink: #a3154f;
-  --uwu-pink-tint: #ffe4ef;
-  --uwu-pink-tint-strong: #ffd0e2;
+  /* The brand pink: the logo, the wordmark, Nyu, the website. It never follows the accent. */
+  --uwu-brand-pink: #ff4d8d;
+  --uwu-brand-pink-solid: #e11d74;
+
+  /* The accent (Darstellung → Akzentfarbe, <html data-accent>): selection, focus, the main action.
+     Pink unless the person picks violet, blue, teal or graphite; every preset below keeps the same
+     pairs as the pink (tests/contrast.test.ts). */
+  --uwu-accent: #ff4d8d;
+  --uwu-accent-solid: #e11d74;
+  --uwu-accent-solid-hover: #c8165f;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #a3154f;
+  --uwu-accent-tint: #ffe4ef;
+  --uwu-accent-tint-strong: #ffd0e2;
+  /* The swatches of AccentPicker: each preset's solid colour in this theme. */
+  --uwu-accent-preview-pink: #e11d74;
+  --uwu-accent-preview-violet: #7950da;
+  --uwu-accent-preview-blue: #1570d1;
+  --uwu-accent-preview-teal: #008287;
+  --uwu-accent-preview-graphite: #727078;
+  --uwu-on-accent-preview: #ffffff;
+  /* The names before 1.23, kept as aliases until 2.0 (`uwu-codemod accent` rewrites an app). */
+  --uwu-pink: var(--uwu-accent);
+  --uwu-pink-solid: var(--uwu-accent-solid);
+  --uwu-pink-solid-hover: var(--uwu-accent-solid-hover);
+  --uwu-on-pink: var(--uwu-on-accent);
+  --uwu-pink-ink: var(--uwu-accent-ink);
+  --uwu-pink-tint: var(--uwu-accent-tint);
+  --uwu-pink-tint-strong: var(--uwu-accent-tint-strong);
 
   /* States: plain for dots, icons and fills; -ink for text; -tint for backgrounds. */
   --uwu-danger: #d92d44;
@@ -113,12 +135,13 @@
 
   /* Elevation: shadows only for what floats (menus, dialogs, toasts, popovers). */
   --uwu-shadow-float: 0 12px 32px rgb(28 20 32 / 0.12), 0 2px 8px rgb(28 20 32 / 0.06);
-  --uwu-shadow-primary: 0 2px 10px rgb(225 29 116 / 0.25);
+  --uwu-shadow-primary: 0 2px 10px color-mix(in srgb, var(--uwu-accent-solid) 25%, transparent);
   /* A dragged card (dragDrop.ts): lifted higher than a menu, with a pink glow underneath. */
-  --uwu-shadow-drag: 0 20px 44px rgb(28 20 32 / 0.2), 0 6px 14px rgb(225 29 116 / 0.14);
+  --uwu-shadow-drag:
+    0 20px 44px rgb(28 20 32 / 0.2), 0 6px 14px color-mix(in srgb, var(--uwu-accent-solid) 14%, transparent);
   --uwu-shadow-nyu: 0 6px 10px rgb(194 48 111 / 0.12);
-  /* The focus ring: opaque --uwu-pink-solid, 3:1 against every surface (WCAG 1.4.11). */
-  --uwu-focus: 0 0 0 3px #e11d74;
+  /* The focus ring: opaque --uwu-accent-solid, 3:1 against every surface (WCAG 1.4.11). */
+  --uwu-focus: 0 0 0 3px var(--uwu-accent-solid);
 
   /* Space: one 4 px scale. A value that is not on it is a mistake, not a style. */
   --uwu-space-1: 4px;
@@ -311,6 +334,8 @@
 }
 
 :root[data-theme="dark"] {
+  --uwu-brand-pink: #ff7fac;
+  --uwu-brand-pink-solid: #ff7fac;
   --uwu-canvas: #141016;
   --uwu-surface: #1c171f;
   --uwu-elevated: #241e28;
@@ -322,13 +347,13 @@
   --uwu-border: #3a3040;
   --uwu-control: #7d7185;
 
-  --uwu-pink: #ff7fac;
-  --uwu-pink-solid: #ff7fac;
-  --uwu-pink-solid-hover: #ff9dbf;
-  --uwu-on-pink: #1c1420;
-  --uwu-pink-ink: #ffa3c4;
-  --uwu-pink-tint: #3a1a2a;
-  --uwu-pink-tint-strong: #4d2338;
+  --uwu-accent: #ff7fac;
+  --uwu-accent-solid: #ff7fac;
+  --uwu-accent-solid-hover: #ff9dbf;
+  --uwu-on-accent: #1c1420;
+  --uwu-accent-ink: #ffa3c4;
+  --uwu-accent-tint: #3a1a2a;
+  --uwu-accent-tint-strong: #4d2338;
 
   --uwu-danger: #ff6b7e;
   --uwu-danger-ink: #ff8a99;
@@ -383,9 +408,9 @@
   --uwu-sticker-shadow: drop-shadow(0 6px 10px rgb(0 0 0 / 0.55));
 
   --uwu-shadow-float: 0 12px 32px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.3);
-  --uwu-shadow-primary: 0 2px 10px rgb(255 127 172 / 0.2);
-  --uwu-shadow-drag: 0 20px 48px rgb(0 0 0 / 0.6), 0 6px 16px rgb(255 127 172 / 0.18);
-  --uwu-focus: 0 0 0 3px #ff7fac;
+  --uwu-shadow-primary: 0 2px 10px color-mix(in srgb, var(--uwu-accent-solid) 20%, transparent);
+  --uwu-shadow-drag:
+    0 20px 48px rgb(0 0 0 / 0.6), 0 6px 16px color-mix(in srgb, var(--uwu-accent-solid) 18%, transparent);
 
   color-scheme: dark;
 }
@@ -396,6 +421,8 @@
  * `html:root[…]` outranks an admin's accent colour (branding.css), so high contrast always wins.
  */
 html:root[data-contrast="high"] {
+  --uwu-brand-pink: #8a0046;
+  --uwu-brand-pink-solid: #8a0046;
   --uwu-canvas: #ffffff;
   --uwu-surface: #ffffff;
   --uwu-elevated: #eeeeee;
@@ -406,13 +433,13 @@ html:root[data-contrast="high"] {
   --uwu-border: #333333;
   --uwu-control: #000000;
 
-  --uwu-pink: #8a0046;
-  --uwu-pink-solid: #8a0046;
-  --uwu-pink-solid-hover: #6e0038;
-  --uwu-on-pink: #ffffff;
-  --uwu-pink-ink: #7a003c;
-  --uwu-pink-tint: #ffe4ef;
-  --uwu-pink-tint-strong: #ffc2d9;
+  --uwu-accent: #8a0046;
+  --uwu-accent-solid: #8a0046;
+  --uwu-accent-solid-hover: #6e0038;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #7a003c;
+  --uwu-accent-tint: #ffe4ef;
+  --uwu-accent-tint-strong: #ffc2d9;
 
   --uwu-danger: #8a0017;
   --uwu-danger-ink: #8a0017;
@@ -430,7 +457,7 @@ html:root[data-contrast="high"] {
   --uwu-window-bar: #000000;
   --uwu-window-bar-ink: #ffffff;
   --uwu-window-bar-accent: #ffa6c9;
-  --uwu-account-pink: #8a0046;
+  --uwu-account-pink: var(--uwu-brand-pink-solid);
   --uwu-focus: 0 0 0 3px #000000;
 
   /* Glass turns solid with a real border; M3 tones become plain surfaces. */
@@ -438,7 +465,7 @@ html:root[data-contrast="high"] {
   --uwu-glass-edge: #000000;
   --uwu-glass-highlight: #ffffff;
   --uwu-glass-shade: rgb(0 0 0 / 0);
-  --uwu-glass-selected: #ffe4ef;
+  --uwu-glass-selected: var(--uwu-accent-tint);
   --uwu-m3-surface: #ffffff;
   --uwu-m3-container: #ffffff;
   --uwu-m3-container-high: #eeeeee;
@@ -453,6 +480,8 @@ html:root[data-contrast="high"] {
 }
 
 html:root[data-contrast="high"][data-theme="dark"] {
+  --uwu-brand-pink: #ffa6c9;
+  --uwu-brand-pink-solid: #ffa6c9;
   --uwu-canvas: #000000;
   --uwu-surface: #000000;
   --uwu-elevated: #1f1f1f;
@@ -463,13 +492,13 @@ html:root[data-contrast="high"][data-theme="dark"] {
   --uwu-border: #d9d9d9;
   --uwu-control: #ffffff;
 
-  --uwu-pink: #ffa6c9;
-  --uwu-pink-solid: #ffa6c9;
-  --uwu-pink-solid-hover: #ffc2d9;
-  --uwu-on-pink: #000000;
-  --uwu-pink-ink: #ffc2d9;
-  --uwu-pink-tint: #4a0f2c;
-  --uwu-pink-tint-strong: #5c1236;
+  --uwu-accent: #ffa6c9;
+  --uwu-accent-solid: #ffa6c9;
+  --uwu-accent-solid-hover: #ffc2d9;
+  --uwu-on-accent: #000000;
+  --uwu-accent-ink: #ffc2d9;
+  --uwu-accent-tint: #4a0f2c;
+  --uwu-accent-tint-strong: #5c1236;
 
   --uwu-danger: #ff9aa8;
   --uwu-danger-ink: #ff9aa8;
@@ -487,13 +516,13 @@ html:root[data-contrast="high"][data-theme="dark"] {
   --uwu-window-bar: #1f1f1f;
   --uwu-window-bar-ink: #ffffff;
   --uwu-window-bar-accent: #ffa6c9;
-  --uwu-account-pink: #ffa6c9;
+  --uwu-account-pink: var(--uwu-brand-pink-solid);
   --uwu-focus: 0 0 0 3px #ffffff;
 
   --uwu-glass: #000000;
   --uwu-glass-edge: #ffffff;
   --uwu-glass-highlight: #000000;
-  --uwu-glass-selected: #4a0f2c;
+  --uwu-glass-selected: var(--uwu-accent-tint);
   --uwu-m3-surface: #000000;
   --uwu-m3-container: #000000;
   --uwu-m3-container-high: #1f1f1f;
@@ -504,4 +533,218 @@ html:root[data-contrast="high"][data-theme="dark"] {
   --uwu-dot: #333333;
   --uwu-sticker-edge: #000000;
   --uwu-sticker-shadow: drop-shadow(0 0 1px rgb(255 255 255 / 1));
+}
+
+/*
+ * Accent presets (Darstellung → Akzentfarbe; applyAppearance sets data-accent). Computed in OKLCH
+ * for the same pairs as the pink: white or plum text on -solid at 4.5:1 (7:1 in high contrast),
+ * -ink as text on every surface and tint, -solid as a mark at 3:1. Pink needs no block: it is the
+ * default above. Each preset covers all four themes, so high contrast still wins on specificity.
+ */
+:root[data-accent="violet"] {
+  --uwu-accent: #9874ff;
+  --uwu-accent-solid: #7950da;
+  --uwu-accent-solid-hover: #683cc5;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #5d2eb8;
+  --uwu-accent-tint: #eeecff;
+  --uwu-accent-tint-strong: #e1dcff;
+  --uwu-toast-accent: #bfb1ff;
+  --uwu-window-bar-accent: #bfb1ff;
+  --uwu-m3-indicator: #ded8ff;
+}
+
+:root[data-theme="dark"][data-accent="violet"] {
+  --uwu-accent: #bfb1ff;
+  --uwu-accent-solid: #bfb1ff;
+  --uwu-accent-solid-hover: #d2c9ff;
+  --uwu-on-accent: #1c1420;
+  --uwu-accent-ink: #d1c9ff;
+  --uwu-accent-tint: #27213f;
+  --uwu-accent-tint-strong: #342a55;
+  --uwu-toast-accent: #511aa7;
+  --uwu-window-bar-accent: #bfb1ff;
+  --uwu-m3-indicator: #393059;
+}
+
+html:root[data-contrast="high"][data-accent="violet"] {
+  --uwu-accent: #5623ae;
+  --uwu-accent-solid: #5623ae;
+  --uwu-accent-solid-hover: #47029a;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #5420ac;
+  --uwu-accent-tint: #eeecff;
+  --uwu-accent-tint-strong: #e1dcff;
+  --uwu-toast-accent: #bfb1ff;
+  --uwu-window-bar-accent: #bfb1ff;
+  --uwu-m3-indicator: #ded8ff;
+}
+
+html:root[data-contrast="high"][data-theme="dark"][data-accent="violet"] {
+  --uwu-accent: #d1c9ff;
+  --uwu-accent-solid: #d1c9ff;
+  --uwu-accent-solid-hover: #e4e0ff;
+  --uwu-on-accent: #000000;
+  --uwu-accent-ink: #d1c9ff;
+  --uwu-accent-tint: #27213f;
+  --uwu-accent-tint-strong: #342a55;
+  --uwu-toast-accent: #511aa7;
+  --uwu-window-bar-accent: #bfb1ff;
+  --uwu-m3-indicator: #393059;
+}
+
+:root[data-accent="blue"] {
+  --uwu-accent: #3f93f7;
+  --uwu-accent-solid: #1570d1;
+  --uwu-accent-solid-hover: #005eb8;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #0053a5;
+  --uwu-accent-tint: #e4f0ff;
+  --uwu-accent-tint-strong: #cee3ff;
+  --uwu-toast-accent: #91c1ff;
+  --uwu-window-bar-accent: #91c1ff;
+  --uwu-m3-indicator: #c9e0ff;
+}
+
+:root[data-theme="dark"][data-accent="blue"] {
+  --uwu-accent: #91c1ff;
+  --uwu-accent-solid: #91c1ff;
+  --uwu-accent-solid-hover: #b3d4ff;
+  --uwu-on-accent: #1c1420;
+  --uwu-accent-ink: #b3d4ff;
+  --uwu-accent-tint: #132741;
+  --uwu-accent-tint-strong: #153358;
+  --uwu-toast-accent: #00468c;
+  --uwu-window-bar-accent: #91c1ff;
+  --uwu-m3-indicator: #1d395b;
+}
+
+html:root[data-contrast="high"][data-accent="blue"] {
+  --uwu-accent: #004b96;
+  --uwu-accent-solid: #004b96;
+  --uwu-accent-solid-hover: #003b79;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #00458b;
+  --uwu-accent-tint: #e4f0ff;
+  --uwu-accent-tint-strong: #cee3ff;
+  --uwu-toast-accent: #91c1ff;
+  --uwu-window-bar-accent: #91c1ff;
+  --uwu-m3-indicator: #c9e0ff;
+}
+
+html:root[data-contrast="high"][data-theme="dark"][data-accent="blue"] {
+  --uwu-accent: #b3d4ff;
+  --uwu-accent-solid: #b3d4ff;
+  --uwu-accent-solid-hover: #d4e7ff;
+  --uwu-on-accent: #000000;
+  --uwu-accent-ink: #b3d4ff;
+  --uwu-accent-tint: #132741;
+  --uwu-accent-tint-strong: #153358;
+  --uwu-toast-accent: #00468c;
+  --uwu-window-bar-accent: #91c1ff;
+  --uwu-m3-indicator: #1d395b;
+}
+
+:root[data-accent="teal"] {
+  --uwu-accent: #0ea5ac;
+  --uwu-accent-solid: #008287;
+  --uwu-accent-solid-hover: #006f73;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #006266;
+  --uwu-accent-tint: #ccf8fa;
+  --uwu-accent-tint-strong: #aaf0f4;
+  --uwu-toast-accent: #56d3da;
+  --uwu-window-bar-accent: #56d3da;
+  --uwu-m3-indicator: #a6edf0;
+}
+
+:root[data-theme="dark"][data-accent="teal"] {
+  --uwu-accent: #56d3da;
+  --uwu-accent-solid: #56d3da;
+  --uwu-accent-solid-hover: #6ce7ed;
+  --uwu-on-accent: #1c1420;
+  --uwu-accent-ink: #6ce7ed;
+  --uwu-accent-tint: #002d2f;
+  --uwu-accent-tint-strong: #003b3e;
+  --uwu-toast-accent: #005256;
+  --uwu-window-bar-accent: #56d3da;
+  --uwu-m3-indicator: #004144;
+}
+
+html:root[data-contrast="high"][data-accent="teal"] {
+  --uwu-accent: #00585c;
+  --uwu-accent-solid: #00585c;
+  --uwu-accent-solid-hover: #004649;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #005054;
+  --uwu-accent-tint: #ccf8fa;
+  --uwu-accent-tint-strong: #aaf0f4;
+  --uwu-toast-accent: #56d3da;
+  --uwu-window-bar-accent: #56d3da;
+  --uwu-m3-indicator: #a6edf0;
+}
+
+html:root[data-contrast="high"][data-theme="dark"][data-accent="teal"] {
+  --uwu-accent: #6ce7ed;
+  --uwu-accent-solid: #6ce7ed;
+  --uwu-accent-solid-hover: #8df9ff;
+  --uwu-on-accent: #000000;
+  --uwu-accent-ink: #6ce7ed;
+  --uwu-accent-tint: #002d2f;
+  --uwu-accent-tint-strong: #003b3e;
+  --uwu-toast-accent: #005256;
+  --uwu-window-bar-accent: #56d3da;
+  --uwu-m3-indicator: #004144;
+}
+
+:root[data-accent="graphite"] {
+  --uwu-accent: #939199;
+  --uwu-accent-solid: #727078;
+  --uwu-accent-solid-hover: #615f66;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #56545b;
+  --uwu-accent-tint: #efedf6;
+  --uwu-accent-tint-strong: #e2e0e8;
+  --uwu-toast-accent: #bfbcc5;
+  --uwu-window-bar-accent: #bfbcc5;
+  --uwu-m3-indicator: #dfdce5;
+}
+
+:root[data-theme="dark"][data-accent="graphite"] {
+  --uwu-accent: #bfbcc4;
+  --uwu-accent-solid: #bfbcc4;
+  --uwu-accent-solid-hover: #d2cfd8;
+  --uwu-on-accent: #1c1420;
+  --uwu-accent-ink: #d2cfd8;
+  --uwu-accent-tint: #27252c;
+  --uwu-accent-tint-strong: #343238;
+  --uwu-toast-accent: #48464d;
+  --uwu-window-bar-accent: #bfbcc5;
+  --uwu-m3-indicator: #39373d;
+}
+
+html:root[data-contrast="high"][data-accent="graphite"] {
+  --uwu-accent: #4e4c53;
+  --uwu-accent-solid: #4e4c53;
+  --uwu-accent-solid-hover: #3e3c43;
+  --uwu-on-accent: #ffffff;
+  --uwu-accent-ink: #47444b;
+  --uwu-accent-tint: #efedf6;
+  --uwu-accent-tint-strong: #e2e0e8;
+  --uwu-toast-accent: #bfbcc5;
+  --uwu-window-bar-accent: #bfbcc5;
+  --uwu-m3-indicator: #dfdce5;
+}
+
+html:root[data-contrast="high"][data-theme="dark"][data-accent="graphite"] {
+  --uwu-accent: #d2cfd8;
+  --uwu-accent-solid: #d2cfd8;
+  --uwu-accent-solid-hover: #e5e3eb;
+  --uwu-on-accent: #000000;
+  --uwu-accent-ink: #d2cfd8;
+  --uwu-accent-tint: #27252c;
+  --uwu-accent-tint-strong: #343238;
+  --uwu-toast-accent: #48464d;
+  --uwu-window-bar-accent: #bfbcc5;
+  --uwu-m3-indicator: #39373d;
 }

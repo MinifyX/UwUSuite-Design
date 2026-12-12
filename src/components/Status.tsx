@@ -6,7 +6,7 @@ export type StatusState = "online" | "connecting" | "offline" | "error" | "dange
 const DOTS: Record<StatusState, string> = {
   online: "bg-success",
   // The one place pink means a state: something is starting, and it pulses.
-  connecting: "bg-pink animate-pulse-soft",
+  connecting: "bg-accent animate-pulse-soft",
   offline: "bg-offline",
   error: "bg-warning",
   // Broken, not just in need of a look: a failed check, a stopped service.

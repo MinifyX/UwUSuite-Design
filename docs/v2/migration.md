@@ -4,6 +4,15 @@ No big bang. The large systems that switched to a new system on a fixed date spe
 2.0 comes in four phases, each its own release. `n` is the first minor release that starts the work (1.21.0 already
 shipped drag and drop, so `n` is 1.22 at the earliest); other features may ship in between.
 
+> **Status 1.23.0:** Phase 1 and the accent half of Phase 2 shipped together, because the lint
+> rule for renamed tokens needs the new names. Shipped: `uwu-lint` (errors for raw colours, see
+> [lint](../lint.md)), the adoption report (`uwu-lint --report`), the accent tokens with `pink-*`
+> as aliases, five accent presets for the person (Darstellung → Akzentfarbe), `brand-pink`,
+> `uwu-codemod accent` (named `uwu-codemod`, not `uwu-migrate`), and Swift, Kotlin and DTCG output.
+> Changed decision: `tokens.css` stays the source in 1.x and the DTCG files are generated from it
+> (`dist/tokens/`), not the other way round; the switch waits for 2.0. Still open: primitive
+> ramps, `info`, `chart-*`, density tokens, screenshot tests.
+
 ## Phase 1 · n: foundation, nothing looks different
 
 - `tokens/*.json` in DTCG format; `tokens.css` is generated from it and identical apart from comments.

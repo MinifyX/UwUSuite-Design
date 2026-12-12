@@ -103,14 +103,14 @@ export function Tabs<T extends string>({
                 "h-8 rounded-full px-4",
                 selected
                   ? // As in Segmented: in high contrast the choice also gets an ink outline.
-                    "bg-surface text-pink-ink shadow-sm contrast-high:outline-2 contrast-high:-outline-offset-2 contrast-high:outline-ink"
+                    "bg-surface text-accent-ink shadow-sm contrast-high:outline-2 contrast-high:-outline-offset-2 contrast-high:outline-ink"
                   : "text-muted not-disabled:hover:text-ink",
               ]
             : [
                 // The underline sits on the list's hairline, so the picked tab has a shape, not only a colour.
                 "-mb-px h-9 rounded-t-small border-b-2 px-3",
                 selected
-                  ? "border-pink-solid text-pink-ink"
+                  ? "border-accent-solid text-accent-ink"
                   : "border-transparent text-muted not-disabled:hover:bg-elevated not-disabled:hover:text-ink",
               ],
         );

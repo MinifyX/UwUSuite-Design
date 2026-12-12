@@ -42,7 +42,7 @@ export function ProgressBar({ share, label, kind = "progress", className }: Prog
         ref={fill}
         className={clsx(
           "h-full w-0 rounded-full motion-safe:transition-[width] motion-safe:duration-(--uwu-duration-count) motion-safe:ease-(--uwu-ease-out)",
-          usage && value > 0.9 ? "bg-danger" : usage && value > 0.75 ? "bg-warning" : "bg-pink-solid",
+          usage && value > 0.9 ? "bg-danger" : usage && value > 0.75 ? "bg-warning" : "bg-accent-solid",
         )}
       />
     </div>

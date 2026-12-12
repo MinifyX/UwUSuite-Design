@@ -14,7 +14,17 @@ export function block(selector: string): Record<string, string> {
   return out;
 }
 
-export const THEMES = {
+/** Follows var(--x) within one theme, as the browser does. */
+function resolve(raw: Record<string, string>): Record<string, string> {
+  const get = (name: string, depth = 0): string | undefined => {
+    const value = raw[name];
+    if (value === undefined || depth > 10) return value;
+    return value.replace(/var\((--[\w-]+)\)/g, (m, ref: string) => get(ref, depth + 1) ?? m);
+  };
+  return Object.fromEntries(Object.keys(raw).map((name) => [name, get(name)!]));
+}
+
+const RAW = {
   light: block(":root"),
   dark: { ...block(":root"), ...block(':root[data-theme="dark"]') },
   "high-light": { ...block(":root"), ...block('html:root[data-contrast="high"]') },
@@ -24,9 +34,31 @@ export const THEMES = {
     ...block('html:root[data-contrast="high"]'),
     ...block('html:root[data-contrast="high"][data-theme="dark"]'),
   },
-} as const;
+};
 
-export type ThemeName = keyof typeof THEMES;
+export const THEMES = Object.fromEntries(Object.entries(RAW).map(([name, raw]) => [name, resolve(raw)])) as Record<
+  keyof typeof RAW,
+  Record<string, string>
+>;
+
+export type ThemeName = keyof typeof RAW;
+
+/** Every theme again with an accent preset (data-accent) on top. */
+export function withAccent(accent: string): Record<ThemeName, Record<string, string>> {
+  const pick = (selector: string) => (tokensCss.includes(`${selector} {`) ? block(selector) : {});
+  return {
+    light: resolve({ ...RAW.light, ...pick(`:root[data-accent="${accent}"]`) }),
+    dark: resolve({ ...RAW.dark, ...pick(`:root[data-theme="dark"][data-accent="${accent}"]`) }),
+    "high-light": resolve({
+      ...RAW["high-light"],
+      ...pick(`html:root[data-contrast="high"][data-accent="${accent}"]`),
+    }),
+    "high-dark": resolve({
+      ...RAW["high-dark"],
+      ...pick(`html:root[data-contrast="high"][data-theme="dark"][data-accent="${accent}"]`),
+    }),
+  };
+}
 
 function channel(value: number) {
   const c = value / 255;

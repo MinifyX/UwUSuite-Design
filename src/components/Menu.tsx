@@ -251,7 +251,7 @@ function Entries({ entries, close }: { entries: (MenuItem | "separator")[]; clos
           item.onSelect();
         }}
         className={clsx(
-          "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-meta font-medium break-words hover:bg-pink-tint/60 focus:bg-pink-tint/60 focus:outline-hidden disabled:opacity-50",
+          "flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-meta font-medium break-words hover:bg-accent-tint/60 focus:bg-accent-tint/60 focus:outline-hidden disabled:opacity-50",
           item.danger && "text-danger-ink",
         )}
       >

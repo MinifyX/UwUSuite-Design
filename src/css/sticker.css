@@ -132,15 +132,15 @@
   }
 
   .uwu-chip--beta {
-    background: var(--uwu-pink-tint);
+    background: var(--uwu-accent-tint);
     box-shadow: none;
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
   }
 
   .uwu-chip--new {
-    background: var(--uwu-pink-solid);
+    background: var(--uwu-accent-solid);
     box-shadow: none;
-    color: var(--uwu-on-pink);
+    color: var(--uwu-on-accent);
   }
 
   .uwu-fact {
@@ -156,7 +156,7 @@
   }
 
   .uwu-fact > b {
-    color: var(--uwu-pink-ink);
+    color: var(--uwu-accent-ink);
     font-size: 1.35em;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
@@ -178,8 +178,8 @@
   /* ---- Highlighter ---- */
   .uwu-mark {
     padding-inline: 0.08em;
-    background: linear-gradient(transparent 58%, var(--uwu-pink-tint) 0);
-    color: var(--uwu-pink-ink);
+    background: linear-gradient(transparent 58%, var(--uwu-accent-tint) 0);
+    color: var(--uwu-accent-ink);
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }

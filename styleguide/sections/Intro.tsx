@@ -47,7 +47,7 @@ export function Intro() {
             ["Lokal und still.", "Keine Schrift, kein Icon und kein Bild aus dem Netz. Alles ist gebündelt."],
           ].map(([title, text], index) => (
             <li key={index} className="flex gap-3 rounded-card border border-hairline bg-surface p-4">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-pink-tint text-meta font-bold text-pink-ink">
+              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent-tint text-meta font-bold text-accent-ink">
                 {index + 1}
               </span>
               <span className="flex flex-col gap-1">

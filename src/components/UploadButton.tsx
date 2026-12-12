@@ -122,13 +122,13 @@ export function UploadButton({
           "phone:h-auto phone:min-h-12 phone:min-w-0",
           "motion-safe:transition-[background,border-color,color,scale] motion-safe:duration-(--uwu-duration-base) motion-safe:ease-(--uwu-ease-pop)",
           status === "done"
-            ? "border-transparent bg-pink-solid text-on-pink shadow-primary"
+            ? "border-transparent bg-accent-solid text-on-accent shadow-primary"
             : status === "error"
               ? "border-danger bg-danger-tint text-danger-ink"
               : busy
                 ? "cursor-progress border-line bg-surface text-ink"
                 : over
-                  ? "scale-105 border-pink-solid bg-pink-tint text-pink-ink"
+                  ? "scale-105 border-accent-solid bg-accent-tint text-accent-ink"
                   : "border-dashed border-line bg-surface text-ink hover:border-faint hover:bg-elevated",
         )}
       >
@@ -136,7 +136,7 @@ export function UploadButton({
           ref={fill}
           aria-hidden
           className={clsx(
-            "absolute inset-y-0 left-0 -z-10 w-0 bg-pink-tint",
+            "absolute inset-y-0 left-0 -z-10 w-0 bg-accent-tint",
             !busy && "hidden",
             known
               ? "motion-safe:transition-[width] motion-safe:duration-(--uwu-duration-count) motion-safe:ease-(--uwu-ease-out)"

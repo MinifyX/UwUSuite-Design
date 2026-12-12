@@ -74,6 +74,14 @@ with no release of its own: the change ships with the app's next release.
    for the macOS menu bar.
 10. **Docs:** cut `docs/design.md` down to what is special about the app, and
     link here for the rest.
+11. **Accent (1.23):** run `pnpm exec uwu-codemod accent`, check the diff (brand
+    art stays on `brand-pink`), and add Darstellung → Akzentfarbe with
+    `<AccentPicker>`; store `accent` next to `theme`, `contrast` and `motion`, so
+    `bootScript` restores it before the first paint.
+12. **Lint (1.23):** add `uwu-lint` to the app's `lint` script and list content
+    colours (editor themes, colours a user picked) under `uwuLint.ignore`
+    ([lint](lint.md)). Fix the rest or propose tokens; start with
+    `uwu-lint --report` to see how much there is.
 
 ## Per app
 

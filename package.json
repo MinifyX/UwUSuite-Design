@@ -1,6 +1,6 @@
 {
   "name": "@uwusuite/design",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "description": "The UwUSuite design package: tokens, Tailwind theme, UwU Sans, icon rules, React components, Nyu and the app icon tool.",
   "license": "MIT",
   "type": "module",
@@ -23,7 +23,9 @@
     "DESIGN.md"
   ],
   "bin": {
-    "uwu-icons": "./bin/uwu-icons.mjs"
+    "uwu-icons": "./bin/uwu-icons.mjs",
+    "uwu-lint": "./bin/uwu-lint.mjs",
+    "uwu-codemod": "./bin/uwu-codemod.mjs"
   },
   "exports": {
     ".": {
@@ -41,6 +43,7 @@
     "./tailwind.css": "./dist/css/tailwind.css",
     "./plain.css": "./dist/css/plain.css",
     "./tokens.css": "./dist/css/tokens.css",
+    "./tokens/*": "./dist/tokens/*",
     "./fonts.css": "./dist/css/fonts.css",
     "./font-picker.css": "./dist/css/font-picker.css",
     "./base.css": "./dist/css/base.css",

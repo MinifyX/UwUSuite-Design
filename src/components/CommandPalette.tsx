@@ -216,7 +216,7 @@ export function CommandPalette({
                   run(current, event.ctrlKey || event.metaKey);
                 }
               }}
-              className="h-full min-w-0 flex-auto bg-transparent text-reading text-ink caret-pink placeholder:text-muted focus:outline-hidden focus-visible:shadow-none"
+              className="h-full min-w-0 flex-auto bg-transparent text-reading text-ink caret-accent placeholder:text-muted focus:outline-hidden focus-visible:shadow-none"
             />
             <kbd aria-hidden className="rounded-small border border-line px-1.5 py-0.5 text-caption text-muted">
               Esc
@@ -254,10 +254,10 @@ export function CommandPalette({
                     onMouseDown={(event) => event.preventDefault()}
                     onMouseMove={() => !item.disabled && item !== current && setActive(item.id)}
                     onClick={(event) => run(item, event.ctrlKey || event.metaKey)}
-                    className="group flex min-h-10 shrink-0 cursor-default items-center gap-3 rounded-xl px-3 py-1.5 text-body aria-disabled:opacity-50 aria-selected:bg-pink-tint aria-selected:text-pink-ink contrast-high:aria-selected:outline-2 contrast-high:aria-selected:-outline-offset-2 contrast-high:aria-selected:outline-ink"
+                    className="group flex min-h-10 shrink-0 cursor-default items-center gap-3 rounded-xl px-3 py-1.5 text-body aria-disabled:opacity-50 aria-selected:bg-accent-tint aria-selected:text-accent-ink contrast-high:aria-selected:outline-2 contrast-high:aria-selected:-outline-offset-2 contrast-high:aria-selected:outline-ink"
                   >
                     {item.icon && (
-                      <span className="flex shrink-0 text-muted group-aria-selected:text-pink-ink" aria-hidden>
+                      <span className="flex shrink-0 text-muted group-aria-selected:text-accent-ink" aria-hidden>
                         {item.icon}
                       </span>
                     )}

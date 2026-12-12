@@ -80,7 +80,7 @@ export function Icons() {
                     width="20"
                     height="20"
                     fill="none"
-                    stroke="var(--uwu-pink-tint-strong)"
+                    stroke="var(--uwu-accent-tint-strong)"
                     strokeWidth={0.3}
                     strokeDasharray="1 1"
                   />
@@ -109,8 +109,8 @@ export function Icons() {
           <span className="inline-flex items-center gap-1.5 text-meta text-danger-ink">
             <Icon icon={ICONS.error} /> Nicht gesendet
           </span>
-          <span className="inline-flex items-center gap-1.5 text-meta text-pink-ink">
-            <Icon icon={Heart} className="fill-pink" /> Gefüllt nur als Zustand
+          <span className="inline-flex items-center gap-1.5 text-meta text-accent-ink">
+            <Icon icon={Heart} className="fill-accent" /> Gefüllt nur als Zustand
           </span>
         </Panel>
       </Sub>
