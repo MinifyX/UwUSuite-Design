@@ -1,17 +1,60 @@
-use gpui::{App, ElementId, FontWeight, Role, SharedString, Window, div, prelude::*, px};
+use std::rc::Rc;
 
-use crate::{UwuThemeExt, tokens::size};
+use gpui::{
+    App, ElementId, FontWeight, MouseButton, Role, SharedString, Window, div, prelude::*, px,
+};
 
-type SelectHandler = Box<dyn Fn(usize, &mut Window, &mut App)>;
+use crate::{Icon, UwuThemeExt, tokens::size};
+
+type IndexHandler = Box<dyn Fn(usize, &mut Window, &mut App)>;
+
+/// One tab: its label and whether it has unsaved changes.
+#[derive(Clone, Debug)]
+pub struct TabItem {
+    label: SharedString,
+    dirty: bool,
+    closable: bool,
+}
+
+impl TabItem {
+    pub fn new(label: impl Into<SharedString>) -> Self {
+        Self {
+            label: label.into(),
+            dirty: false,
+            closable: true,
+        }
+    }
+
+    /// Unsaved changes: a ● where the close button sits; hovering the tab shows the close button.
+    pub fn dirty(mut self, dirty: bool) -> Self {
+        self.dirty = dirty;
+        self
+    }
+
+    /// Whether this tab gets a close button when the row has `on_close` (default yes).
+    pub fn closable(mut self, closable: bool) -> Self {
+        self.closable = closable;
+        self
+    }
+}
+
+impl<T: Into<SharedString>> From<T> for TabItem {
+    fn from(label: T) -> Self {
+        Self::new(label)
+    }
+}
 
 /// A row of tabs with an underline on the picked one (the `line` look of Tabs.tsx). The owner
-/// keeps the selection; `on_select` gets the picked index.
+/// keeps the selection and the list; `on_select` gets the picked index, `on_close` (close button,
+/// middle click) the closed one. With `on_close` every closable tab gets a close button: always
+/// on the selected tab, on hover on the others, and in place of the ● of a dirty tab.
 #[derive(IntoElement)]
 pub struct Tabs {
     id: ElementId,
-    tabs: Vec<SharedString>,
+    tabs: Vec<TabItem>,
     selected: usize,
-    on_select: Option<SelectHandler>,
+    on_select: Option<IndexHandler>,
+    on_close: Option<IndexHandler>,
 }
 
 impl Tabs {
@@ -21,11 +64,19 @@ impl Tabs {
             tabs: Vec::new(),
             selected: 0,
             on_select: None,
+            on_close: None,
         }
     }
 
-    pub fn tab(mut self, label: impl Into<SharedString>) -> Self {
-        self.tabs.push(label.into());
+    /// A tab: a label, or a [`TabItem`] for one with unsaved changes.
+    pub fn tab(mut self, tab: impl Into<TabItem>) -> Self {
+        self.tabs.push(tab.into());
+        self
+    }
+
+    /// Several tabs at once.
+    pub fn children_tabs(mut self, tabs: impl IntoIterator<Item = impl Into<TabItem>>) -> Self {
+        self.tabs.extend(tabs.into_iter().map(Into::into));
         self
     }
 
@@ -38,13 +89,20 @@ impl Tabs {
         self.on_select = Some(Box::new(f));
         self
     }
+
+    /// Makes the tabs closable. Asking about unsaved changes is the owner's job.
+    pub fn on_close(mut self, f: impl Fn(usize, &mut Window, &mut App) + 'static) -> Self {
+        self.on_close = Some(Box::new(f));
+        self
+    }
 }
 
 impl RenderOnce for Tabs {
     fn render(self, _: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = cx.uwu();
         let c = theme.colors;
-        let on_select = self.on_select.map(std::rc::Rc::new);
+        let on_select = self.on_select.map(Rc::new);
+        let on_close = self.on_close.map(Rc::new);
         div()
             .id(self.id.clone())
             .role(Role::TabList)
@@ -52,17 +110,81 @@ impl RenderOnce for Tabs {
             .gap(px(4.))
             .border_b_1()
             .border_color(c.hairline)
-            .children(self.tabs.into_iter().enumerate().map(|(ix, label)| {
+            .children(self.tabs.into_iter().enumerate().map(|(ix, tab)| {
                 let selected = ix == self.selected;
                 let ring = theme.focus_ring();
+                let group: SharedString = format!("{}-tab-{ix}", self.id).into();
+                let name: SharedString = if tab.dirty {
+                    format!("{}, ungespeichert", tab.label).into()
+                } else {
+                    tab.label.clone()
+                };
+                let close = on_close.clone().filter(|_| tab.closable);
+                let mark = if selected { c.accent_ink } else { c.ink };
+
+                // The close button, or the ● that stands in its place.
+                let slot = close.clone().map(|f| {
+                    let show_x = selected && !tab.dirty;
+                    div()
+                        .id(ElementId::NamedInteger(
+                            format!("{}-close", self.id).into(),
+                            ix as u64,
+                        ))
+                        .role(Role::Button)
+                        .aria_label(SharedString::from(format!("{} schließen", tab.label)))
+                        .focusable()
+                        .tab_stop(true)
+                        .relative()
+                        .flex_none()
+                        .size(px(24.))
+                        .ml(px(4.))
+                        .mr(px(-6.))
+                        .rounded(px(size::RADIUS_SMALL))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .hover(|s| s.bg(c.hairline))
+                        .focus_visible(|s| s.shadow(theme.focus_ring()))
+                        .on_click(move |_, window, cx| {
+                            cx.stop_propagation();
+                            f(ix, window, cx)
+                        })
+                        .child(
+                            div()
+                                .when(!show_x, |d| d.opacity(0.))
+                                .group_hover(group.clone(), |s| s.opacity(1.))
+                                .child(Icon::Close.el(mark)),
+                        )
+                        .when(tab.dirty, |d| {
+                            d.child(
+                                div()
+                                    .absolute()
+                                    .size(px(8.))
+                                    .rounded_full()
+                                    .bg(mark)
+                                    .group_hover(group.clone(), |s| s.opacity(0.)),
+                            )
+                        })
+                });
+                // Without close buttons a dirty tab still shows its ●.
+                let dot = (slot.is_none() && tab.dirty).then(|| {
+                    div()
+                        .flex_none()
+                        .ml(px(8.))
+                        .size(px(8.))
+                        .rounded_full()
+                        .bg(mark)
+                });
+
                 div()
                     .id(ElementId::NamedInteger(
                         format!("{}-tab", self.id).into(),
                         ix as u64,
                     ))
+                    .group(group.clone())
                     .role(Role::Tab)
                     .aria_selected(selected)
-                    .aria_label(label.clone())
+                    .aria_label(name)
                     .focusable()
                     .tab_stop(true)
                     .cursor_pointer()
@@ -88,7 +210,15 @@ impl RenderOnce for Tabs {
                     .when_some(on_select.clone(), |el, f| {
                         el.on_click(move |_, window, cx| f(ix, window, cx))
                     })
-                    .child(label)
+                    .when_some(close, |el, f| {
+                        el.on_mouse_down(MouseButton::Middle, move |_, window, cx| {
+                            cx.stop_propagation();
+                            f(ix, window, cx)
+                        })
+                    })
+                    .child(tab.label)
+                    .children(dot)
+                    .children(slot)
             }))
     }
 }

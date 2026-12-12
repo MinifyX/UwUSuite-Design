@@ -31,7 +31,7 @@ pub use button::{Button, ButtonSize, ButtonVariant};
 pub use icons::Icon;
 pub use input::{TextInput, TextInputEvent};
 pub use status_bar::{StatusBar, StatusDot, StatusState};
-pub use tabs::Tabs;
+pub use tabs::{TabItem, Tabs};
 pub use theme::{KIT_THEME_SET, UwuTheme, UwuThemeExt, follow_system_appearance};
 pub use toggle::{Checkbox, Radio};
 pub use tooltip::Tooltip;

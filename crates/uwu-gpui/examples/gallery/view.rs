@@ -2,12 +2,14 @@
 
 use gpui::{App, Context, Entity, FontWeight, Rgba, SharedString, Window, div, prelude::*, px};
 use uwu_gpui::{
-    Button, ButtonSize, Checkbox, Icon, MONO, Radio, StatusBar, StatusDot, StatusState, Tabs,
-    TextInput, UwuTheme, UwuThemeExt, tokens::size,
+    Button, ButtonSize, Checkbox, Icon, MONO, Radio, StatusBar, StatusDot, StatusState, TabItem,
+    Tabs, TextInput, UwuTheme, UwuThemeExt, tokens::size,
 };
 
 pub struct Gallery {
-    tab: usize,
+    pub tab: usize,
+    docs: Vec<(&'static str, bool)>,
+    doc: usize,
     wrap: bool,
     autosave: bool,
     encoding: usize,
@@ -25,6 +27,12 @@ impl Gallery {
         let search = cx.new(|cx| TextInput::new("Suchen", cx).placeholder("In allen Tabs suchen…"));
         Self {
             tab: 0,
+            docs: vec![
+                ("Notizen.md", true),
+                ("Einkauf.txt", false),
+                ("Ideen.md", true),
+            ],
+            doc: 0,
             wrap: true,
             autosave: false,
             encoding: 0,
@@ -127,6 +135,35 @@ impl Render for Gallery {
                             .label("Groß"),
                     ),
             );
+
+        let docs = section("Tabs", cx).child(
+            Tabs::new("docs")
+                .children_tabs(
+                    self.docs
+                        .iter()
+                        .map(|(name, dirty)| TabItem::new(*name).dirty(*dirty)),
+                )
+                .selected(self.doc)
+                .on_select({
+                    let this = this.clone();
+                    move |ix, _, cx| {
+                        this.update(cx, |g, cx| {
+                            g.doc = ix;
+                            cx.notify()
+                        })
+                    }
+                })
+                .on_close({
+                    let this = this.clone();
+                    move |ix, _, cx| {
+                        this.update(cx, |g, cx| {
+                            g.docs.remove(ix);
+                            g.doc = g.doc.min(g.docs.len().saturating_sub(1));
+                            cx.notify()
+                        })
+                    }
+                }),
+        );
 
         let fields = section("Eingabe", cx)
             .child(div().w(px(320.)).child(self.name.clone()))
@@ -248,6 +285,7 @@ impl Render for Gallery {
                 .flex_col()
                 .gap(px(28.))
                 .child(buttons)
+                .child(docs)
                 .child(fields)
                 .child(choices)
                 .child(type_)
