@@ -23,7 +23,7 @@ export const NavButton = forwardRef<HTMLButtonElement, NavButtonProps>(function 
   ref,
 ) {
   const platform = useMobilePlatform(explicit);
-  const showText = text || !Glyph;
+  const showText = text || (!Glyph && !children);
   return (
     <button
       ref={ref}

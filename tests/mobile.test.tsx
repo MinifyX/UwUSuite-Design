@@ -8,7 +8,7 @@ import { Fab, MobileToaster, Stepper } from "../src/mobile/Controls";
 import { useKeyboardShortcut, useLongPress } from "../src/mobile/hooks";
 import { UwuLabels } from "../src/lib/labels";
 import { ListRow, ListSection } from "../src/mobile/List";
-import { Screen } from "../src/mobile/NavBar";
+import { NavButton, Screen } from "../src/mobile/NavBar";
 import { Sheet } from "../src/mobile/Sheet";
 import { MobileShell } from "../src/mobile/Shell";
 import { SidebarRow, SplitView } from "../src/mobile/SplitView";
@@ -90,6 +90,23 @@ describe("Screen", () => {
     fireEvent.click(screen.getByRole("button", { name: "Zurück" }));
     expect(back).toHaveBeenCalled();
     expect(screen.getByRole("button", { name: "Neu" })).toBeTruthy();
+  });
+});
+
+describe("NavButton", () => {
+  it("stays round with its own content (an avatar) and keeps its name", () => {
+    render(
+      <NavButton label="Konten" platform="ios">
+        <img alt="" src="data:," />
+      </NavButton>,
+    );
+    const button = screen.getByRole("button", { name: "Konten" });
+    expect(button.hasAttribute("data-label")).toBe(false);
+  });
+
+  it("shows its label as text without icon or content", () => {
+    render(<NavButton label="Fertig" platform="ios" />);
+    expect(screen.getByRole("button", { name: "Fertig" }).hasAttribute("data-label")).toBe(true);
   });
 });
 
