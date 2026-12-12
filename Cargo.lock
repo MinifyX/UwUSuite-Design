@@ -7564,7 +7564,7 @@ dependencies = [
 
 [[package]]
 name = "uwu-macos"
-version = "2.1.0"
+version = "2.2.0"
 dependencies = [
  "objc2 0.6.5",
 ]

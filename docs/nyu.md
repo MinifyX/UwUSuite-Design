@@ -61,6 +61,12 @@ One pose per app with its prop, for welcome, onboarding and the about dialog (`a
 | UwUNotes  | `notiz`   | UwUStatus | `lampe`    |
 | UwULock   | `schloss` | UwUFiles  | `ordner`   |
 
+Event poses for cameos (short scenes when something happens, e.g. UwUMail): `weihnacht`
+(letter + Santa hat, December), `party` (party hat + confetti: birthday, New Year), `nacht`
+(nightcap, moon: late at night), `verschickt` (paper-plane letter: sent), `papierkorb` (letter
+into the bin: trashed, deleted), `freund` (letter with hearts: mail from a contact), `kamera`
+(instant camera: photos attached).
+
 ## Scenes
 
 | Scene                                                                                  | Pose                            |
@@ -100,7 +106,8 @@ The SVG catalogue (`src/nyu/svg.ts`, `@uwusuite/design/nyu-svg`, the `nyu-*` cla
 `nyu.css`) is no longer a UI part. It stays only as the source of the app icons (`uwu-icons`,
 `scripts/brand.mjs`; UwUMail keeps its cat envelope) and for the website until its redesign.
 
-Every app replaces its vector Nyu with the painted one when it moves to 2.x, also the extras
-(hats, cameos, the Pomodoro tomato, the keygen laser pad, the mirror animations): they get their own
-painted poses in the Nyu repo, never a vector copy in the app. Until a pose exists the app shows
-the outline there, so a missing picture is visible.
+Every app replaces its vector Nyu with the painted one when it moves to 2.x, also the extras.
+Hats and cameos now have painted poses (see the event poses above). The Pomodoro tomato, the keygen
+laser pad and the mirror animations still lack theirs: they get their own painted poses in the Nyu
+repo, never a vector copy in the app. Until a pose exists the app shows the outline there, so a
+missing picture is visible.

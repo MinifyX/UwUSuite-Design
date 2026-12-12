@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0
+
+Painted event poses for Nyu's cameos.
+
+- **Nyu:** event poses for cameos: `weihnacht`, `party`, `nacht`, `verschickt`, `papierkorb`,
+  `freund`, `kamera` (pictures in the Nyu repo).
+
 ## 2.1.0
 
 What the app audit found built twice or more across the apps, now in the package.
