@@ -37,6 +37,9 @@ colors:
   toast-ink: "#ffffff"
   toast-accent: "#ff7fac"
   toast-danger: "#ff8096"
+  window-bar: "#1c1420" # header of an in-app window (composer), dark in both themes
+  window-bar-ink: "#ffffff"
+  window-bar-accent: "#ff7fac"
   backdrop: "rgb(28 20 32 / 0.35)"
   scrim: "rgb(25 10 20 / 0.3)"
   tape: "#ffe9a8" # website only (sticker.css)
@@ -74,6 +77,9 @@ colors:
   toast-ink-dark: "#1c1420"
   toast-accent-dark: "#a3154f"
   toast-danger-dark: "#b4233a"
+  window-bar-dark: "#2c2430"
+  window-bar-ink-dark: "#f8f2f6"
+  window-bar-accent-dark: "#ff7fac"
   backdrop-dark: "rgb(0 0 0 / 0.5)"
   scrim-dark: "rgb(0 0 0 / 0.5)"
   tape-dark: "#4a3c12"
@@ -603,6 +609,10 @@ per address) uses a tint and an ink per colour, which do change with the theme:
 - **Toast** is inverted: `toast` #1c1420 with `toast-ink` #ffffff, accent
   #ff7fac, danger #ff8096 on a light app; #f8f2f6 with #1c1420, #a3154f,
   #b4233a on a dark one.
+- **Window bar** is the header of a window inside the app, like the composer:
+  `window-bar` #1c1420 with `window-bar-ink` #ffffff and `window-bar-accent`
+  #ff7fac on a light app, #2c2430 with #f8f2f6 and #ff7fac on a dark one. Unlike
+  the toast it stays dark, so it is never the one bright strip in a dark app.
 - **Backdrop** behind modal dialogs: `rgb(28 20 32 / 0.35)` light,
   `rgb(0 0 0 / 0.5)` dark. **Scrim** behind sheets and context menus:
   `rgb(25 10 20 / 0.3)` light, `rgb(0 0 0 / 0.5)` dark.

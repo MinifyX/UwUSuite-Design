@@ -82,6 +82,12 @@
   --uwu-toast-accent: #ff7fac;
   --uwu-toast-danger: #ff8096;
 
+  /* The header bar of a window inside the app (the composer): dark in every theme, unlike the
+     toast, which turns light on a dark app and would be the only bright strip there. */
+  --uwu-window-bar: #1c1420;
+  --uwu-window-bar-ink: #ffffff;
+  --uwu-window-bar-accent: #ff7fac;
+
   /* Behind modal dialogs. */
   --uwu-backdrop: rgb(28 20 32 / 0.35);
 
@@ -351,6 +357,10 @@
   --uwu-toast-accent: #a3154f;
   --uwu-toast-danger: #b4233a;
 
+  --uwu-window-bar: #2c2430;
+  --uwu-window-bar-ink: #f8f2f6;
+  --uwu-window-bar-accent: #ff7fac;
+
   --uwu-backdrop: rgb(0 0 0 / 0.5);
 
   --uwu-glass: rgb(44 36 48 / 0.52);
@@ -413,6 +423,10 @@ html:root[data-contrast="high"] {
   --uwu-toast-ink: #ffffff;
   --uwu-toast-accent: #ffa6c9;
   --uwu-toast-danger: #ff9aa8;
+
+  --uwu-window-bar: #000000;
+  --uwu-window-bar-ink: #ffffff;
+  --uwu-window-bar-accent: #ffa6c9;
   --uwu-account-pink: #8a0046;
   --uwu-focus: 0 0 0 3px #000000;
 
@@ -466,6 +480,10 @@ html:root[data-contrast="high"][data-theme="dark"] {
   --uwu-toast-ink: #000000;
   --uwu-toast-accent: #8a0046;
   --uwu-toast-danger: #8a0017;
+
+  --uwu-window-bar: #1f1f1f;
+  --uwu-window-bar-ink: #ffffff;
+  --uwu-window-bar-accent: #ffa6c9;
   --uwu-account-pink: #ffa6c9;
   --uwu-focus: 0 0 0 3px #ffffff;
 

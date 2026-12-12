@@ -83,6 +83,9 @@
   --color-toast-ink: var(--uwu-toast-ink);
   --color-toast-accent: var(--uwu-toast-accent);
   --color-toast-danger: var(--uwu-toast-danger);
+  --color-window-bar: var(--uwu-window-bar);
+  --color-window-bar-ink: var(--uwu-window-bar-ink);
+  --color-window-bar-accent: var(--uwu-window-bar-accent);
 
   --color-stage: var(--uwu-stage);
   --color-stage-ink: var(--uwu-stage-ink);

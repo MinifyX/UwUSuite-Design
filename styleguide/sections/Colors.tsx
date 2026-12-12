@@ -62,6 +62,14 @@ const GROUPS: [string, Swatch[]][] = [
     ],
   ],
   [
+    "Fensterleiste (immer dunkel)",
+    [
+      ["--uwu-window-bar", "Kopf eines Fensters in der App (Verfassen)"],
+      ["--uwu-window-bar-ink", "Text darauf"],
+      ["--uwu-window-bar-accent", "Akzent darauf"],
+    ],
+  ],
+  [
     "Kunst (fest, nie umgefärbt)",
     [
       ["--uwu-tile-from", "Kachel oben"],
