@@ -35,7 +35,8 @@
   }
 
   /* ---- Sheet ---- */
-  .uwu-sheet {
+  /* Not the mobile Sheet component (mobile.css), which shares the name and is a role="dialog". */
+  .uwu-sheet:not([role="dialog"]) {
     position: relative;
     background: var(--uwu-surface);
     border: 1px solid var(--uwu-hairline);
@@ -43,7 +44,7 @@
     box-shadow: var(--uwu-shadow-float);
   }
 
-  .uwu-sheet::before {
+  .uwu-sheet:not([role="dialog"])::before {
     content: "";
     position: absolute;
     inset: 14px;

@@ -19,6 +19,14 @@ export interface MenuHeading {
 
 export type MenuEntry = MenuItem | MenuHeading | "separator";
 
+/**
+ * Where the engine has popovers, the open menu goes into the top layer: no ancestor's stacking
+ * context (a transform, `isolation`) or `overflow: hidden` (a composer) can cover or cut it. It
+ * stays in its place in the DOM, so focus order, events and a modal dialog around it still work.
+ * Without popovers it is a fixed element with the menu z-index, as before.
+ */
+const TOP_LAYER = typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
+
 interface MenuSection {
   heading?: ReactNode;
   entries: (MenuItem | "separator")[];
@@ -119,11 +127,15 @@ export function Menu({
     top?: number;
     maxHeight?: number;
   }>({ flipped: false });
+  // Before the placement below: a popover that is not shown yet has no size to measure.
+  useLayoutEffect(() => {
+    if (open && TOP_LAYER) list.current?.showPopover();
+  }, [open]);
   useLayoutEffect(() => {
     if (!open || !list.current || !root.current) return setPlace({ flipped: false });
     const trigger = root.current.getBoundingClientRect();
-    // Where "fixed" starts: the window, or a transformed ancestor (a dialog popping in).
-    const origin = probe.current?.getBoundingClientRect() ?? { left: 0, top: 0 };
+    // Where "fixed" starts: the window (always in the top layer), or a transformed ancestor (a dialog popping in).
+    const origin = (!TOP_LAYER && probe.current?.getBoundingClientRect()) || { left: 0, top: 0 };
     const below = window.innerHeight - trigger.bottom;
     const above = trigger.top;
     const [room, other] = side === "above" ? [above, below] : [below, above];
@@ -166,7 +178,7 @@ export function Menu({
 
   return (
     <div ref={root} className={clsx("relative inline-flex", className)}>
-      {open && <span ref={probe} aria-hidden className="pointer-events-none fixed top-0 left-0 size-0" />}
+      {open && !TOP_LAYER && <span ref={probe} aria-hidden className="pointer-events-none fixed top-0 left-0 size-0" />}
       {trigger({
         open,
         toggle: () => setOpen(!open),
@@ -179,6 +191,7 @@ export function Menu({
           ref={list}
           id={id}
           role="menu"
+          popover={TOP_LAYER ? "manual" : undefined}
           onKeyDown={(event) => {
             if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
               event.preventDefault();
@@ -190,7 +203,8 @@ export function Menu({
           data-side={opensAbove ? "above" : "below"}
           style={{ maxHeight: place.maxHeight, left: place.left, top: place.top }}
           className={clsx(
-            "fixed z-[var(--uwu-z-menu)] flex max-h-[min(75vh,520px)] w-max max-w-[min(360px,calc(100vw-48px))] min-w-[200px] animate-pop flex-col overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float",
+            // inset-auto and m-0 undo the popover's centring, so left and top place it.
+            "fixed inset-auto z-[var(--uwu-z-menu)] m-0 flex max-h-[min(75vh,520px)] w-max max-w-[min(360px,calc(100vw-48px))] min-w-[200px] animate-pop flex-col overflow-y-auto overscroll-contain rounded-2xl border border-line bg-surface p-1.5 text-ink shadow-float",
             place.top === undefined && "invisible",
             opensAbove ? "origin-bottom" : "origin-top",
           )}

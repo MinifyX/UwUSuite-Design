@@ -21,6 +21,8 @@ const TEXT: [string, string][] = [
   ["--uwu-toast-ink", "--uwu-toast"],
   ["--uwu-toast-accent", "--uwu-toast"],
   ["--uwu-toast-danger", "--uwu-toast"],
+  ["--uwu-window-bar-ink", "--uwu-window-bar"], // the composer header
+  ["--uwu-window-bar-accent", "--uwu-window-bar"],
   ["--uwu-stage-ink", "--uwu-stage"],
   ["--uwu-stage-muted", "--uwu-stage"],
   ["--uwu-canvas", "--uwu-ink"], // tooltips

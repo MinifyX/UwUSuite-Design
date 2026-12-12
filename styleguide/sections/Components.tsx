@@ -40,6 +40,17 @@ import {
 } from "../../src";
 import { Panel, Rules, Section, Sub } from "./ui";
 
+const SERVER_TABS = [
+  ["allgemein", "Allgemein"],
+  ["warteschlange", "Warteschlange"],
+  ["domains", "Domains"],
+  ["spam", "Spamfilter"],
+  ["protokolle", "Protokolle"],
+  ["backup", "Backups"],
+  ["updates", "Updates"],
+  ["vpn", "VPN & Proxy"],
+] as const;
+
 const toasts = createToasts();
 
 export function Components() {
@@ -51,6 +62,7 @@ export function Components() {
   const [name, setName] = useState("Wohnzimmer");
   const [tab, setTab] = useState<"konto" | "geraete" | "protokoll">("konto");
   const [view, setView] = useState<"alle" | "offen">("alle");
+  const [serverTab, setServerTab] = useState("allgemein");
   const tabsId = useTabsId();
 
   return (
@@ -224,6 +236,19 @@ export function Components() {
                   ]}
                 />
               </SettingRow>
+              <SettingRow label="Codes löschen" description="Auf dem Handy steht die Auswahl darunter." stack>
+                <Segmented
+                  label="Codes löschen"
+                  value="7"
+                  onChange={() => {}}
+                  className="w-full"
+                  options={[
+                    { value: "1", label: "Nach 1 Tag" },
+                    { value: "7", label: "Nach 7 Tagen" },
+                    { value: "never", label: "Nie" },
+                  ]}
+                />
+              </SettingRow>
               <SettingRow label="Animationen" description="Bewegung beim Öffnen und Schließen." wrap={false}>
                 {({ id, describedBy }) => <Switch id={id} describedBy={describedBy} checked onChange={() => {}} />}
               </SettingRow>
@@ -249,6 +274,17 @@ export function Components() {
               { id: "geraete", label: "Geräte", extra: <Badge count={2} /> },
               { id: "protokoll", label: "Protokoll", disabled: true },
             ]}
+          />
+          <p className="text-meta text-muted">
+            Viele Tabs bleiben eine Zeile, die waagerecht scrollt und am Rand ausblendet. Mit <code>href</code> werden
+            es Links (Unterseiten):
+          </p>
+          <Tabs
+            label="Server"
+            value={serverTab}
+            onChange={setServerTab}
+            className="max-w-[420px]"
+            tabs={SERVER_TABS.map(([id, label]) => ({ id, label, href: `#server-${id}` }))}
           />
           <TabPanel idPrefix={tabsId} tab={tab}>
             <PageSection
@@ -367,6 +403,15 @@ export function Components() {
               <strong>Nyu</strong>
             </Tooltip>
           </span>
+          <Tooltip content="Einstellungen" wrapsControl side="right">
+            <IconButton icon={ICONS.settings} label="Einstellungen" title="" />
+          </Tooltip>
+          <details className="uwu-disclosure text-meta">
+            <summary className="font-semibold">Abweichende Signatur</summary>
+            <label className="mt-2 flex items-center gap-2">
+              <input type="checkbox" defaultChecked /> Gilt für nyu@example.com
+            </label>
+          </details>
         </Panel>
         <Dialog
           open={dialog === "form"}

@@ -44,6 +44,19 @@
     user-select: text;
   }
 
+  /* Checkboxes, radios, sliders and progress bars in the suite's pink instead of system blue.
+     shortcut: engines without accent-color (WebKit before Safari 26.2) keep the native look. */
+  :root {
+    accent-color: var(--uwu-pink-solid);
+  }
+
+  /* Search fields bring their own clear button; the engine's (blue in Chromium) would be a second. */
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
   button,
   input,
   select,
@@ -119,5 +132,131 @@
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+}
+
+/* Helper classes; in the components layer, so utilities on the same element still win. */
+@layer components {
+  /* A row that scrolls sideways (tabs, chips, filters). Where the engine has scroll-driven
+     animations, the scrollbar hides and the content fades out at each edge that has more;
+     elsewhere the thin scrollbar stays as the hint. */
+  .uwu-scroller {
+    display: flex;
+    max-width: 100%;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+  }
+
+  .uwu-scroller > * {
+    flex: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .uwu-scroller {
+      --uwu-fade-size: 2.5rem;
+      --uwu-fade-dir: right;
+      --uwu-fade-start-pos: 0;
+      --uwu-fade-end-pos: 100%;
+      scrollbar-width: none;
+      scroll-padding-inline: var(--uwu-fade-size);
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--uwu-fade-dir), black, transparent) var(--uwu-fade-start-pos) 0 / var(--uwu-fade-start)
+          100% no-repeat no-clip,
+        linear-gradient(to var(--uwu-fade-dir), transparent, black) var(--uwu-fade-end-pos) 0 / var(--uwu-fade-end) 100%
+          no-repeat no-clip;
+      animation:
+        uwu-fade-start linear both,
+        uwu-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 var(--uwu-fade-size),
+        calc(100% - var(--uwu-fade-size)) 100%;
+    }
+
+    .uwu-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .uwu-scroller:dir(rtl) {
+      --uwu-fade-dir: left;
+      --uwu-fade-start-pos: 100%;
+      --uwu-fade-end-pos: 0;
+    }
+  }
+
+  /* A field without its own frame (To, Subject in a composer): the row it sits in shows the focus
+     as a pink line along its bottom instead of a square ring hugging the bare input. */
+  .uwu-bare-field:focus-within {
+    box-shadow: inset 0 -2px 0 var(--uwu-pink-solid);
+  }
+
+  .uwu-bare-field :is(input, textarea):focus-visible {
+    box-shadow: none;
+  }
+
+  /* <details class="uwu-disclosure">: a chevron instead of the browser's triangle. */
+  .uwu-disclosure > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+    list-style: none;
+    border-radius: var(--uwu-radius-small);
+  }
+
+  .uwu-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .uwu-disclosure > summary::before {
+    content: "";
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    margin-inline: 0.15em 0.1em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    color: var(--uwu-muted);
+    transform: rotate(-45deg);
+  }
+
+  .uwu-disclosure:dir(rtl) > summary::before {
+    transform: rotate(135deg);
+  }
+
+  .uwu-disclosure[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="reduced"]) .uwu-disclosure > summary::before {
+      transition: transform 150ms var(--uwu-ease-out);
+    }
+  }
+}
+
+/* Registered, so the fades grow and shrink instead of jumping. Top level: @property cannot sit in a layer. */
+@property --uwu-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --uwu-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes uwu-fade-start {
+  to {
+    --uwu-fade-start: var(--uwu-fade-size);
+  }
+}
+
+@keyframes uwu-fade-end {
+  from {
+    --uwu-fade-end: var(--uwu-fade-size);
   }
 }

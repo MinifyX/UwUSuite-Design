@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.20.0
+
+Fixes from the UwUMail UI check, for every app.
+
+- **`Menu`**: opens in the top layer (popover) where the engine has it, so an ancestor with a
+  transform, `isolation` or `overflow: hidden` (a composer, a rail with `NavIndicator`) no longer
+  covers or cuts it. It stays in its place in the DOM; without popovers it is fixed as before.
+- **`Tabs`**: stay one line that scrolls sideways and fades at the edges with more
+  (`.uwu-scroller`); the picked tab scrolls into view. New `href` per tab: link tabs in a `<nav>`
+  with `aria-current="page"` for sub-pages; a plain click calls `onChange` for the router.
+- **`.uwu-scroller`** (new class): a sideways row of chips or filters with fading edges. Engines
+  without scroll-driven animations keep a thin scrollbar as the hint.
+- **`SettingRow`**: `stack` puts a wide control under the text on a phone.
+- **`Segmented`**: the track has a `line` ring, so it shows on a canvas page; labels stay on one
+  line; `className="w-full"` spreads the choices. On a phone each choice and each `IconButton` is
+  44 px to the finger (an invisible margin, same look).
+- **`TextInput`**, **`TextArea`**: a width in `className` (`w-24`) now wins over the default
+  `w-full`.
+- **`Tooltip`**: `wrapsControl` for a button or link (no extra tab stop, describes the child) and
+  `side="right"` for vertical rails.
+- **Tokens** `--uwu-window-bar`, `-ink`, `-accent` (new): the header of an in-app window like the
+  composer, dark in both themes (`bg-window-bar text-window-bar-ink`).
+- **Base**: checkboxes, radios and sliders take `accent-color: pink-solid`; search fields hide the
+  engine's own clear button. New `.uwu-bare-field` (focus line for frameless inputs) and
+  `<details class="uwu-disclosure">` (chevron instead of the triangle).
+- **Mobile**: the sticker sheet class no longer styles the mobile `Sheet` (dashed line and frame
+  in every app sheet). Tab bar labels keep a small gap and tighter letter spacing.
+
 ## 1.19.1
 
 - **`Menu`**: is fixed to the window now, so a scrolling sidebar or list no longer cuts it off (a

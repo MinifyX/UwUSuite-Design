@@ -66,12 +66,26 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
 export const CONTROL_CLASS =
   "h-11 w-full rounded-control border border-control bg-surface px-3.5 text-body text-ink placeholder:text-muted transition-shadow focus:border-pink focus:shadow-focus focus:outline-hidden aria-invalid:border-danger disabled:opacity-55";
 
+/**
+ * The control classes for a field with the caller's classes: without tailwind-merge, `w-full` in
+ * CONTROL_CLASS would beat a width the caller gives (`w-24`, `size-10`), so it is left out then.
+ * A width only from a breakpoint on (`sm:w-40`) keeps `w-full` below it.
+ */
+export function controlClass(className?: string, ...extra: string[]): string {
+  const ownWidth = /(^|\s)!?(w|size)-/.test(className ?? "");
+  return clsx(
+    ownWidth ? CONTROL_CLASS.replace(/(^|\s)w-full(?=\s|$)/, "$1").trim() : CONTROL_CLASS,
+    ...extra,
+    className,
+  );
+}
+
 export const TextInput = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function TextInput(
   { className, ...rest },
   ref,
 ) {
   const aria = useFieldAria(rest);
-  return <input ref={ref} className={clsx(CONTROL_CLASS, className)} {...rest} {...aria} />;
+  return <input ref={ref} className={controlClass(className)} {...rest} {...aria} />;
 });
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function TextArea(
@@ -79,9 +93,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<H
   ref,
 ) {
   const aria = useFieldAria(rest);
-  return (
-    <textarea ref={ref} className={clsx(CONTROL_CLASS, "h-auto min-h-24 py-2.5", className)} {...rest} {...aria} />
-  );
+  return <textarea ref={ref} className={controlClass(className, "h-auto min-h-24 py-2.5")} {...rest} {...aria} />;
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select(

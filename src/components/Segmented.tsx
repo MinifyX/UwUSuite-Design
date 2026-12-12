@@ -65,7 +65,12 @@ export function Segmented<T extends string>({
       aria-describedby={describedBy}
       aria-disabled={disabled || undefined}
       onKeyDown={onKeyDown}
-      className={clsx("inline-flex self-start rounded-full bg-canvas p-1", disabled && "opacity-55", className)}
+      className={clsx(
+        // The ring keeps the track visible on a canvas page, where bg-canvas alone disappears.
+        "inline-flex self-start rounded-full bg-canvas p-1 ring-1 ring-line ring-inset",
+        disabled && "opacity-55",
+        className,
+      )}
     >
       {options.map((option) => {
         const checked = value === option.value;
@@ -80,7 +85,9 @@ export function Segmented<T extends string>({
             tabIndex={option === tabStop ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={clsx(
-              "h-8 rounded-full px-4 text-meta font-semibold transition-colors disabled:cursor-not-allowed",
+              "relative h-8 grow rounded-full px-4 text-meta font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed",
+              // 44 px tall to the finger on a phone, 32 px to the eye.
+              "phone:after:absolute phone:after:inset-x-0 phone:after:-inset-y-1.5",
               checked
                 ? // High contrast: canvas and surface are the same colour, so the choice also gets a
                   // shape (an ink outline, 7:1 or more) and doesn't depend on colour alone.

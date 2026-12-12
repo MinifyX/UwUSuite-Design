@@ -61,6 +61,11 @@ export interface SettingRowProps {
   disabled?: boolean;
   /** False keeps the control beside the text on narrow screens (a switch); default true. */
   wrap?: boolean;
+  /**
+   * On a phone the control goes under the text at full width: for wide controls such as a
+   * Segmented with three or four choices (give it `className="w-full"` to spread its choices).
+   */
+  stack?: boolean;
   className?: string;
 }
 
@@ -72,6 +77,7 @@ export function SettingRow({
   htmlFor,
   disabled = false,
   wrap = true,
+  stack = false,
   className,
 }: SettingRowProps) {
   const id = useId();
@@ -82,6 +88,7 @@ export function SettingRow({
       className={clsx(
         "flex items-center gap-x-6 gap-y-2 border-b border-hairline py-3.5 last:border-b-0",
         wrap && "flex-wrap",
+        stack && "phone:flex-col phone:items-stretch",
         disabled && "opacity-60",
         className,
       )}
@@ -96,7 +103,7 @@ export function SettingRow({
           </p>
         )}
       </div>
-      <div className={clsx("max-w-full shrink-0", !wrap && "self-start pt-0.5")}>
+      <div className={clsx("max-w-full shrink-0", !wrap && "self-start pt-0.5", stack && "phone:flex phone:flex-col")}>
         {typeof children === "function" ? children({ id, describedBy: descriptionId }) : children}
       </div>
     </div>
