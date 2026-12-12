@@ -6,7 +6,8 @@
 > decided moves from here into `docs/` and `DESIGN.md`, release by release (see [migration](migration.md)).
 
 This is the plan for the next major version of `@uwusuite/design`. It starts from **1.20.0** (371 CSS tokens, 23
-desktop components, the mobile layer for iOS and Android, contrast tests in four themes, `DESIGN.md` for agents) and
+desktop components, the mobile layer for iOS and Android, contrast tests in four themes, `DESIGN.md` for agents; 1.21.0 added drag and drop since, which changes none of the
+findings) and
 compares it with the systems of the large vendors: **Google Material 3, Apple Human Interface Guidelines, Microsoft
 Fluent 2, IBM Carbon, Adobe Spectrum 2, Salesforce SLDS 2, Atlassian Design System, Shopify Polaris and GitHub
 Primer**.
