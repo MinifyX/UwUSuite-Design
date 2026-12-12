@@ -18,7 +18,19 @@ import { UWU_POSEN } from "@minifyx/nyu/uwu";
 setNyuPoses(UWU_POSEN, { app: "brief" }); // the app's prop pose, see below
 ```
 
-Without registration every `<Nyu>` is a labelled dashed outline: that is what the public
+A build that can't reach the private package, such as the UwUMail server built from its public
+(AGPL) source, loads them at run time instead. The official image copies the Nyu repo's `assets/`
+(with `uwu.json`) into a served folder in the private CI; a build without that folder shows no Nyu
+at all, no outlines and no broken images:
+
+```tsx
+loadNyuPoses("/nyu/", { app: "brief" }); // before the first render, no await needed
+```
+
+Never commit the pictures to such a repo; they come in only at image build time.
+
+Without registration every `<Nyu>` is a labelled dashed outline (`missing: "none"` in
+`setNyuPoses` turns that off): that is what the public
 styleguide shows, and how a missing `setNyuPoses()` is easy to spot. The rig (WebGL, tracking,
 Live2D) stays in the Nyu repo and never comes into the apps.
 
@@ -47,7 +59,7 @@ One pose per app with its prop, for welcome, onboarding and the about dialog (`a
 | UwUMail   | `brief`   | UwURDP    | `monitor`  |
 | UwUMirror | `spiegel` | UwUAuth   | `ausweis`  |
 | UwUNotes  | `notiz`   | UwUStatus | `lampe`    |
-| UwULock   | `schloss` |           |            |
+| UwULock   | `schloss` | UwUFiles  | `ordner`   |
 
 ## Scenes
 
@@ -64,6 +76,7 @@ One pose per app with its prop, for welcome, onboarding and the about dialog (`a
 | `sleepy`, `emptyFolder`                                                                | `muede`                         |
 | `empty`, `inbox`                                                                       | `schlaeft`                      |
 | `sad`, `offline`                                                                       | `traurig`                       |
+| `design` · `assist` (onboarding)                                                       | `glitzer` · `zeigt`             |
 | `conflict`                                                                             | `erschrocken`                   |
 | `loadError`                                                                            | **none**                        |
 
@@ -86,3 +99,8 @@ One pose per app with its prop, for welcome, onboarding and the about dialog (`a
 The SVG catalogue (`src/nyu/svg.ts`, `@uwusuite/design/nyu-svg`, the `nyu-*` classes in
 `nyu.css`) is no longer a UI part. It stays only as the source of the app icons (`uwu-icons`,
 `scripts/brand.mjs`; UwUMail keeps its cat envelope) and for the website until its redesign.
+
+Every app replaces its vector Nyu with the painted one when it moves to 2.x, also the extras
+(hats, cameos, the Pomodoro tomato, the keygen laser pad, the mirror animations): they get their own
+painted poses in the Nyu repo, never a vector copy in the app. Until a pose exists the app shows
+the outline there, so a missing picture is visible.

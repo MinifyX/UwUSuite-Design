@@ -40,6 +40,18 @@ export interface Labels {
   /** ListRow `onToggle`: the disclosure button of a row with children (folders). */
   expand: string;
   collapse: string;
+  /** Secrets (PasswordInput, SecretField): the eye, Caps Lock, hidden, copy, the toast ("{seconds}"). */
+  showSecret: string;
+  hideSecret: string;
+  capsLock: string;
+  hiddenSecret: string;
+  copySecret: string;
+  copiedClears: string;
+  /** Fingerprint: changed key, confirmed, the word form. */
+  fingerprintChanged: string;
+  fingerprintConfirmed: string;
+  fingerprintShowWords: string;
+  fingerprintHideWords: string;
 }
 
 export const LABELS_DE: Labels = {
@@ -73,6 +85,17 @@ export const LABELS_DE: Labels = {
   uploadFailed: "Hochladen fehlgeschlagen",
   expand: "Unterordner zeigen",
   collapse: "Unterordner ausblenden",
+  showSecret: "Anzeigen",
+  hideSecret: "Verbergen",
+  capsLock: "Die Feststelltaste ist an.",
+  hiddenSecret: "verdeckt",
+  copySecret: "Kopieren",
+  copiedClears: "Kopiert. Wird in {seconds} s gelöscht.",
+  fingerprintChanged:
+    "Dieser Schlüssel ist nicht der, den du zuletzt bestätigt hast. Verbinde dich nur, wenn du weißt, warum er sich geändert hat.",
+  fingerprintConfirmed: "Bestätigt",
+  fingerprintShowWords: "Als Wörter zeigen",
+  fingerprintHideWords: "Wörter ausblenden",
 };
 
 export const LABELS_EN: Labels = {
@@ -106,6 +129,16 @@ export const LABELS_EN: Labels = {
   uploadFailed: "Upload failed",
   expand: "Show subfolders",
   collapse: "Hide subfolders",
+  showSecret: "Show",
+  hideSecret: "Hide",
+  capsLock: "Caps Lock is on.",
+  hiddenSecret: "hidden",
+  copySecret: "Copy",
+  copiedClears: "Copied. Cleared in {seconds} s.",
+  fingerprintChanged: "This is not the key you confirmed last time. Only connect if you know why it changed.",
+  fingerprintConfirmed: "Confirmed",
+  fingerprintShowWords: "Show as words",
+  fingerprintHideWords: "Hide words",
 };
 
 const LabelsContext = createContext<Labels>(LABELS_DE);

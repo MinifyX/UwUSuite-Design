@@ -127,6 +127,14 @@
   color: var(--uwu-accent-ink);
 }
 
+/* A pointer drop between rows (startPointerDrag): a line on the side it will land. */
+[data-uwu-drop-edge="before"] {
+  box-shadow: inset 0 2px 0 var(--uwu-accent-solid);
+}
+[data-uwu-drop-edge="after"] {
+  box-shadow: inset 0 -2px 0 var(--uwu-accent-solid);
+}
+
 /* Can't take this drag: same folder, read-only share, an account root. The OS shows not-allowed. */
 [data-uwu-drop="blocked"] {
   opacity: 0.4;

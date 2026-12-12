@@ -3,6 +3,10 @@ export { Button, IconButton, Spinner, BUTTON_SIZES, BUTTON_VARIANTS } from "./co
 export type { ButtonProps, ButtonSize, ButtonVariant, IconButtonProps } from "./components/Button.js";
 export { Field, TextInput, TextArea, Select, CONTROL_CLASS } from "./components/Field.js";
 export type { FieldProps } from "./components/Field.js";
+export { charClasses, PasswordInput, SecretField, SecretText } from "./components/Secret.js";
+export type { PasswordInputProps, SecretFieldProps } from "./components/Secret.js";
+export { Fingerprint, hexBytes, randomart } from "./components/Fingerprint.js";
+export type { FingerprintProps, FingerprintState } from "./components/Fingerprint.js";
 export { Switch, Toggle } from "./components/Switch.js";
 export type { SwitchProps, ToggleProps } from "./components/Switch.js";
 export { AccentPicker } from "./components/AccentPicker.js";
@@ -22,7 +26,7 @@ export { Dialog } from "./components/Dialog.js";
 export type { DialogProps } from "./components/Dialog.js";
 export { topModal } from "./lib/modal.js";
 export { Menu } from "./components/Menu.js";
-export type { MenuEntry, MenuHeading, MenuItem, MenuProps } from "./components/Menu.js";
+export type { MenuEntry, MenuHeading, MenuItem, MenuNote, MenuProps } from "./components/Menu.js";
 export { CommandPalette, filterCommands } from "./components/CommandPalette.js";
 export type { CommandGroup, CommandItem, CommandPaletteProps } from "./components/CommandPalette.js";
 export { Toaster, createToasts } from "./components/Toaster.js";
@@ -63,7 +67,7 @@ export { UploadButton } from "./components/UploadButton.js";
 export type { UploadButtonProps, UploadStatus } from "./components/UploadButton.js";
 export { ResizeHandle, keyedWidth } from "./components/ResizeHandle.js";
 export type { ResizeHandleProps } from "./components/ResizeHandle.js";
-export { StatusDot, StatusLine } from "./components/Status.js";
+export { StatusDot, StatusLine, StatusPill } from "./components/Status.js";
 export type { StatusState } from "./components/Status.js";
 export { Avatar, AvatarBlob, AVATAR_COLORS, avatarColor, initials } from "./components/Avatar.js";
 export type { AvatarColor, AvatarProps } from "./components/Avatar.js";
@@ -84,20 +88,56 @@ export { Android, DevicesSync, HandMirror, NyuFaceIcon, Paw, SUITE_ICON_NODES, T
 export type { SuiteIconName } from "./icons/suite.js";
 
 // Nyu
-export { Nyu, NyuBusy, NyuScene, NYU_APP_POSES, NYU_POSES, NYU_SCENES, scenePose, setNyuPoses } from "./nyu/Nyu.js";
-export type { NyuBusyProps, NyuPose, NyuPoseSource, NyuProps, NyuSceneName, NyuSceneProps } from "./nyu/Nyu.js";
+export {
+  loadNyuPoses,
+  Nyu,
+  NyuBusy,
+  NyuScene,
+  NYU_APP_POSES,
+  NYU_POSES,
+  NYU_SCENES,
+  scenePose,
+  setNyuPoses,
+} from "./nyu/Nyu.js";
+export type {
+  NyuBusyProps,
+  NyuMissing,
+  NyuPose,
+  NyuPoseOptions,
+  NyuPoseSource,
+  NyuProps,
+  NyuSceneName,
+  NyuSceneProps,
+} from "./nyu/Nyu.js";
 
 // Motion (docs/motion.md)
 export { motionAllowed, revealFrom, tokenMs } from "./lib/motion.js";
 export type { RevealOrigin } from "./lib/motion.js";
-export { endDrag, startDrag, useActiveDrag, useDragAutoScroll, useDropTarget, useFlip } from "./lib/dragDrop.js";
-export type { DragCard, DragOptions, DropState, DropTargetOptions } from "./lib/dragDrop.js";
+export {
+  edgeByHalf,
+  endDrag,
+  startDrag,
+  startPointerDrag,
+  useActiveDrag,
+  useDragAutoScroll,
+  useDropTarget,
+  useFlip,
+} from "./lib/dragDrop.js";
+export type {
+  DragCard,
+  DragOptions,
+  DropEdge,
+  DropState,
+  DropTargetOptions,
+  PointerDragOptions,
+} from "./lib/dragDrop.js";
 
 // Settings
 export {
   ACCENT_LABELS,
   ACCENTS,
   applyAppearance,
+  bootFile,
   bootScript,
   resolveAppearance,
   useAppearance,

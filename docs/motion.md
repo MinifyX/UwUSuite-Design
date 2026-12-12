@@ -87,6 +87,11 @@ in `onDragStart`; a target spreads `useDropTarget({ accepts, onDrop, onSpringOpe
   `Badge` pops; the list closes the gap with `useFlip` (280 ms).
 - The drop's data is kept in the module, never read back from the DataTransfer.
 - Reduced motion: no tilt, no flight, no bounce; the card follows the pointer and is gone on drop.
+- **Pointer mode (2.1)** for Tauri on Windows, whose file drop swallows HTML5 drag events:
+  `startPointerDrag(event, { data, cards, accept, onDrop })` from `onPointerDown`. Targets carry
+  `data-uwu-pointer-drop`; `accept(element, point)` answers `before`, `after` or `inside`
+  (`edgeByHalf` for rows). Inside lights up like `over`, before/after draw a 2 px accent line. The
+  drag starts after 5 px, Esc cancels, the click after a drag is swallowed.
 
 ## Reduced motion
 

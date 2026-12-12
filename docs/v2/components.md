@@ -6,14 +6,14 @@ answer: **what do the apps rebuild themselves today?**
 
 ## First (2.0)
 
-| Component                                     | Why                                                                                                                                          | Prior art                             |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `Table`                                       | UwUSSH hosts, UwULock vault, UwUMirror devices, server admin. Sorting, selection, density, sticky header, keyboard per the ARIA grid pattern | Carbon DataTable, Fluent DataGrid     |
-| `Combobox` / `Select`                         | account picker, folders, key type. Native `<select>` or app-made today                                                                       | Fluent Combobox, Polaris Autocomplete |
-| `Checkbox` · `Radio`                          | only base styles in CSS today (`accent-color`), not components with label, help and error                                                    | all                                   |
-| `Banner`                                      | page-wide notices (offline, key changed, update). Toasts are misused for this today                                                          | Polaris Banner, Primer Banner         |
-| `Skeleton`                                    | loading without a desert of spinners                                                                                                         | Carbon, Polaris                       |
-| `SecretField` · `Fingerprint` · `ArmedButton` | see [security patterns](security-patterns.md)                                                                                                | own                                   |
+| Component                                           | Why                                                                                                                                          | Prior art                             |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `Table`                                             | UwUSSH hosts, UwULock vault, UwUMirror devices, server admin. Sorting, selection, density, sticky header, keyboard per the ARIA grid pattern | Carbon DataTable, Fluent DataGrid     |
+| `Combobox` / `Select`                               | account picker, folders, key type. Native `<select>` or app-made today                                                                       | Fluent Combobox, Polaris Autocomplete |
+| `Checkbox` · `Radio`                                | only base styles in CSS today (`accent-color`), not components with label, help and error                                                    | all                                   |
+| `Banner`                                            | page-wide notices (offline, key changed, update). Toasts are misused for this today                                                          | Polaris Banner, Primer Banner         |
+| `Skeleton`                                          | loading without a desert of spinners                                                                                                         | Carbon, Polaris                       |
+| `SecretField` · `Fingerprint` (2.1) · `ArmedButton` | see [security patterns](security-patterns.md)                                                                                                | own                                   |
 
 ## Later (2.x)
 

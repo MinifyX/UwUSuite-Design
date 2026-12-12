@@ -24,7 +24,7 @@ export interface FieldProps {
 const FieldContext = createContext<{ "aria-describedby"?: string; "aria-invalid"?: true }>({});
 
 /** The Field's note and error state; the control's own props win. */
-function useFieldAria(props: {
+export function useFieldAria(props: {
   "aria-describedby"?: string;
   "aria-invalid"?: InputHTMLAttributes<HTMLElement>["aria-invalid"];
 }) {

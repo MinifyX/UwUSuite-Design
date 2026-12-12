@@ -192,6 +192,124 @@ export function startDrag<T>(event: Pick<DragEvent, "dataTransfer" | "clientX" |
   publish();
 }
 
+/** Where a pointer drop lands on a target: in front of it, behind it, or into it (a group). */
+export type DropEdge = "before" | "after" | "inside";
+
+export interface PointerDragOptions<T> {
+  data: T;
+  cards: readonly DragCard[];
+  count?: number;
+  /**
+   * Whether an element marked `data-uwu-pointer-drop` takes this drag, and where; null refuses
+   * it. `edgeByHalf` is the usual answer for rows in a list.
+   */
+  accept: (element: HTMLElement, point: Point) => DropEdge | null;
+  onDrop: (target: { element: HTMLElement; edge: DropEdge; data: T }) => void;
+  onStart?: () => void;
+  onEnd?: () => void;
+}
+
+/** How far the pointer has to move before a press becomes a drag, so a click stays a click. */
+const POINTER_THRESHOLD = 5;
+
+/**
+ * Dragging inside the app with pointer events instead of HTML5 drag and drop. For Tauri on
+ * Windows, whose file drop (files from Explorer) swallows the webview's HTML5 drag events; also
+ * the same for mouse, pen and touch. Call it from the row's `onPointerDown`. The ghost is the same
+ * card as startDrag's; the target under the pointer gets `data-uwu-drop="over"` (inside) or
+ * `data-uwu-drop-edge="before|after"` (a line). Esc cancels; the click after a drag is swallowed.
+ */
+export function startPointerDrag<T>(
+  event: Pick<PointerEvent, "button" | "clientX" | "clientY" | "pointerId">,
+  options: PointerDragOptions<T>,
+) {
+  if (event.button !== 0) return;
+  const start = { x: event.clientX, y: event.clientY };
+  const { pointerId } = event;
+  const count = options.count ?? options.cards.length;
+  let ghost: HTMLElement | null = null;
+  let over: HTMLElement | null = null;
+  let edge: DropEdge | null = null;
+
+  const mark = (element: HTMLElement | null, next: DropEdge | null) => {
+    if (element === over && next === edge) return;
+    if (over) {
+      delete over.dataset.uwuDrop;
+      delete over.dataset.uwuDropEdge;
+    }
+    over = element;
+    edge = next;
+    if (!element || !next) return;
+    if (next === "inside") element.dataset.uwuDrop = "over";
+    else element.dataset.uwuDropEdge = next;
+  };
+
+  const move = (e: PointerEvent) => {
+    if (e.pointerId !== pointerId) return;
+    const at = { x: e.clientX, y: e.clientY };
+    if (!ghost) {
+      if (Math.hypot(at.x - start.x, at.y - start.y) < POINTER_THRESHOLD) return;
+      ghost = buildGhost(options.cards, count);
+      document.body.append(ghost);
+      document.documentElement.dataset.uwuDragging = "";
+      options.onStart?.();
+    }
+    place(ghost, at, TILT);
+    let found: HTMLElement | null = null;
+    let foundEdge: DropEdge | null = null;
+    for (const element of document.elementsFromPoint(at.x, at.y)) {
+      const candidate = element instanceof HTMLElement ? element.closest<HTMLElement>("[data-uwu-pointer-drop]") : null;
+      if (!candidate || ghost.contains(candidate)) continue;
+      const accepted = options.accept(candidate, at);
+      if (accepted) {
+        found = candidate;
+        foundEdge = accepted;
+        break;
+      }
+    }
+    mark(found, foundEdge);
+  };
+
+  const finish = (drop: boolean) => {
+    window.removeEventListener("pointermove", move, true);
+    window.removeEventListener("pointerup", up, true);
+    window.removeEventListener("pointercancel", cancel, true);
+    window.removeEventListener("keydown", escape, true);
+    if (!ghost) return;
+    ghost.remove();
+    delete document.documentElement.dataset.uwuDragging;
+    // The click that follows a drag must not also open or select the row.
+    const swallow = (click: MouseEvent) => {
+      click.stopPropagation();
+      click.preventDefault();
+    };
+    window.addEventListener("click", swallow, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener("click", swallow, true), 0);
+    const target = over && edge ? { element: over, edge, data: options.data } : null;
+    mark(null, null);
+    options.onEnd?.();
+    if (drop && target) options.onDrop(target);
+  };
+  const up = (e: PointerEvent) => e.pointerId === pointerId && finish(true);
+  const cancel = (e: PointerEvent) => e.pointerId === pointerId && finish(false);
+  const escape = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || !ghost) return;
+    e.preventDefault();
+    e.stopPropagation();
+    finish(false);
+  };
+  window.addEventListener("pointermove", move, true);
+  window.addEventListener("pointerup", up, true);
+  window.addEventListener("pointercancel", cancel, true);
+  window.addEventListener("keydown", escape, true);
+}
+
+/** The upper half of a row means in front of it, the lower half behind it. */
+export function edgeByHalf(element: HTMLElement, point: Point): "before" | "after" {
+  const rect = element.getBoundingClientRect();
+  return point.y < rect.top + rect.height / 2 ? "before" : "after";
+}
+
 /** Ends the drag. With a target the card flies into it and the target bounces; else it fades. */
 export function endDrag(into?: Element | null) {
   const current = session;

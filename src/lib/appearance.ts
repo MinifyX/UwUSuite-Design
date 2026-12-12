@@ -119,5 +119,19 @@ export function useAppearance(settings: Appearance): ResolvedAppearance {
  * and `accent`.
  */
 export function bootScript(key: string) {
-  return `(function(){try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(key)})||"{}");var m=function(q){return matchMedia(q).matches};var r=document.documentElement;var t=s.theme||"system";r.dataset.theme=t==="system"?(m("${QUERIES.dark}")?"dark":"light"):t;var c=s.contrast||"system";r.dataset.contrast=c==="system"?(m("${QUERIES.contrast}")?"high":"normal"):c;var o=s.motion||"system";r.dataset.motion=o==="system"?(m("${QUERIES.reducedMotion}")?"reduced":"full"):(o==="on"?"full":"reduced");var a=s.accent;if(${JSON.stringify(ACCENTS.slice(1))}.indexOf(a)>=0)r.dataset.accent=a}catch(e){}})();`;
+  return bootSource(JSON.stringify(key));
+}
+
+/**
+ * The same as a file, for apps whose CSP forbids inline scripts (`script-src 'self'`): copy
+ * `@uwusuite/design/boot.js` next to index.html and load it first, with the settings key:
+ *
+ *   <script src="/boot.js" data-key="uwumail.settings"></script>
+ */
+export function bootFile() {
+  return bootSource('document.currentScript&&document.currentScript.dataset.key||"uwu.settings"');
+}
+
+function bootSource(keyExpression: string) {
+  return `(function(){try{var s=JSON.parse(localStorage.getItem(${keyExpression})||"{}");var m=function(q){return matchMedia(q).matches};var r=document.documentElement;var t=s.theme||"system";r.dataset.theme=t==="system"?(m("${QUERIES.dark}")?"dark":"light"):t;var c=s.contrast||"system";r.dataset.contrast=c==="system"?(m("${QUERIES.contrast}")?"high":"normal"):c;var o=s.motion||"system";r.dataset.motion=o==="system"?(m("${QUERIES.reducedMotion}")?"reduced":"full"):(o==="on"?"full":"reduced");var a=s.accent;if(${JSON.stringify(ACCENTS.slice(1))}.indexOf(a)>=0)r.dataset.accent=a}catch(e){}})();`;
 }

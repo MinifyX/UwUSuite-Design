@@ -1,16 +1,29 @@
-import { render } from "@testing-library/react";
+import { act, fireEvent, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { EmptyState } from "../src/components/EmptyState";
 import { Wordmark } from "../src/components/Wordmark";
-import { Nyu, NYU_APP_POSES, NYU_POSES, NYU_SCENES, NyuBusy, NyuScene, scenePose, setNyuPoses } from "../src/nyu/Nyu";
+import {
+  loadNyuPoses,
+  Nyu,
+  NYU_APP_POSES,
+  NYU_POSES,
+  NYU_SCENES,
+  NyuBusy,
+  NyuScene,
+  scenePose,
+  setNyuPoses,
+} from "../src/nyu/Nyu";
 import { ROOT } from "./tokens";
 
 const fake = (name: string) => ({ src: `/n/${name}.webp`, src2x: `/n/${name}@2x.webp`, width: 175, height: 256 });
 const all = Object.fromEntries(NYU_POSES.map((pose) => [pose, fake(pose)]));
 
-afterEach(() => setNyuPoses({}, { app: "box" }));
+afterEach(() => {
+  setNyuPoses({}, { app: "box", missing: "outline" });
+  vi.unstubAllGlobals();
+});
 
 describe("Nyu poses", () => {
   it("draws a registered pose sharp and without layout jump", () => {
@@ -32,6 +45,53 @@ describe("Nyu poses", () => {
     const { container } = render(<Nyu pose="winkt" />);
     expect(container.querySelector("[data-nyu-missing]")?.textContent).toBe("winkt");
     expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("shows nothing for a missing pose when asked (a build without the private poses)", () => {
+    setNyuPoses({}, { missing: "none" });
+    expect(render(<Nyu pose="winkt" />).container.innerHTML).toBe("");
+  });
+
+  it("treats a picture that fails to load as missing, never a broken image", () => {
+    setNyuPoses(all);
+    const { container } = render(<Nyu pose="froh" />);
+    fireEvent.error(container.querySelector("img")!);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("[data-nyu-missing]")).not.toBeNull();
+  });
+
+  it("updates Nyu on screen when poses arrive later", () => {
+    const { container } = render(<Nyu pose="froh" />);
+    expect(container.querySelector("img")).toBeNull();
+    act(() => setNyuPoses(all));
+    expect(container.querySelector("img")).not.toBeNull();
+  });
+
+  it("loads poses at run time from a folder with uwu.json", async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ froh: { width: 175, height: 256 }, fremd: {} })));
+    vi.stubGlobal("fetch", fetchMock);
+    const loading = loadNyuPoses("/nyu", { app: "froh" }); // at start, before the first render
+    const { container } = render(<NyuScene name="welcome" />);
+    expect(container.innerHTML).toBe(""); // nothing, not an outline, while loading
+    await act(async () => expect(await loading).toBe(true));
+    expect(fetchMock).toHaveBeenCalledWith("/nyu/uwu.json");
+    const img = container.querySelector("img")!;
+    expect(img.getAttribute("srcset")).toBe("/nyu/froh.webp 1x, /nyu/froh@2x.webp 2x");
+  });
+
+  it("shows no Nyu at all when the folder is missing (public source build)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 404 })),
+    );
+    expect(await loadNyuPoses("/nyu/")).toBe(false);
+    expect(render(<NyuScene name="offline" />).container.innerHTML).toBe("");
+    expect(render(<NyuBusy label="Verbinde …" />).container.textContent).toBe("Verbinde …");
+  });
+
+  it("knows UwUFiles' folder pose and the SSH onboarding scenes", () => {
+    expect(NYU_APP_POSES.UwUFiles).toBe("ordner");
+    expect([scenePose("design"), scenePose("assist")]).toEqual(["glitzer", "zeigt"]);
   });
 
   it("ignores names that are not poses", () => {

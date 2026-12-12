@@ -30,6 +30,13 @@ export interface DialogProps {
   closeOnOutsideClick?: boolean;
   /** Keeps the dialog from opening, e.g. while the app lock covers the window. */
   held?: boolean;
+  /** Pads the body like the header (24 px at the sides), for plain text and forms. */
+  padded?: boolean;
+  /**
+   * Keeps the height the same whatever the content (`lg`, settings with sections): 660 px or the
+   * window, so switching sections doesn't make it jump.
+   */
+  fixedHeight?: boolean;
 }
 
 /**
@@ -49,6 +56,8 @@ export function Dialog({
   className,
   closeOnOutsideClick = false,
   held = false,
+  padded = false,
+  fixedHeight = false,
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -65,11 +74,17 @@ export function Dialog({
     if (!dialog.open) {
       showModal(dialog);
       // showModal() starts on the X in the header. Start on what the caller focused (autoFocus),
-      // on [data-autofocus], or on the first control instead.
+      // on [data-autofocus], or on the first control instead, skipping [data-secondary]: so Enter
+      // never answers a risky question (trust this key, forget all devices) by accident. With only
+      // such buttons the dialog itself takes focus.
       const start = dialog.contains(before)
         ? before
         : (dialog.querySelector<HTMLElement>("[data-autofocus]") ??
-          [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].find((el) => !header.current?.contains(el)));
+          [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].find(
+            (el) => !header.current?.contains(el) && !el.closest("[data-secondary]"),
+          ) ??
+          dialog);
+      if (start === dialog) dialog.tabIndex = -1;
       start?.focus();
     }
     return () => {
@@ -109,6 +124,7 @@ export function Dialog({
         width === "md" && "max-w-[560px]",
         width === "lg" && "max-w-[860px]",
         width === "viewer" && "h-[calc(100svh-48px)] max-h-none max-w-[1200px]",
+        fixedHeight && width !== "viewer" && "h-[min(660px,calc(100svh-48px))]",
         // Phones: everything but small confirmations fills the screen, clear of the notch and the
         // home indicator (env() is 0 without viewport-fit=cover).
         width !== "sm" &&
@@ -129,7 +145,9 @@ export function Dialog({
               <IconButton icon={X} label={labels.close} onClick={onClose} />
             </header>
           )}
-          <div className="min-h-0 flex-auto overflow-y-auto">{children}</div>
+          <div className={clsx("min-h-0 flex-auto overflow-y-auto", padded && "px-6 pt-2 pb-5 phone:px-4")}>
+            {children}
+          </div>
           {/* Phones: the buttons share the row and grow to fill it. What doesn't fit wraps onto a
               line of its own at full width, so a third button (the primary one comes last) gets a
               whole row instead of being squeezed. */}
