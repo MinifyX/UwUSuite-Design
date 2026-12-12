@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.25.0
+
+Trees in grouped lists, and a few fixes for the iOS bar.
+
+- **`ListRow depth`** (1–3, `data-depth`): the whole row moves in 26 px per level, icon and
+  hairline included; on iOS a soft rounded elbow leads from the parent's icon, Android only indents.
+- **`ListRow expanded` + `onToggle`**: a disclosure button at the end (44 px, `aria-expanded`, new
+  labels `expand`/`collapse`), a sibling of the row's own button, never nested. Collapsed it is
+  tinted pink, the chevron turns (no animation under reduced motion).
+- **iOS navbar:** once collapsed its backdrop is solid down to the bar's end and fades out 16 px
+  below, so rows no longer show beside the small title.
+- **`NavButton`** with its own content (an avatar) stays round and keeps its `aria-label`/`title`.
+
 ## 1.24.0
 
 States and timing: what an app shows while it waits, when things come and go, and at the edges
