@@ -5,17 +5,26 @@ comes from. It is never the point, and it can always be turned off.
 
 ## Tokens
 
-| Token                   | Value                               | Use                                             |
-| ----------------------- | ----------------------------------- | ----------------------------------------------- |
-| `--uwu-duration-fast`   | 150 ms                              | Colour changes, hover, buttons (`duration-150`) |
-| `--uwu-duration-base`   | 200 ms                              | Switches, avatars fading in                     |
-| `--uwu-duration-enter`  | 220 ms                              | Things coming in (toast, drawer)                |
-| `--uwu-duration-count`  | 600ms                               | Numbers counting up, bars filling               |
-| `--uwu-duration-reveal` | 480ms                               | The circle reveal                               |
-| `--uwu-stagger-step`    | 40ms                                | Delay between staggered cards (max. 8 steps)    |
-| `--uwu-ease-out`        | `cubic-bezier(0.2, 0.9, 0.3, 1)`    | Default                                         |
-| `--uwu-ease-pop`        | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`  | Popups with a little overshoot                  |
-| `--uwu-ease-spring`     | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Website, installer, Nyu                         |
+| Token                                   | Value                               | Use                                              |
+| --------------------------------------- | ----------------------------------- | ------------------------------------------------ |
+| `--uwu-duration-fast`                   | 150 ms                              | Colour changes, hover, buttons (`duration-150`)  |
+| `--uwu-duration-base`                   | 200 ms                              | Switches, avatars fading in                      |
+| `--uwu-duration-enter`                  | 220 ms                              | Things coming in (toast, drawer)                 |
+| `--uwu-duration-count`                  | 600ms                               | Numbers counting up, bars filling                |
+| `--uwu-duration-reveal`                 | 480ms                               | The circle reveal                                |
+| `--uwu-stagger-step`                    | 40ms                                | Delay between staggered cards (max. 8 steps)     |
+| `--uwu-duration-leave`                  | 160ms                               | Things going away (`leave()`)                    |
+| `--uwu-duration-theme`                  | 240ms                               | Cross-fade on a theme or accent change           |
+| `--uwu-duration-highlight`              | 1600ms                              | A new row's tint fading out (`data-uwu-new`)     |
+| `--uwu-delay-tooltip`                   | 500ms                               | Hover before a tooltip; focus shows at once      |
+| `--uwu-delay-submenu`                   | 200ms                               | Hover before a submenu opens                     |
+| `--uwu-delay-preview`                   | 700ms                               | Hover before a link or file preview              |
+| `--uwu-delay-spinner`                   | 400ms                               | No spinner or skeleton for faster answers        |
+| `--uwu-spinner-min`                     | 500ms                               | A spinner that appeared stays at least this long |
+| `--uwu-toast-info`, `-error`, `-action` | 5 s, 9 s, 10 s                      | Toast lifetimes; held while hovered or focused   |
+| `--uwu-ease-out`                        | `cubic-bezier(0.2, 0.9, 0.3, 1)`    | Default                                          |
+| `--uwu-ease-pop`                        | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`  | Popups with a little overshoot                   |
+| `--uwu-ease-spring`                     | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Website, installer, Nyu                          |
 
 ## Animations (Tailwind)
 
@@ -44,6 +53,25 @@ under reduced motion and never delay input.
 | Count-up and fill | `StatTile` with a numeric `value` (optional `format`) counts up via `CountUp`; `ProgressBar` and `UploadButton` fill from 0 the first time; the upload check lands with `uwu-upload-check`. Changes animate from the old value. Screen readers get only the final value.                     | Overviews, quotas, dashboards.                                           |
 | Page change       | Give the element that changes per page `key={route}` and `className="uwu-page"` (fade); put `uwu-stagger` on a grid or list so its children come in one after the other.                                                                                                                     | Main content area. Not lists that page or scroll.                        |
 | Sliding pill      | Put `<NavIndicator />` inside the nav. It finds the row with `aria-current` or `aria-selected="true"`, draws the active background as one pill and slides it. The rows' own active background goes transparent while it is there; text colour, weight and high-contrast outline stay theirs. | Sidebars, rails, header navs, segmented tabs.                            |
+
+## States and timing (1.24)
+
+What happens between "clicked" and "done", and around the edges of a window. The rules for when
+to show what are in [states.md](states.md).
+
+| Part                      | How                                                                                                                                           |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Waiting                   | `useDelayedVisible(busy)` → show the spinner or `<Skeleton>` only after 400 ms, then for at least 500 ms. Container gets `aria-busy`.         |
+| Skeleton                  | `<Skeleton lines={3} />` or `<Skeleton className="size-10 rounded-full" />`: the shape of what comes, a soft shimmer, static when reduced.    |
+| New rows                  | `data-uwu-new` on a row that just arrived (one render): it slides in and its accent tint fades out over 1.6 s.                                |
+| Leaving rows              | `leave(element, () => remove(id))`: fades and lifts out in 160 ms, then removes. The list closes the gap with `useFlip`.                      |
+| Scroll header             | `className="uwu-scroll-header"` plus `data-scrolled={useScrolled(ref) \|\| undefined}`: a line and a soft shadow once content is under it.    |
+| Theme and accent          | `useAppearance` cross-fades later changes through the View Transitions API (240 ms); the first paint never animates.                          |
+| Shared element            | `viewTransition(() => navigate(id))` with `style={sharedName("avatar", id)}` on both sides: the avatar flies from the row to the page.        |
+| Charts                    | `uwu-grow-y` on bars (`uwu-grow-x` for horizontal ones), `--uwu-i` for the order: they grow from the axis over 600 ms.                        |
+| Inactive window           | `useWindowActive()` writes `data-window`; selection turns grey and the nav pill loses its colour, like native windows.                        |
+| Printing                  | `print.css`: light theme, no title bar, toasts or tooltips, no motion; `data-uwu-no-print` hides more, `uwu-print-links` prints link targets. |
+| Chinese, Japanese, Korean | `lang="ja"` (or `zh`, `ko`) drops the extra tracking and puts the system's CJK faces after UwU Sans.                                          |
 
 ## Drag and drop
 

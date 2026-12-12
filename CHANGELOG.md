@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.24.0
+
+States and timing: what an app shows while it waits, when things come and go, and at the edges
+of a window.
+
+- **Timing tokens:** `--uwu-duration-leave` (160 ms), `-theme` (240 ms), `-highlight` (1.6 s),
+  `--uwu-delay-tooltip`, `-submenu`, `-preview`, `-spinner`, `--uwu-spinner-min`,
+  `--uwu-toast-info`, `-error`, `-action`. Also in the Swift, Kotlin and DTCG export.
+- **`useDelayedVisible`** (new): spinners and skeletons only after 400 ms, then at least 500 ms.
+- **`Skeleton`** (new) with a shimmer that stops under reduced motion.
+- **`leave()`**, **`data-uwu-new`**: rows leave in 160 ms and arrive with a fading accent tint.
+- **`useScrolled`** and `.uwu-scroll-header`: line and shadow once content scrolls under the header.
+- **`viewTransition()`**, **`sharedName()`**: cross-fades and shared-element flights through the
+  View Transitions API, plain updates without it or under reduced motion. `useAppearance`
+  cross-fades theme, contrast and accent changes after the first paint.
+- **`useWindowActive`**: `<html data-window>`; an inactive window mutes selection and the nav pill.
+- **Charts:** `uwu-grow-y`, `uwu-grow-x`.
+- **`print.css`** (new, in `tailwind.css` and `plain.css`): light, no chrome, no motion.
+- **CJK:** `:lang(ja|zh|ko)` drops the extra tracking and adds the system's CJK faces.
+- **`Tooltip`** waits 500 ms on hover (at once on focus, and at once for the next one).
+- **Toasts** with an action stay 10 s (`actionMs`); the toaster is marked `data-uwu-toaster`.
+- **Docs:** `docs/states.md` (waiting, lists, selecting many, forms, offline and conflicts,
+  notifications and tray, updates and „Was ist neu“); `docs/motion.md`; the v2 comparison now rates
+  motion correctly.
+
 ## 1.23.0
 
 The accent can change, and the package checks the apps.

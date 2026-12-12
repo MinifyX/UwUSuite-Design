@@ -72,13 +72,24 @@ files in [`tokens/`](tokens/) follow this layout (without `component.json` yet).
 
 ## Motion tokens
 
-| Token            | Value                          | Use                                |
-| ---------------- | ------------------------------ | ---------------------------------- |
-| `duration-fast`  | 150 ms                         | colour, hover                      |
-| `duration-base`  | 200 ms                         | switches, fading in                |
-| `duration-enter` | 220 ms                         | toast, drawer coming in            |
-| `duration-exit`  | 160 ms                         | new: leaving is faster than coming |
-| `ease-spring`    | `cubic-bezier(.34,1.56,.64,1)` | small spring, levels 1–3           |
-| `ease-standard`  | `cubic-bezier(.2,0,0,1)`       | new: level 0, no overshoot         |
+| Token             | Value                          | Use                                       |
+| ----------------- | ------------------------------ | ----------------------------------------- |
+| `duration-fast`   | 150 ms                         | colour, hover                             |
+| `duration-base`   | 200 ms                         | switches, fading in                       |
+| `duration-enter`  | 220 ms                         | toast, drawer coming in                   |
+| `duration-count`  | 600 ms                         | count-up, bars, charts growing            |
+| `duration-reveal` | 480 ms                         | the circle reveal                         |
+| `duration-leave`  | 160 ms                         | leaving is faster than coming (1.24)      |
+| `duration-theme`  | 240 ms                         | theme and accent cross-fade (1.24)        |
+| `stagger-step`    | 40 ms                          | between staggered items, max. 8           |
+| `delay-*`         | 200–700 ms                     | tooltip, submenu, preview, spinner (1.24) |
+| `ease-out`        | `cubic-bezier(.2,.9,.3,1)`     | default                                   |
+| `ease-pop`        | `cubic-bezier(.2,.9,.3,1.3)`   | popups, a little overshoot                |
+| `ease-spring`     | `cubic-bezier(.34,1.56,.64,1)` | small spring, levels 1–3                  |
+| `ease-standard`   | `cubic-bezier(.2,0,0,1)`       | proposed: level 0, no overshoot           |
+
+Correction: the first draft of this page listed six motion tokens and called the system thin. 1.x
+already had count, reveal, stagger, `ease-out` and `ease-pop`, plus `revealFrom`, `CountUp`,
+`NavIndicator`, drag and drop with FLIP and the mobile platform timings (docs/motion.md).
 
 Expression level 0 (plain) never uses `ease-spring`.

@@ -864,17 +864,21 @@ radius, the Android navigation indicator a 64 × 32 pill.
 Short and soft, with a little spring. Motion explains where something comes
 from; it is never the point, and it can always be turned off.
 
-| Token                   | Value                               | Use                              |
-| ----------------------- | ----------------------------------- | -------------------------------- |
-| `--uwu-duration-fast`   | 150ms                               | Colour changes, hover, buttons   |
-| `--uwu-duration-base`   | 200ms                               | Switches, avatars fading in      |
-| `--uwu-duration-enter`  | 220ms                               | Things coming in (toast, drawer) |
-| `--uwu-duration-count`  | 600ms                               | Count-up, bars filling           |
-| `--uwu-duration-reveal` | 480ms                               | Circle reveal                    |
-| `--uwu-stagger-step`    | 40ms                                | Between staggered cards          |
-| `--uwu-ease-out`        | `cubic-bezier(0.2, 0.9, 0.3, 1)`    | Default (`ease-uwu`)             |
-| `--uwu-ease-pop`        | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`  | Popups with a little overshoot   |
-| `--uwu-ease-spring`     | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Website, installer, Nyu          |
+| Token                   | Value                                                 | Use                               |
+| ----------------------- | ----------------------------------------------------- | --------------------------------- |
+| `--uwu-duration-fast`   | 150ms                                                 | Colour changes, hover, buttons    |
+| `--uwu-duration-base`   | 200ms                                                 | Switches, avatars fading in       |
+| `--uwu-duration-enter`  | 220ms                                                 | Things coming in (toast, drawer)  |
+| `--uwu-duration-count`  | 600ms                                                 | Count-up, bars filling            |
+| `--uwu-duration-reveal` | 480ms                                                 | Circle reveal                     |
+| `--uwu-stagger-step`    | 40ms                                                  | Between staggered cards           |
+| `--uwu-duration-leave`  | 160ms                                                 | Things going away                 |
+| `--uwu-duration-theme`  | 240ms                                                 | Theme and accent cross-fade       |
+| `--uwu-delay-*`         | tooltip 500, submenu 200, preview 700, spinner 400 ms | Hover and waiting delays          |
+| `--uwu-spinner-min`     | 500ms                                                 | A visible spinner stays this long |
+| `--uwu-ease-out`        | `cubic-bezier(0.2, 0.9, 0.3, 1)`                      | Default (`ease-uwu`)              |
+| `--uwu-ease-pop`        | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`                    | Popups with a little overshoot    |
+| `--uwu-ease-spring`     | `cubic-bezier(0.34, 1.56, 0.64, 1)`                   | Website, installer, Nyu           |
 
 | Utility              | Keyframes                                       | Use                                |
 | -------------------- | ----------------------------------------------- | ---------------------------------- |

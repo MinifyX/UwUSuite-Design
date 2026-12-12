@@ -21,10 +21,11 @@ export interface Toast {
 type Listener = () => void;
 
 /**
- * A tiny toast store. 5 s for info and success, 9 s for errors, four at most (the oldest goes).
+ * A tiny toast store. 5 s for info and success, 9 s for errors, 10 s for a toast with an action
+ * (Rückgängig needs time to be read and reached, WCAG 2.2.1), four at most (the oldest goes).
  * Every app makes one: `export const toasts = createToasts()`.
  */
-export function createToasts({ infoMs = 5000, errorMs = 9000, max = 4 } = {}) {
+export function createToasts({ infoMs = 5000, errorMs = 9000, actionMs = 10000, max = 4 } = {}) {
   let list: Toast[] = [];
   let next = 1;
   const listeners = new Set<Listener>();
@@ -41,7 +42,7 @@ export function createToasts({ infoMs = 5000, errorMs = 9000, max = 4 } = {}) {
   const arm = (item: Toast) =>
     timers.set(
       item.id,
-      setTimeout(() => dismiss(item.id), item.tone === "error" ? errorMs : infoMs),
+      setTimeout(() => dismiss(item.id), item.tone === "error" ? errorMs : item.action ? actionMs : infoMs),
     );
 
   const show = (message: ReactNode, options: Partial<Omit<Toast, "id" | "message">> = {}) => {
@@ -95,6 +96,7 @@ export function Toaster({ store }: { store: ToastStore }) {
   const stack = (
     <div
       aria-live="polite"
+      data-uwu-toaster
       className="pointer-events-none fixed bottom-5 left-1/2 z-[var(--uwu-z-toast)] flex w-[min(440px,calc(100vw-32px))] -translate-x-1/2 flex-col items-center gap-2 phone:top-2 phone:bottom-auto"
     >
       {toasts.map((item) => {

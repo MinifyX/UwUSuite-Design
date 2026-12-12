@@ -1,6 +1,10 @@
 import { clsx } from "clsx";
 import { cloneElement, isValidElement, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { tokenMs } from "../lib/motion.js";
+
+// Once one tooltip was open, the next one under the moving pointer opens at once (like macOS).
+let lastHidden = 0;
 
 export interface TooltipProps {
   /** The text shown on hover and keyboard focus. Short: a name or a fact, never instructions. */
@@ -43,7 +47,21 @@ export function Tooltip({
         : { left: Math.max(8, Math.min(rect.left, window.innerWidth - 240)), top: rect.bottom + 4 },
     );
   };
-  const hide = () => setPosition(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // Hover waits --uwu-delay-tooltip, so passing over an icon rail doesn't flash labels; focus
+  // shows at once.
+  const showSoon = () => {
+    clearTimeout(timer.current);
+    if (Date.now() - lastHidden < 300) return show();
+    timer.current = setTimeout(show, tokenMs("--uwu-delay-tooltip", 500));
+  };
+  const hide = () => {
+    clearTimeout(timer.current);
+    setPosition((open) => {
+      if (open) lastHidden = Date.now();
+      return null;
+    });
+  };
 
   return (
     <>
@@ -52,7 +70,7 @@ export function Tooltip({
         role={onActivate && !wrapsControl ? "button" : undefined}
         tabIndex={wrapsControl ? undefined : 0}
         aria-describedby={wrapsControl ? undefined : id}
-        onMouseEnter={show}
+        onMouseEnter={showSoon}
         onMouseLeave={hide}
         onFocus={show}
         onBlur={hide}
