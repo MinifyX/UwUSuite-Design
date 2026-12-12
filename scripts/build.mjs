@@ -6,7 +6,8 @@ import { execFileSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { exportTokens } from "./tokens-export.mjs";
+import { gpuiIcons } from "./gpui-icons.mjs";
+import { exportTokens, kitThemeSet, rust, themes } from "./tokens-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -25,6 +26,19 @@ cpSync(join(root, "src/css"), join(dist, "css"), { recursive: true });
 mkdirSync(join(dist, "tokens"), { recursive: true });
 for (const [file, text] of Object.entries(exportTokens(join(root, "src/css/tokens.css"))))
   writeFileSync(join(dist, "tokens", file), text);
+// The GPUI crate reads its tokens from the repo (apps take it as a git dependency), so this file is committed.
+const allThemes = themes(readFileSync(join(root, "src/css/tokens.css"), "utf8"));
+writeFileSync(join(root, "crates/uwu-gpui/src/tokens.rs"), rust(allThemes));
+writeFileSync(join(root, "crates/uwu-gpui/assets/uwusuite-theme.json"), kitThemeSet(allThemes));
+
+// Icons for the GPUI crate, from the compiled vocabulary (scripts/gpui-icons.mjs).
+const { ICONS } = await import(pathToFileURL(join(dist, "icons/vocabulary.js")).href);
+const icons = gpuiIcons(ICONS);
+const iconDir = join(root, "crates/uwu-gpui/assets/icons");
+rmSync(iconDir, { recursive: true, force: true });
+mkdirSync(iconDir, { recursive: true });
+for (const [file, svg] of Object.entries(icons.files)) writeFileSync(join(iconDir, file), svg);
+writeFileSync(join(root, "crates/uwu-gpui/src/icons.rs"), icons.rust);
 
 // The boot script as a file, for apps whose CSP forbids inline scripts (bootFile in appearance.ts).
 const { bootFile } = await import(pathToFileURL(join(dist, "lib/appearance.js")).href);
