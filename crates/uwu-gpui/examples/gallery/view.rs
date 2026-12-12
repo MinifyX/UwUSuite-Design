@@ -2,12 +2,14 @@
 
 use gpui::{App, Context, Entity, FontWeight, Rgba, SharedString, Window, div, prelude::*, px};
 use uwu_gpui::{
-    Button, ButtonSize, Checkbox, Icon, MONO, Radio, StatusBar, StatusDot, StatusState, Tabs,
-    TextInput, UwuTheme, UwuThemeExt, tokens::size,
+    Button, ButtonSize, Checkbox, Icon, MONO, Nyu, NyuBusy, NyuCheer, NyuEmpty, NyuMode, NyuPose,
+    NyuScene, Radio, StatusBar, StatusDot, StatusState, Tabs, TextInput, UwuTheme, UwuThemeExt,
+    nyu, tokens::size,
 };
 
 pub struct Gallery {
-    tab: usize,
+    pub tab: usize,
+    saves: usize,
     wrap: bool,
     autosave: bool,
     encoding: usize,
@@ -25,6 +27,7 @@ impl Gallery {
         let search = cx.new(|cx| TextInput::new("Suchen", cx).placeholder("In allen Tabs suchen…"));
         Self {
             tab: 0,
+            saves: 0,
             wrap: true,
             autosave: false,
             encoding: 0,
@@ -241,7 +244,7 @@ impl Render for Gallery {
                 .children(Icon::ALL.iter().map(|icon| icon.el(c.ink))),
         );
 
-        let tabs_labels = ["Komponenten", "Icons"];
+        let tabs_labels = ["Komponenten", "Icons", "Nyu"];
         let body: gpui::AnyElement = if self.tab == 0 {
             div()
                 .flex()
@@ -253,8 +256,10 @@ impl Render for Gallery {
                 .child(type_)
                 .child(colors)
                 .into_any_element()
-        } else {
+        } else if self.tab == 1 {
             icons.into_any_element()
+        } else {
+            self.nyu_page(cx).into_any_element()
         };
 
         div()
@@ -270,6 +275,7 @@ impl Render for Gallery {
                     Tabs::new("tabs")
                         .tab(tabs_labels[0])
                         .tab(tabs_labels[1])
+                        .tab(tabs_labels[2])
                         .selected(self.tab)
                         .on_select({
                             let this = this.clone();
@@ -308,5 +314,105 @@ impl Render for Gallery {
                     .end(["UTF-8", "UTF-16", "Windows-1252"][self.encoding])
                     .end("Zeile 1, Spalte 1"),
             )
+    }
+}
+
+impl Gallery {
+    fn nyu_page(&self, cx: &mut Context<Self>) -> gpui::Div {
+        let c = cx.uwu().colors;
+        let this = cx.entity();
+        let current = nyu::mode(cx);
+
+        let modes = section("Nyu-Modus", cx).child(div().flex().gap(px(16.)).children(
+            NyuMode::ALL.into_iter().enumerate().map(|(ix, mode)| {
+                Radio::new(("nyu-mode", ix), current == mode)
+                    .label(mode.label())
+                    .on_select(move |_, cx| nyu::set_mode(mode, cx))
+            }),
+        ));
+
+        let saves = self.saves;
+        let moments = section("Auftritte", cx).child(
+            div()
+                .flex()
+                .flex_wrap()
+                .items_start()
+                .gap(px(32.))
+                .child(
+                    div().w(px(300.)).child(
+                        NyuEmpty::new(NyuScene::EmptyTab, "Noch keine Notiz offen")
+                            .text("Leg eine neue Notiz an oder öffne eine aus der Seitenleiste."),
+                    ),
+                )
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(24.))
+                        .child(NyuBusy::new("busy-wait", "Verbinde …").delay(Default::default()))
+                        .child(
+                            NyuBusy::search("busy-search", "Suche in 2.431 Notizen …")
+                                .size(96.)
+                                .delay(Default::default()),
+                        ),
+                )
+                .child(
+                    div()
+                        .relative()
+                        .w(px(180.))
+                        .h(px(150.))
+                        .flex()
+                        .items_end()
+                        .child(
+                            Button::new("nyu-save")
+                                .primary()
+                                .icon(Icon::Done)
+                                .label("Speichern")
+                                .on_click({
+                                    let this = this.clone();
+                                    move |_, _, cx| {
+                                        this.update(cx, |g, cx| {
+                                            g.saves += 1;
+                                            cx.notify()
+                                        })
+                                    }
+                                }),
+                        )
+                        .when(saves > 0, |d| {
+                            d.child(
+                                div()
+                                    .absolute()
+                                    .top(px(0.))
+                                    .left(px(24.))
+                                    .child(NyuCheer::new(("nyu-saved", saves))),
+                            )
+                        }),
+                ),
+        );
+
+        let poses = section("Posen", cx).child(div().flex().flex_wrap().gap(px(16.)).children(
+            NyuPose::ALL.iter().map(|pose| {
+                div()
+                    .flex()
+                    .flex_col()
+                    .items_center()
+                    .gap(px(4.))
+                    .child(Nyu::pose(*pose).size(88.))
+                    .child(
+                        div()
+                            .text_size(px(size::TEXT_CAPTION))
+                            .text_color(c.muted)
+                            .child(pose.name()),
+                    )
+            }),
+        ));
+
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(28.))
+            .child(modes)
+            .child(moments)
+            .child(poses)
     }
 }

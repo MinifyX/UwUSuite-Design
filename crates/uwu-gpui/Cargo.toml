@@ -17,6 +17,10 @@ unicode-segmentation = "1"
 gpui-kit = { version = "=0.13.0", features = ["test-support"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
 
+# Windows has no headless renderer in GPUI; the screenshot test draws with wgpu (DX12) there.
+[target.'cfg(windows)'.dev-dependencies]
+gpui-pre-wgpu = { version = "=0.3.16", features = ["test-support"] }
+
 [[example]]
 name = "gallery"
 
