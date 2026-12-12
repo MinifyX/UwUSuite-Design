@@ -1,0 +1,173 @@
+{
+  "$description": "UwUSuite 2.0 draft, tier 2 (semantic), theme light. Aliases into primitives.json where the value is on a ramp.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "{color.plum.50}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "elevated": {
+      "$type": "color",
+      "$value": "{color.plum.25}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{color.plum.975}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.plum.600}"
+    },
+    "faint": {
+      "$type": "color",
+      "$value": "{color.plum.400}"
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "{color.plum.100}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.plum.200}"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{color.plum.500}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.pink.400}"
+    },
+    "accent-solid": {
+      "$type": "color",
+      "$value": "{color.pink.600}"
+    },
+    "accent-solid-hover": {
+      "$type": "color",
+      "$value": "{color.pink.650}"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "{color.pink.700}"
+    },
+    "accent-tint": {
+      "$type": "color",
+      "$value": "{color.pink.100}"
+    },
+    "accent-tint-strong": {
+      "$type": "color",
+      "$value": "{color.pink.200}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.500}"
+    },
+    "success-ink": {
+      "$type": "color",
+      "$value": "{color.green.700}"
+    },
+    "success-tint": {
+      "$type": "color",
+      "$value": "{color.green.100}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.amber.600}"
+    },
+    "warning-ink": {
+      "$type": "color",
+      "$value": "{color.amber.700}"
+    },
+    "warning-tint": {
+      "$type": "color",
+      "$value": "{color.amber.100}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.red.600}"
+    },
+    "danger-ink": {
+      "$type": "color",
+      "$value": "{color.red.700}"
+    },
+    "danger-tint": {
+      "$type": "color",
+      "$value": "{color.red.100}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{color.sky.600}"
+    },
+    "info-ink": {
+      "$type": "color",
+      "$value": "{color.sky.700}"
+    },
+    "info-tint": {
+      "$type": "color",
+      "$value": "{color.sky.50}"
+    },
+    "offline": {
+      "$type": "color",
+      "$value": "#b3a8b3"
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.pink.600}"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "rgb(28 20 32 / 0.35)"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "{color.plum.975}"
+    },
+    "toast-ink": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "stage": {
+      "$type": "color",
+      "$value": "#0c0a0d"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "{color.pink.600}"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "{color.sky.500}"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "{color.amber.500}"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "{color.violet.600}"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "{color.green.600}"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "{color.plum.700}"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "{color.sky.800}"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "{color.red.800}"
+    }
+  }
+}
