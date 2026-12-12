@@ -22,6 +22,12 @@ describe("Nyu poses", () => {
     expect(img.getAttribute("alt")).toBe("");
   });
 
+  it("leaves the size to CSS when none is given (EmptyState, app width rules)", () => {
+    setNyuPoses(all);
+    const img = render(<Nyu pose="froh" />).container.querySelector("img")!;
+    expect(img.getAttribute("style")).toBeNull();
+  });
+
   it("shows a labelled outline while nothing is registered", () => {
     const { container } = render(<Nyu pose="winkt" />);
     expect(container.querySelector("[data-nyu-missing]")?.textContent).toBe("winkt");

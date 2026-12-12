@@ -24,12 +24,12 @@ Live2D) stays in the Nyu repo and never comes into the apps.
 
 ## Parts
 
-| Part                                                      | Use                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `<Nyu pose="froh" size={96} />`                           | One pose. `alt` is empty by default (decoration next to text). `motion`: `bob`, `hop`.      |
-| `<NyuScene name="offline" />`                             | A state by name (table below). Renders nothing for `loadError`.                             |
-| `<NyuBusy label="Verbinde …" />`                          | A longer wait: `wartet`, floating, with a polite status line. Show via `useDelayedVisible`. |
-| `NYU_POSES`, `NYU_SCENES`, `NYU_APP_POSES`, `scenePose()` | The catalogue, for tests and settings pages.                                                |
+| Part                                                      | Use                                                                                                  |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `<Nyu pose="froh" size={96} />`                           | One pose. Without `size` her size comes from CSS. `alt` is empty by default. `motion`: `bob`, `hop`. |
+| `<NyuScene name="offline" />`                             | A state by name (table below). Renders nothing for `loadError`.                                      |
+| `<NyuBusy label="Verbinde …" />`                          | A longer wait: `wartet`, floating, with a polite status line. Show via `useDelayedVisible`.          |
+| `NYU_POSES`, `NYU_SCENES`, `NYU_APP_POSES`, `scenePose()` | The catalogue, for tests and settings pages.                                                         |
 
 In `EmptyState`, put the scene in `art`: 240 px wide, 150 px with `compact`.
 

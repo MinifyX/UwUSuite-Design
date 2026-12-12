@@ -122,7 +122,10 @@ export function scenePose(name: NyuSceneName): NyuPose | null {
 
 export interface NyuProps {
   pose: NyuPose;
-  /** Height in px or any CSS length; the width follows the pose. */
+  /**
+   * Height in px or any CSS length; the width follows the pose. Leave out to size her from CSS
+   * (EmptyState's art box, an app's own width rule): then no inline size is set.
+   */
   size?: number | string;
   /** Leave empty (the default) when the text next to her says it; else what she does. */
   alt?: string;
@@ -136,7 +139,7 @@ export interface NyuProps {
  * Nyu in one pose, with her white sticker edge, the same on light and dark. Until the app has
  * registered the poses she is a labelled placeholder, so a missing setNyuPoses() is visible.
  */
-export function Nyu({ pose, size = 96, alt = "", motion = "none", className, style }: NyuProps) {
+export function Nyu({ pose, size, alt = "", motion = "none", className, style }: NyuProps) {
   const source = poses[pose];
   const classes = clsx("nyu", motion !== "none" && `nyu-${motion}`, className);
   if (!source)
@@ -147,7 +150,7 @@ export function Nyu({ pose, size = 96, alt = "", motion = "none", className, sty
         aria-hidden={alt ? undefined : true}
         data-nyu-missing={pose}
         className={clsx(classes, "nyu-missing")}
-        style={{ ...style, height: size, aspectRatio: "3 / 4" }}
+        style={{ ...style, height: size ?? 96, aspectRatio: "3 / 4" }}
       >
         {pose}
       </span>
@@ -162,7 +165,7 @@ export function Nyu({ pose, size = 96, alt = "", motion = "none", className, sty
       draggable={false}
       decoding="async"
       className={classes}
-      style={{ ...style, height: size, width: "auto" }}
+      style={size === undefined ? style : { ...style, height: size, width: "auto" }}
     />
   );
 }
