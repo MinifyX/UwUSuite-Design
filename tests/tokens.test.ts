@@ -95,3 +95,15 @@ describe("css files", () => {
       expect(readFileSync(file, "utf8"), file).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 });
+
+describe("crates/uwu-gpui/src/tokens.rs", () => {
+  it("is generated from tokens.css (run pnpm build after changing tokens)", async () => {
+    // @ts-expect-error plain ESM without types
+    const { kitThemeSet, rust, themes } = await import("../scripts/tokens-export.mjs");
+    const css = readFileSync(join(ROOT, "src/css/tokens.css"), "utf8");
+    expect(readFileSync(join(ROOT, "crates/uwu-gpui/src/tokens.rs"), "utf8")).toBe(rust(themes(css)));
+    expect(readFileSync(join(ROOT, "crates/uwu-gpui/assets/uwusuite-theme.json"), "utf8")).toBe(
+      kitThemeSet(themes(css)),
+    );
+  });
+});

@@ -16,6 +16,7 @@
     "dist",
     "fonts/*.woff2",
     "fonts/OFL.txt",
+    "fonts/OFL-UwUConsole.txt",
     "brand",
     "bin",
     "docs",
