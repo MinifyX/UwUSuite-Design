@@ -1,0 +1,358 @@
+{
+  "$description": "UwUSuite 2.0 draft, tier 1 (primitives). Theme-independent. Never used by components directly. Generated in OKLCH; every 1.20.0 value is an anchor step.",
+  "color": {
+    "pink": {
+      "$description": "Brand ramp. 400 = accent, 600 = accent-solid, 650 = hover, 700 = accent-ink (1.x values kept as anchors).",
+      "50": {
+        "$type": "color",
+        "$value": "#fff3f6"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#ffe4ef"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd0e2"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffa6be"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff4d8d"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ee3a81"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#e11d74"
+      },
+      "650": {
+        "$type": "color",
+        "$value": "#c8165f"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a3154f"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#81003e"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#590029"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#380017"
+      }
+    },
+    "plum": {
+      "$description": "Warm neutrals with a pink cast. 25-200 light surfaces and lines, 400-600 text steps, 900-980 dark surfaces, 975 = ink.",
+      "25": {
+        "$type": "color",
+        "$value": "#fcf8fa"
+      },
+      "50": {
+        "$type": "color",
+        "$value": "#f8f4f6"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#f2e8ee"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#e9dde4"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#cbc0cc"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#a69ba5"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#8a7d8b"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#716672"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#635a64"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4a424b"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#3a3040"
+      },
+      "925": {
+        "$type": "color",
+        "$value": "#2c2430"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#241e28"
+      },
+      "970": {
+        "$type": "color",
+        "$value": "#1c171f"
+      },
+      "975": {
+        "$type": "color",
+        "$value": "#1c1420"
+      },
+      "980": {
+        "$type": "color",
+        "$value": "#141016"
+      }
+    },
+    "green": {
+      "$description": "Success. 500 dot, 700 text, 100 tint.",
+      "50": {
+        "$type": "color",
+        "$value": "#e2ffef"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#d8f5e8"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#9ff1c8"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80daae"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#58bf90"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#12a06d"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#008a5d"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#17796a"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#005336"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#003823"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#002113"
+      }
+    },
+    "amber": {
+      "$description": "Warning. 600 dot, 700 text, 100 tint.",
+      "50": {
+        "$type": "color",
+        "$value": "#fff5eb"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fdf0d6"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffd3a9"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#f5b676"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#db9750"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#c17922"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#b86e00"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#8e5510"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#643900"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#442500"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#2a1500"
+      }
+    },
+    "red": {
+      "$description": "Danger. 600 dot, 700 text, 100 tint.",
+      "50": {
+        "$type": "color",
+        "$value": "#fff4f3"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#fde4e7"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ffcfcd"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#ffaaa9"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ff767b"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#ec4958"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#d92d44"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#b4233a"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#85001e"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#5c0012"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#3a0008"
+      }
+    },
+    "violet": {
+      "$description": "New in 2.0: account and chart colour, never an accent.",
+      "50": {
+        "$type": "color",
+        "$value": "#f7f5ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#edeaff"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#ddd6ff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c6b8ff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#ac93ff"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#946afe"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#7e4ee4"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#6736c4"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#4f18a1"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#360077"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#21004d"
+      }
+    },
+    "sky": {
+      "$description": "New in 2.0: info, account and chart colour, never an accent.",
+      "50": {
+        "$type": "color",
+        "$value": "#eff8ff"
+      },
+      "100": {
+        "$type": "color",
+        "$value": "#dbf0ff"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#b9e3ff"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#80ceff"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "#48b3ef"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#0097d6"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "#007db3"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#006591"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#004b6d"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#00324b"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "#001d2e"
+      }
+    }
+  }
+}

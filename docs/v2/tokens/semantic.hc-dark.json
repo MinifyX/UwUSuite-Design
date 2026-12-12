@@ -1,0 +1,173 @@
+{
+  "$description": "UwUSuite 2.0 draft, tier 2 (semantic), theme hc-dark. Aliases into primitives.json where the value is on a ramp.",
+  "color": {
+    "canvas": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "elevated": {
+      "$type": "color",
+      "$value": "#1f1f1f"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#e6e6e6"
+    },
+    "faint": {
+      "$type": "color",
+      "$value": "#a8a8a8"
+    },
+    "hairline": {
+      "$type": "color",
+      "$value": "#8c8c8c"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#d9d9d9"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "#ffa6c9"
+    },
+    "accent-solid": {
+      "$type": "color",
+      "$value": "#ffa6c9"
+    },
+    "accent-solid-hover": {
+      "$type": "color",
+      "$value": "#ffc2d9"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "accent-ink": {
+      "$type": "color",
+      "$value": "#ffc2d9"
+    },
+    "accent-tint": {
+      "$type": "color",
+      "$value": "#4a0f2c"
+    },
+    "accent-tint-strong": {
+      "$type": "color",
+      "$value": "#5c1236"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "#7fe0c6"
+    },
+    "success-ink": {
+      "$type": "color",
+      "$value": "#7fe0c6"
+    },
+    "success-tint": {
+      "$type": "color",
+      "$value": "#123a2a"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "#ffd08a"
+    },
+    "warning-ink": {
+      "$type": "color",
+      "$value": "#ffd08a"
+    },
+    "warning-tint": {
+      "$type": "color",
+      "$value": "#3a2a0c"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#ff9aa8"
+    },
+    "danger-ink": {
+      "$type": "color",
+      "$value": "#ff9aa8"
+    },
+    "danger-tint": {
+      "$type": "color",
+      "$value": "#3d1a20"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "#80ceff"
+    },
+    "info-ink": {
+      "$type": "color",
+      "$value": "#80ceff"
+    },
+    "info-tint": {
+      "$type": "color",
+      "$value": "#0d2a3a"
+    },
+    "offline": {
+      "$type": "color",
+      "$value": "#a8a8a8"
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "rgb(0 0 0 / 0.6)"
+    },
+    "toast": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "toast-ink": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "stage": {
+      "$type": "color",
+      "$value": "#000000"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "#ffd0e2"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "#b9e3ff"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "#ffd3a9"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "#ddd6ff"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "#9ff1c8"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "#e9dde4"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "#dbf0ff"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "#fde4e7"
+    }
+  }
+}

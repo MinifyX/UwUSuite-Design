@@ -1,0 +1,157 @@
+{
+  "$description": "UwUSuite 2.0 draft: dimensions, shadows and layers (theme-independent unless noted).",
+  "space": {
+    "1": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "5": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "40px"
+    }
+  },
+  "radius": {
+    "small": {
+      "$type": "dimension",
+      "$value": "8px",
+      "$description": "Kleine Chips, Code, Tooltips."
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "10px",
+      "$description": "Eingabefelder, Selects, Hinweise."
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$description": "Menüeinträge, Seitenleistenzeilen, Icon-Kachel."
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Karten, Panes, Menüs, Toasts."
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "22px",
+      "$description": "Dialoge."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "999px",
+      "$description": "Alles, was man klickt: Buttons, Pills, Badges, Switches, Avatare."
+    }
+  },
+  "size": {
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "control-md": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "field-height": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "row-compact": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "row-default": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "row-touch": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "target-min": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "titlebar-height": {
+      "$type": "dimension",
+      "$value": "38px"
+    }
+  },
+  "z": {
+    "sticky": {
+      "$type": "number",
+      "$value": 30
+    },
+    "menu": {
+      "$type": "number",
+      "$value": 40
+    },
+    "cameo": {
+      "$type": "number",
+      "$value": 45
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 50
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 60
+    }
+  },
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "150ms"
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "200ms"
+    },
+    "enter": {
+      "$type": "duration",
+      "$value": "220ms"
+    },
+    "exit": {
+      "$type": "duration",
+      "$value": "160ms"
+    }
+  },
+  "easing": {
+    "spring": {
+      "$type": "cubicBezier",
+      "$value": [0.34, 1.56, 0.64, 1]
+    },
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0, 0, 1]
+    }
+  }
+}
