@@ -120,6 +120,7 @@ auto reply), `securityOff` (reset or turn off a second factor), `guide`
 spam filter).
 
 `parcel` is a shipment: a parcel on its way or delivered (the Pakete view, a parcel chip on a mail).
+`receipt` is a payment, invoice or refund found in a mail (the Belege view, the receipt card on a mail).
 Carriers get no own icon; their name stands next to it. Close neighbours: a retry is `refresh`, uploading a file into
 something is `import` or `addImage`, a failed check is `error`.
 

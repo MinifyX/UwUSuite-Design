@@ -11,6 +11,13 @@ import { controlClass, Field, TextInput } from "../src/components/Field";
 import { Menu } from "../src/components/Menu";
 import { Badge } from "../src/components/Pill";
 import { ProgressBar } from "../src/components/ProgressBar";
+import {
+  formatAmount,
+  ReceiptCard,
+  ReceiptDeleteDialog,
+  ReceiptMonthHeader,
+  ReceiptRow,
+} from "../src/components/Receipt";
 import { ResizeHandle } from "../src/components/ResizeHandle";
 import { UploadButton } from "../src/components/UploadButton";
 import { Segmented } from "../src/components/Segmented";
@@ -864,5 +871,74 @@ describe("Tabs and Section", () => {
     const region = screen.getByRole("region", { name: "Anmeldung" });
     expect(region.querySelector("h2")?.textContent).toBe("Anmeldung");
     expect(screen.getByText("Wie du dich anmeldest.")).toBeTruthy();
+  });
+});
+
+describe("Receipts", () => {
+  const receipt = {
+    kind: "payment" as const,
+    amount: 2600,
+    currency: "EUR",
+    payee: "Beispielhandel-Nord",
+    method: "PayPal",
+    transactionId: "TX-0001",
+    date: "2026-12-12",
+    invoice: true,
+  };
+
+  it("formats minor units by the currency's own decimals", () => {
+    expect(formatAmount(2600, "EUR", "de-DE")).toBe("26,00 €");
+    expect(formatAmount(1500, "JPY", "de-DE")).toBe("1.500 ¥");
+    expect(formatAmount(-2600, "EUR", "de-DE", true)).toBe("-26,00 €");
+    expect(formatAmount(-2600, "EUR", "de-DE")).toBe("26,00 €");
+  });
+
+  it("says amount, payee and method, copies the id and toggles business", () => {
+    const business = vi.fn();
+    const copy = vi.fn();
+    render(
+      <ReceiptCard receipt={receipt} locale="de-DE" onBusinessChange={business} onCopy={copy} invoiceHref="/r.pdf" />,
+    );
+    expect(screen.getByRole("heading").textContent).toBe("26,00 € an Beispielhandel-Nord · bezahlt per PayPal");
+    fireEvent.click(screen.getByRole("button", { name: "Transaktions-ID kopieren" }));
+    expect(copy).toHaveBeenCalledWith("TX-0001");
+    const toggle = screen.getByRole("button", { name: "Geschäftlich" });
+    expect(toggle.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggle);
+    expect(business).toHaveBeenCalledWith(true);
+    expect(screen.getByRole("link", { name: "Rechnung (PDF)" }).getAttribute("href")).toBe("/r.pdf");
+  });
+
+  it("marks a refund in words and with a plus sign", () => {
+    render(<ReceiptRow receipt={{ ...receipt, kind: "refund", amount: -2600, business: true }} locale="de-DE" />);
+    expect(screen.getByText(/Erstattet \+26,00/)).toBeTruthy();
+    expect(screen.getByText("Erstattung")).toBeTruthy();
+    expect(screen.getByText("Geschäftlich")).toBeTruthy();
+  });
+
+  it("names the month and its sum", () => {
+    render(<ReceiptMonthHeader month="2026-12" total={12345} currency="EUR" locale="de-DE" />);
+    expect(screen.getByRole("heading").textContent).toBe("Dezember 2026");
+    expect(screen.getByText(/^Summe 123,45/)).toBeTruthy();
+  });
+
+  it("asks twice before deleting a business receipt", () => {
+    const proto = HTMLDialogElement.prototype as { showModal?: () => void };
+    proto.showModal = function (this: HTMLDialogElement) {
+      this.setAttribute("open", "");
+    };
+    const confirm = vi.fn();
+    render(<ReceiptDeleteDialog open onClose={() => {}} onConfirm={confirm} />);
+    const dialog = document.querySelector("dialog")!;
+    expect(document.getElementById(dialog.getAttribute("aria-describedby")!)?.textContent).toContain("GoBD");
+    fireEvent.click(screen.getByRole("button", { name: "Trotzdem löschen" }));
+    const final = screen.getByRole("button", { name: "Endgültig in den Papierkorb (30 Tage)" });
+    expect(final.hasAttribute("disabled")).toBe(true);
+    const box = screen.getByRole("checkbox", { name: "Ich habe den Beleg anderweitig gesichert" });
+    expect(document.activeElement).toBe(box);
+    fireEvent.click(box);
+    fireEvent.click(final);
+    expect(confirm).toHaveBeenCalledOnce();
+    delete proto.showModal;
   });
 });

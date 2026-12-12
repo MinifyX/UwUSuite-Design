@@ -163,6 +163,7 @@ import {
   RefreshCw,
   Repeat,
   Replace,
+  Receipt,
   Reply,
   ReplyAll,
   RotateCcw,
@@ -475,6 +476,7 @@ export const ICONS = {
   tip: Lightbulb,
   learn: GraduationCap,
   parcel: Package,
+  receipt: Receipt,
   // Suite icons (src/icons/suite.ts)
   android: Android,
   paw: Paw,

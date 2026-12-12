@@ -77,6 +77,7 @@ describe("css files", () => {
       "Card",
       "Status",
       "Avatar",
+      "Receipt",
     ]) {
       const source = readFileSync(join(ROOT, "src/components", `${file}.tsx`), "utf8");
       expect(source, file).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
