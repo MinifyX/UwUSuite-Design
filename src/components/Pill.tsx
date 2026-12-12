@@ -31,7 +31,7 @@ export function Badge({ count, className }: { count: number; className?: string 
   return (
     <span
       className={clsx(
-        "inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pink-solid px-1.5 text-badge font-bold text-on-pink tabular-nums",
+        "uwu-badge inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pink-solid px-1.5 text-badge font-bold text-on-pink tabular-nums",
         className,
       )}
     >

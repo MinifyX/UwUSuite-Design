@@ -17,6 +17,7 @@ import { version } from "../package.json";
 import { Colors } from "./sections/Colors";
 import { CommandPaletteSection } from "./sections/CommandPalette";
 import { Components } from "./sections/Components";
+import { DragDrop } from "./sections/DragDrop";
 import { AppIcons, Icons } from "./sections/Icons";
 import { Intro, Usage } from "./sections/Intro";
 import { Mobile } from "./sections/Mobile";
@@ -57,6 +58,7 @@ const SECTIONS = [
   ["stickerbogen", "Stickerbogen"],
   ["fenster", "Fenster"],
   ["bewegung", "Bewegung"],
+  ["ziehen", "Ziehen & Ablegen"],
   ["ton", "Ton"],
   ["nutzung", "Nutzung"],
 ] as const;
@@ -155,6 +157,7 @@ function App() {
           <Sticker />
           <Window />
           <Motion />
+          <DragDrop />
           <Tone />
           <Usage />
         </main>

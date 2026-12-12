@@ -65,6 +65,8 @@ export type { NyuFaceProps, NyuMood, NyuProps, NyuShell } from "./nyu/Nyu.js";
 // Motion (docs/motion.md)
 export { motionAllowed, revealFrom, tokenMs } from "./lib/motion.js";
 export type { RevealOrigin } from "./lib/motion.js";
+export { endDrag, startDrag, useActiveDrag, useDragAutoScroll, useDropTarget, useFlip } from "./lib/dragDrop.js";
+export type { DragCard, DragOptions, DropState, DropTargetOptions } from "./lib/dragDrop.js";
 
 // Settings
 export { applyAppearance, bootScript, resolveAppearance, useAppearance, QUERIES } from "./lib/appearance.js";

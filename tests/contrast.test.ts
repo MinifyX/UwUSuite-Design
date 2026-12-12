@@ -43,6 +43,7 @@ const TEXT: [string, string][] = [
   ["--uwu-on-pink", "--uwu-pink-solid"], // .uwu-chip--new
   ...["--uwu-canvas", "--uwu-surface", "--uwu-elevated"].map((bg) => ["--uwu-pink-ink", bg] as [string, string]), // .uwu-mark
   ["--uwu-pink-ink", "--uwu-surface"], // .uwu-fact number
+  ["--uwu-pink-ink", "--uwu-pink-tint-strong"], // dragdrop.css: a folder the drag is over
 ];
 
 /** [mark, background] pairs without text: dots, outlines, switches, focus (WCAG 1.4.11, 3:1). */
@@ -52,6 +53,8 @@ const MARKS: [string, string][] = [
   ),
   // Fields and switches sit on cards and in dialogs too; they use --uwu-control at full strength.
   ["--uwu-control", "--uwu-elevated"],
+  // dragdrop.css: the ring of the drop target, the ghost's count badge on the card.
+  ["--uwu-pink-solid", "--uwu-pink-tint-strong"],
   // Segmented's chosen option in high contrast: an ink outline on the track (canvas), because
   // there canvas and surface are the same colour and the choice must not rely on colour alone.
   ["--uwu-ink", "--uwu-canvas"],

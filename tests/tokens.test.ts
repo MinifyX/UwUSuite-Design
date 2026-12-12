@@ -85,7 +85,12 @@ describe("css files", () => {
 
   it("uses no raw hex colours in the mobile components and their CSS", () => {
     const files = readdirSync(join(ROOT, "src/mobile")).map((file) => join(ROOT, "src/mobile", file));
-    for (const file of [...files, join(ROOT, "src/css/mobile.css"), join(ROOT, "src/css/sticker.css")])
+    for (const file of [
+      ...files,
+      join(ROOT, "src/css/mobile.css"),
+      join(ROOT, "src/css/sticker.css"),
+      join(ROOT, "src/css/dragdrop.css"),
+    ])
       expect(readFileSync(file, "utf8"), file).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
   });
 });
