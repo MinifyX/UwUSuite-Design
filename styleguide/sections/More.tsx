@@ -173,13 +173,13 @@ export function Motion() {
       <Panel className="flex flex-wrap items-center gap-6">
         <Button onClick={() => setKey((value) => value + 1)}>Abspielen</Button>
         <div key={key} className="flex flex-wrap items-center gap-6">
-          <span className="animate-pop rounded-full bg-pink-tint px-3 py-1 text-meta font-semibold text-pink-ink">
+          <span className="animate-pop rounded-full bg-accent-tint px-3 py-1 text-meta font-semibold text-accent-ink">
             pop
           </span>
-          <span className="animate-slide-up rounded-full bg-pink-tint px-3 py-1 text-meta font-semibold text-pink-ink">
+          <span className="animate-slide-up rounded-full bg-accent-tint px-3 py-1 text-meta font-semibold text-accent-ink">
             slide-up
           </span>
-          <span className="animate-wiggle rounded-full bg-pink-tint px-3 py-1 text-meta font-semibold text-pink-ink">
+          <span className="animate-wiggle rounded-full bg-accent-tint px-3 py-1 text-meta font-semibold text-accent-ink">
             wiggle
           </span>
           <span className={key > 0 ? "nyu-logo-hop inline-flex" : "inline-flex"}>

@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.23.0
+
+The accent can change, and the package checks the apps.
+
+- **Akzentfarbe** (new setting): Pink, Violett, Blau, Türkis or Graphit. `useAppearance({ …, accent })`
+  and `applyAppearance` set `<html data-accent>`; `bootScript` restores it before the first paint;
+  `ACCENTS`, `ACCENT_LABELS` and the type `Accent` are exported. Each preset was computed in OKLCH and
+  keeps every pair of the pink in light, dark and both high-contrast themes (tests for all of them).
+  The focus ring, the primary shadow, the drag glow, the toast's and window bar's accent and the
+  Android indicator follow the accent.
+- **`AccentPicker`** (new): round swatches as a radio group, arrow keys, 44 px targets on a phone.
+- **New names:** `--uwu-accent`, `-accent-solid`, `-accent-solid-hover`, `--uwu-on-accent`,
+  `-accent-ink`, `-accent-tint`, `-accent-tint-strong` and Tailwind `bg-accent-solid`,
+  `text-accent-ink` … The `pink-*` names are aliases until 2.0. Every component uses the new names.
+- **`--uwu-brand-pink`, `--uwu-brand-pink-solid`** (new): the pink that never follows the accent. The
+  wordmark's "UwU" and the high-contrast account pink use it.
+- **`uwu-lint`** (new binary): raw colours, Tailwind's palette, arbitrary colour classes, website
+  styles in apps, plain black and white, the renamed pinks. `--report` prints the adoption numbers.
+  Settings under `uwuLint` in the app's package.json (docs/lint.md).
+- **`uwu-codemod accent`** (new binary): rewrites an app from the pink names to the accent names.
+- **Token export:** `pnpm build` writes `dist/tokens/` with DTCG files per theme, `UwUTokens.swift`
+  and `UwUTokens.kt`, exported as `@uwusuite/design/tokens/*`.
+- **Migration:** an admin's `branding.css` (UwUMail-Server) has to set `--uwu-accent-*` instead of
+  `--uwu-pink-*`; `uwu-codemod accent` also rewrites `.rs` files.
+
 ## 1.22.0
 
 Receipts („Belege“) for UwUMail: the building blocks for payments, invoices and refunds found in mails.

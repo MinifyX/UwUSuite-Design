@@ -554,7 +554,7 @@ every mark (dots, outlines, switches) against 3:1 and high contrast against
 | `border` (`line`) | `#e9dde4` | `#3a3040` | Button, menu and dialog borders                            |
 | `control`         | `#8a7d8b` | `#7d7185` | Outline of what takes input, switch off (3:1, WCAG 1.4.11) |
 
-### Brand: two pinks
+### Accent: two strengths (pink by default)
 
 | Token              | Light     | Dark      | Role                                                                      |
 | ------------------ | --------- | --------- | ------------------------------------------------------------------------- |
@@ -570,6 +570,27 @@ White text on `#ff4d8d` reaches only 3.1:1, so text on a pink fill always uses
 `pink-solid` (4.5:1). `pink` reaches 3:1 on `surface` but not on `canvas`;
 there it is decoration only (logo, sparkles, a dot next to bold text). A mark
 that alone carries a state uses `pink-solid`.
+
+**The accent can change (1.23).** These are the values of the default accent. Under
+Darstellung → Akzentfarbe a person picks Pink, Violett, Blau, Türkis or Graphit
+(`AccentPicker`, `useAppearance({ …, accent })`, `<html data-accent>`). The tokens
+are named `accent`, `accent-solid`, `accent-solid-hover`, `on-accent`, `accent-ink`,
+`accent-tint` and `accent-tint-strong`; the `pink-*` names above are aliases until
+2.0 (`uwu-codemod accent`). Every preset keeps the same pairs in all four themes
+(tests/contrast.test.ts). The toast's and the window bar's accent and the Android
+indicator follow it too.
+
+| Preset     | Label   | `accent-solid` light | dark      |
+| ---------- | ------- | -------------------- | --------- |
+| `pink`     | Pink    | `#e11d74`            | `#ff7fac` |
+| `violet`   | Violett | `#7950da`            | `#bfb1ff` |
+| `blue`     | Blau    | `#1570d1`            | `#91c1ff` |
+| `teal`     | Türkis  | `#008287`            | `#56d3da` |
+| `graphite` | Graphit | `#727078`            | `#bfbcc4` |
+
+`brand-pink` (`#ff4d8d`) and `brand-pink-solid` (`#e11d74`, the "UwU" of the
+wordmark) never follow the accent: the logo, Nyu, the app tile, installers and
+the website stay pink.
 
 **Pink means "selected" or "focus".** It never means "online", "ok" or
 success. The only exception: a pulsing pink dot while something is starting

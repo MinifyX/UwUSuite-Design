@@ -153,7 +153,7 @@ function Demo() {
               }}
               className={cx(
                 "flex items-center gap-3 rounded-2xl px-3 py-2.5",
-                on ? "bg-pink-tint" : "hover:bg-pink-tint/45",
+                on ? "bg-accent-tint" : "hover:bg-accent-tint/45",
               )}
             >
               <input
@@ -161,7 +161,7 @@ function Demo() {
                 checked={on}
                 onChange={() => setChecked((ids) => (on ? ids.filter((id) => id !== mail.id) : [...ids, mail.id]))}
                 aria-label={`${mail.from} auswählen`}
-                className="size-4 accent-[var(--uwu-pink-solid)]"
+                className="size-4 accent-[var(--uwu-accent-solid)]"
               />
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-body font-semibold">{mail.from}</span>
@@ -176,7 +176,7 @@ function Demo() {
             <button
               type="button"
               onClick={() => setMails(MAILS)}
-              className="rounded-md font-semibold text-pink-ink underline focus-visible:shadow-focus focus-visible:outline-none"
+              className="rounded-md font-semibold text-accent-ink underline focus-visible:shadow-focus focus-visible:outline-none"
             >
               Zurücksetzen
             </button>

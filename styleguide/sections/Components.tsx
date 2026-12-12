@@ -539,7 +539,7 @@ function MotionDemo() {
           aria-label="Beispiel-Navigation"
           className="flex w-40 shrink-0 flex-col gap-1 border-r border-hairline p-2"
         >
-          <span ref={logo} className="mb-2 px-2.5 py-1 font-bold text-pink-ink">
+          <span ref={logo} className="mb-2 px-2.5 py-1 font-bold text-accent-ink">
             uwu
           </span>
           <NavIndicator />
@@ -549,7 +549,7 @@ function MotionDemo() {
               type="button"
               aria-current={p.id === page ? "page" : undefined}
               onClick={() => setPage(p.id)}
-              className="rounded-control px-2.5 py-1.5 text-left text-meta aria-[current=page]:font-semibold aria-[current=page]:text-pink-ink"
+              className="rounded-control px-2.5 py-1.5 text-left text-meta aria-[current=page]:font-semibold aria-[current=page]:text-accent-ink"
             >
               {p.label}
             </button>

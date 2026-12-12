@@ -3,9 +3,10 @@
 //   pnpm build
 
 import { execFileSync } from "node:child_process";
-import { cpSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { exportTokens } from "./tokens-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -20,6 +21,11 @@ execFileSync(
 );
 cpSync(join(root, "src/css"), join(dist, "css"), { recursive: true });
 
+// Tokens for Swift, Kotlin and tools that read DTCG (scripts/tokens-export.mjs).
+mkdirSync(join(dist, "tokens"), { recursive: true });
+for (const [file, text] of Object.entries(exportTokens(join(root, "src/css/tokens.css"))))
+  writeFileSync(join(dist, "tokens", file), text);
+
 // Every entry point has to load in plain Node, not only through a bundler: apps run their tests
 // in vitest/Node against this package.
 const { exports } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -27,7 +33,7 @@ for (const [name, target] of Object.entries(exports)) {
   if (typeof target !== "object") continue;
   execFileSync(
     process.execPath,
-    ["--input-type=module", "-e", `await import(${JSON.stringify(join(root, target.default))})`],
+    ["--input-type=module", "-e", `await import(${JSON.stringify(pathToFileURL(join(root, target.default)).href)})`],
     {
       cwd: root,
       stdio: "inherit",

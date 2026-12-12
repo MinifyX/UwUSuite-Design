@@ -50,6 +50,9 @@ import { useTauriWindow, setMacMenu, onMacQuit } from "@uwusuite/design/tauri";
 import { nyuSvg } from "@uwusuite/design/nyu-svg"; // no React needed
 ```
 
+- **Tools:** `uwu-lint` keeps raw colours and Tailwind's palette out of the
+  app, `uwu-codemod accent` renames the pinks, `dist/tokens/` has the tokens
+  for Swift, Kotlin and DTCG ([lint](docs/lint.md)).
 - **Without Tailwind:** pages that write their own CSS against the tokens
   import `@uwusuite/design/plain.css`.
 - **Peer dependencies:**
@@ -77,7 +80,8 @@ icon rules, the Nyu catalogue and the components. They run in about 3 seconds.
 3. Run `pnpm release`. It runs the checks, then tags and pushes. The release
    workflow packs `uwusuite-design-<version>.tgz` and publishes it as a GitHub
    release.
-4. Bump the URL in the apps.
+4. Bump the URL in the apps (or, once npm publishing is on, the version range; see
+   [registry](docs/registry.md)).
 
 The styleguide goes to the website with
 `node scripts/publish-styleguide.mjs ../UwUSuite-Website` and the website's

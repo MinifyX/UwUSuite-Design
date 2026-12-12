@@ -91,7 +91,7 @@ export function Segmented<T extends string>({
               checked
                 ? // High contrast: canvas and surface are the same colour, so the choice also gets a
                   // shape (an ink outline, 7:1 or more) and doesn't depend on colour alone.
-                  "bg-surface text-pink-ink shadow-sm contrast-high:outline-2 contrast-high:-outline-offset-2 contrast-high:outline-ink"
+                  "bg-surface text-accent-ink shadow-sm contrast-high:outline-2 contrast-high:-outline-offset-2 contrast-high:outline-ink"
                 : "text-muted enabled:hover:text-ink",
               // A single disabled option fades; a disabled group already fades as a whole.
               off && !disabled && "opacity-55",

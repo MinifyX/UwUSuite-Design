@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 const ACTIVE = '[aria-current="page"], [aria-current="true"], [aria-selected="true"]';
 
 export interface NavIndicatorProps {
-  /** The pill's colour. Default `bg-pink-tint`, the suite's active row. */
+  /** The pill's colour. Default `bg-accent-tint`, the suite's active row. */
   className?: string;
 }
 
@@ -68,5 +68,5 @@ export function NavIndicator({ className }: NavIndicatorProps) {
     };
   }, []);
 
-  return <span ref={ref} aria-hidden="true" className={clsx("uwu-nav-indicator", className ?? "bg-pink-tint")} />;
+  return <span ref={ref} aria-hidden="true" className={clsx("uwu-nav-indicator", className ?? "bg-accent-tint")} />;
 }

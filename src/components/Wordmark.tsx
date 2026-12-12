@@ -13,7 +13,7 @@ export interface WordmarkProps {
 
 /**
  * The app's name as a logo: Nyu, then "UwU" in pink and the product in ink, extra bold, slightly
- * tight. "UwU" uses --uwu-pink-solid, which stays readable at title-bar size (docs/brand.md).
+ * tight. "UwU" uses --uwu-brand-pink-solid (never the accent), which stays readable at title-bar size (docs/brand.md).
  */
 export function Wordmark({ product, shell, hop = 0, className }: WordmarkProps) {
   return (
@@ -24,7 +24,7 @@ export function Wordmark({ product, shell, hop = 0, className }: WordmarkProps) 
         </span>
       )}
       <span>
-        <span className="text-pink-solid">UwU</span>
+        <span className="text-brand-pink-solid">UwU</span>
         {product}
       </span>
     </span>

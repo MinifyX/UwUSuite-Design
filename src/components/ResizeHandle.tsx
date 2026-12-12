@@ -114,7 +114,7 @@ export function ResizeHandle({
         aria-hidden
         className={clsx(
           "absolute inset-y-6 left-1/2 w-[3px] -translate-x-1/2 rounded-full motion-safe:transition-colors",
-          dragging ? "bg-pink-solid" : "bg-transparent group-hover:bg-control group-focus-visible:bg-pink-solid",
+          dragging ? "bg-accent-solid" : "bg-transparent group-hover:bg-control group-focus-visible:bg-accent-solid",
         )}
       />
     </div>

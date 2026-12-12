@@ -64,7 +64,7 @@ const Avatar = ({ onClick }: { onClick?: () => void }) => (
     type="button"
     aria-label="Konto wechseln"
     onClick={onClick}
-    className="grid size-9 place-items-center rounded-full bg-pink-solid text-[14px] font-bold text-on-pink"
+    className="grid size-9 place-items-center rounded-full bg-accent-solid text-[14px] font-bold text-on-accent"
   >
     N
   </button>

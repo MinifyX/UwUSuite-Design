@@ -64,7 +64,7 @@ export function Field({ label, hint, error, children, className }: FieldProps) {
 }
 
 export const CONTROL_CLASS =
-  "h-11 w-full rounded-control border border-control bg-surface px-3.5 text-body text-ink placeholder:text-muted transition-shadow focus:border-pink focus:shadow-focus focus:outline-hidden aria-invalid:border-danger disabled:opacity-55";
+  "h-11 w-full rounded-control border border-control bg-surface px-3.5 text-body text-ink placeholder:text-muted transition-shadow focus:border-accent focus:shadow-focus focus:outline-hidden aria-invalid:border-danger disabled:opacity-55";
 
 /**
  * The control classes for a field with the caller's classes: without tailwind-merge, `w-full` in

@@ -31,7 +31,7 @@ export function Card({ title, subtitle, icon, aside, level = 2, className, child
       {(title || aside) && (
         <header className="flex items-start gap-3">
           {icon && (
-            <span className="grid size-[38px] shrink-0 place-items-center rounded-xl bg-pink-tint text-pink-ink">
+            <span className="grid size-[38px] shrink-0 place-items-center rounded-xl bg-accent-tint text-accent-ink">
               <Icon icon={icon} size="lg" />
             </span>
           )}
@@ -113,7 +113,7 @@ export function SettingRow({
 export type StatTone = "normal" | "warning" | "danger";
 
 const STAT_TONES: Record<StatTone, string> = {
-  normal: "text-pink-ink",
+  normal: "text-accent-ink",
   warning: "text-warning-ink",
   danger: "text-danger-ink",
 };

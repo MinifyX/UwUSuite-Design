@@ -536,7 +536,7 @@ describe("UploadButton", () => {
     rerender(<UploadButton onFiles={onFiles} status="done" fileName="bericht.pdf" />);
     expect(screen.queryByRole("progressbar")).toBeNull();
     expect(screen.getByRole("status").textContent).toBe("bericht.pdf: Hochgeladen");
-    expect(button.className).toContain("bg-pink-solid");
+    expect(button.className).toContain("bg-accent-solid");
   });
 
   it("opens the picker on click and hands over the picked files", () => {

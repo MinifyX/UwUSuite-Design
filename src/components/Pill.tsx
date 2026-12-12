@@ -14,7 +14,9 @@ export function Pill({ active, count, className, children, type = "button", ...r
       aria-pressed={active}
       className={clsx(
         "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-meta font-medium transition-colors duration-150",
-        active ? "bg-pink-tint text-pink-ink" : "border border-line text-muted hover:border-faint/60 hover:text-ink",
+        active
+          ? "bg-accent-tint text-accent-ink"
+          : "border border-line text-muted hover:border-faint/60 hover:text-ink",
         className,
       )}
       {...rest}
@@ -31,7 +33,7 @@ export function Badge({ count, className }: { count: number; className?: string 
   return (
     <span
       className={clsx(
-        "uwu-badge inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-pink-solid px-1.5 text-badge font-bold text-on-pink tabular-nums",
+        "uwu-badge inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent-solid px-1.5 text-badge font-bold text-on-accent tabular-nums",
         className,
       )}
     >
@@ -44,7 +46,7 @@ export type TagTone = "neutral" | "pink" | "success" | "warning" | "danger";
 
 const TAG_TONES: Record<TagTone, string> = {
   neutral: "bg-canvas text-muted",
-  pink: "bg-pink-tint text-pink-ink",
+  pink: "bg-accent-tint text-accent-ink",
   success: "bg-success-tint text-success-ink",
   warning: "bg-warning-tint text-warning-ink",
   danger: "bg-danger-tint text-danger-ink",

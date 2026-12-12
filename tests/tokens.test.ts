@@ -21,7 +21,7 @@ describe("tokens.css", () => {
       .filter(([, value]) => isColour(value))
       .map(([name]) => name)
       // Brand art, backdrops and stage overlays are used through CSS, not utilities.
-      .filter((name) => !/tile-|backdrop|shadow|focus/.test(name));
+      .filter((name) => !/tile-|backdrop|shadow|focus|accent-preview/.test(name));
     for (const name of colours) expect(tailwind, name).toContain(`var(${name})`);
   });
 
