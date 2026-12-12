@@ -49,7 +49,7 @@ export const RULES = [
     level: "error",
     message: "level 3 (website) style in an app; stickers, tape and the dot grid stay on the website",
     pattern:
-      /(?<![\w-])uwu-(?:sticker|tape|chip|dotgrid|fact|tilt|sheet)\b|--uwu-(?:tape|dot|sticker-edge|sticker-shadow|tilt)\b|sticker\.css/g,
+      /(?<![\w-])uwu-(?:sticker|tape|chip|dotgrid|fact|tilt)(?![\w-])|--uwu-(?:tape|dot|sticker-edge|sticker-shadow|tilt)(?![\w-])|sticker\.css/g,
     unless: (options) => options.website,
   },
   {

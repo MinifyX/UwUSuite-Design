@@ -39,6 +39,8 @@ describe("uwu-lint", () => {
   it("keeps the website's stickers out of apps unless told", () => {
     expect(rules(`<div className="uwu-sticker" />`)).toEqual(["stage-in-app"]);
     expect(rules(`<div className="uwu-sticker" />`, "a.tsx", { website: true })).toEqual([]);
+    // The phone's bottom sheet shares the name with the sticker sheet; it is an app part.
+    expect(rules(`<div className="uwu-sheet uwu-sheet-body uwu-chip-row" />`)).toEqual([]);
   });
 
   it("warns about the renamed pinks", () => {
