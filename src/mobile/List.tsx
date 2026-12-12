@@ -91,6 +91,15 @@ export interface ListRowProps extends Omit<HTMLAttributes<HTMLElement>, "title" 
   /** From `useLongPress()`: opens the context menu. */
   longPress?: LongPressHandlers;
   disabled?: boolean;
+  /** Nesting level in a tree (folders): 0 at the top, up to 3. The whole row moves in per level. */
+  depth?: number;
+  /** With `onToggle`: whether the row's children are shown. Adds a disclosure button at the end. */
+  expanded?: boolean;
+  /**
+   * Shows or hides the row's children. The row itself keeps its own `onClick`; `trailing` then
+   * holds only text (a badge), no buttons.
+   */
+  onToggle?: () => void;
 }
 
 function isComponent(icon: unknown): icon is LucideIcon {
@@ -118,6 +127,9 @@ export function ListRow({
   onClick,
   longPress,
   disabled,
+  depth,
+  expanded,
+  onToggle,
   className,
   ...rest
 }: ListRowProps) {
@@ -128,7 +140,8 @@ export function ListRow({
         onCopy();
       }
     : onClick;
-  const showChevron = chevron ?? (!!onClick && !onCopy && tone === "default");
+  // A row that folds its children has the disclosure button instead of the push chevron.
+  const showChevron = chevron ?? (!!onClick && !onCopy && !onToggle && tone === "default");
   const Glyph = isComponent(icon) ? icon : null;
   const content = (
     <>
@@ -161,7 +174,30 @@ export function ListRow({
     "data-field": label ? "" : undefined,
     "data-tone": tone === "default" ? undefined : tone,
     "data-selected": selected ? "" : undefined,
+    "data-depth": depth ? Math.min(Math.max(Math.round(depth), 1), 3) : undefined,
   };
+  // A foldable row: the row's action and the disclosure are two sibling buttons, never nested.
+  if (onToggle)
+    return (
+      <div {...common} data-toggle="">
+        {action ? (
+          <button type="button" className="uwu-row-main" disabled={disabled} onClick={action}>
+            {content}
+          </button>
+        ) : (
+          <span className="uwu-row-main">{content}</span>
+        )}
+        <button
+          type="button"
+          className="uwu-row-toggle"
+          aria-expanded={!!expanded}
+          aria-label={expanded ? labels.collapse : labels.expand}
+          onClick={onToggle}
+        >
+          <ChevronRight aria-hidden />
+        </button>
+      </div>
+    );
   if (!action) return <div {...common}>{content}</div>;
   // Rows with their own buttons can't be a <button> (no nested buttons): the row is a pressable
   // div with a button role then, and Enter/Space work as on a button.

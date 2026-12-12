@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import {
+  Badge,
   ContextMenu,
   createToasts,
   Fab,
@@ -87,6 +88,7 @@ function DemoApp({ kind, portrait = false }: { kind: DeviceKind; portrait?: bool
   const [sheet, setSheet] = useState(false);
   const [menu, setMenu] = useState<{ item: Item; at: LongPressPoint } | null>(null);
   const [sidebar, setSidebar] = useState(false);
+  const [projectsOpen, setProjectsOpen] = useState(true);
   const [digits, setDigits] = useState(2);
   const [symbols, setSymbols] = useState(1);
   const [favourites, setFavourites] = useState<string[]>(["a"]);
@@ -199,6 +201,24 @@ function DemoApp({ kind, portrait = false }: { kind: DeviceKind; portrait?: bool
           title="Mit Face ID entsperren"
           trailing={<Switch checked onChange={() => {}} label="Face ID" />}
         />
+      </ListSection>
+      <ListSection header="Ordner">
+        <ListRow icon={ICONS.inbox} title="Posteingang" trailing={<Badge count={3} />} onClick={() => {}} />
+        <ListRow
+          icon={ICONS.folder}
+          iconTone="neutral"
+          title="Projekte"
+          onClick={() => {}}
+          expanded={projectsOpen}
+          onToggle={() => setProjectsOpen(!projectsOpen)}
+        />
+        {projectsOpen && (
+          <>
+            <ListRow icon={ICONS.folder} iconTone="neutral" title="Nyu" depth={1} onClick={() => {}} />
+            <ListRow icon={ICONS.folder} iconTone="neutral" title="Skizzen" depth={2} onClick={() => {}} />
+          </>
+        )}
+        <ListRow icon={ICONS.archive} iconTone="success" title="Archiv" onClick={() => {}} />
       </ListSection>
       <ListSection header="Konto">
         <ListRow icon={ICONS.account} title="nyu@example.com" subtitle="Eigener Server" onClick={() => {}} />

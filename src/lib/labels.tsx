@@ -37,6 +37,9 @@ export interface Labels {
   uploadStarted: string;
   uploadDone: string;
   uploadFailed: string;
+  /** ListRow `onToggle`: the disclosure button of a row with children (folders). */
+  expand: string;
+  collapse: string;
 }
 
 export const LABELS_DE: Labels = {
@@ -68,6 +71,8 @@ export const LABELS_DE: Labels = {
   uploadStarted: "{name} wird hochgeladen",
   uploadDone: "Hochgeladen",
   uploadFailed: "Hochladen fehlgeschlagen",
+  expand: "Unterordner zeigen",
+  collapse: "Unterordner ausblenden",
 };
 
 export const LABELS_EN: Labels = {
@@ -99,6 +104,8 @@ export const LABELS_EN: Labels = {
   uploadStarted: "Uploading {name}",
   uploadDone: "Uploaded",
   uploadFailed: "Upload failed",
+  expand: "Show subfolders",
+  collapse: "Hide subfolders",
 };
 
 const LabelsContext = createContext<Labels>(LABELS_DE);
