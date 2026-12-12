@@ -1186,8 +1186,9 @@ by width alone; the desktop layout does not change.
   switchable off.
 - **Safe areas:** `--uwu-safe-top|bottom|left|right` (`viewport-fit=cover`);
   every bar and sheet reads them.
-- **Native SwiftUI sheets** (AutoFill, extensions) copy the token hex values as
-  dynamic light/dark colours; there is no Swift package yet.
+- **Native SwiftUI sheets** (AutoFill, extensions) generate their asset catalog
+  from `dist/tokens/*.tokens.json` (since 1.23), so colours switch with light,
+  dark and high contrast; `UwUTokens.swift` is the static fallback.
 
 ## Tone of Voice
 
@@ -1411,4 +1412,4 @@ or UwU website.
   purpose (see [Elevation](#elevation--depth) and [Motion](#motion)).
 - The chosen `Segmented` option is told apart by `surface`, `pink-ink` and a
   small shadow; only high contrast adds an outline.
-- There is no Swift package for the tokens; native sheets copy the hex values.
+- Native apps take the tokens from `dist/tokens/` (JSON, Swift); never paste hex values.
