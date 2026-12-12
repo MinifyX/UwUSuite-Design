@@ -12,10 +12,11 @@
 
 ## Wordmark
 
-`<Wordmark product="Mirror" shell="mirror" />`
+`<Wordmark product="Mirror" icon={<img src={appSymbol} alt="" />} />`
 
-- **Order:** Nyu (the app's shell, 1.35 em high, no blink), an 8 px gap, then
-  "**UwU**" in `pink-solid` and the product in `ink`.
+- **Order:** the app icon's symbol (1.35 em; since 2.0 no Nyu, she is too
+  detailed at this size), an 8 px gap, then "**UwU**" in `brand-pink-solid`
+  and the product in `ink`.
 - **Weight:** 800 (the only place it is used), tracking -0.02em.
 - **Sizes:** 14 px in the title bar, 19 px in a sidebar, 22–36 px on pages.
 - **Hop:** `hop={n}` makes Nyu hop once when `n` changes (new mail).

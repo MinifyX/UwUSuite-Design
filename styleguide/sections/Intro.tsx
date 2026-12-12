@@ -5,7 +5,7 @@ export function Intro() {
   return (
     <>
       <div className="flex flex-col items-start gap-6 rounded-[28px] border border-hairline bg-gradient-to-b from-[var(--uwu-tile-from)] to-[var(--uwu-tile-to)] p-8 text-[var(--uwu-plum)] sm:flex-row sm:items-center">
-        <Nyu shell="box" mood="happy" size={150} title="Nyu in der UwUSuite-Kiste" />
+        <Nyu pose="box" size={150} alt="Nyu mit der UwUSuite-Kiste" />
         <div className="flex flex-col gap-3">
           <h1 className="text-[36px] leading-tight font-extrabold tracking-[-0.02em]">
             Ein Design für die ganze UwUSuite

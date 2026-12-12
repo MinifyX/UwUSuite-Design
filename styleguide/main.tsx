@@ -85,7 +85,7 @@ function App() {
       <header className="z-[var(--uwu-z-sticky)] border-b border-hairline bg-canvas/85 backdrop-blur sm:sticky sm:top-0">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
           <a href="#top" className="text-[19px]">
-            <Wordmark product="Suite" shell="box" />
+            <Wordmark product="Suite" icon={<img src="./apps/uwusuite-app-icon.svg" alt="" />} />
             <span className="ml-2 align-middle text-meta font-semibold text-muted">Design {version}</span>
           </a>
           <div className="ml-auto flex flex-wrap items-center gap-2">

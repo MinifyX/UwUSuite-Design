@@ -20,7 +20,7 @@ export function Window() {
     >
       <div className="overflow-hidden rounded-card border border-line shadow-float">
         <TitleBar
-          brand={<Wordmark product="Mirror" shell="mirror" />}
+          brand={<Wordmark product="Mirror" icon={<img src="./apps/uwumirror-app-icon.svg" alt="" />} />}
           controls={controls}
           actions={
             <TitleBarAction label="Einstellungen (Strg+,)" onClick={() => {}}>
@@ -183,7 +183,7 @@ export function Motion() {
             wiggle
           </span>
           <span className={key > 0 ? "nyu-logo-hop inline-flex" : "inline-flex"}>
-            <Nyu shell="mail" size={40} title="" blink={false} />
+            <Nyu pose="froh" size={40} />
           </span>
         </div>
       </Panel>

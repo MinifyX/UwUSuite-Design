@@ -13,7 +13,7 @@ export interface WindowControls {
 }
 
 export interface TitleBarProps {
-  /** Usually <Wordmark shell=… product=… />. */
+  /** Usually <Wordmark product=… icon=… />. */
   brand: ReactNode;
   /** Between brand and spacer: tabs, a search field. They are not drag regions. */
   children?: ReactNode;

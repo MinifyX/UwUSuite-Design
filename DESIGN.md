@@ -1094,39 +1094,22 @@ German by default, `labels="en"` for English.
 
 ## Nyu
 
-Nyu is the suite's cat. In every app her body is the app's thing (the
-**shell**) with her face on it: UwU eyes, a `w` mouth, blush, ears poking out
-on top.
-
-| Shell    | App       | Shell      | App     |
-| -------- | --------- | ---------- | ------- |
-| `box`    | UwUSuite  | `lock`     | UwULock |
-| `mail`   | UwUMail   | `terminal` | UwUSSH  |
-| `mirror` | UwUMirror | `monitor`  | UwURDP  |
-| `page`   | UwUNotes  | `badge`    | UwUAuth |
+Nyu is a chibi catgirl (pink hair, lilac bow, brown hoodie with a heart, pink tail), painted, with
+a white sticker edge that keeps her the same on light and dark ground. The poses are private
+(`@minifyx/nyu`); this package ships only the parts and draws what the app registers with
+`setNyuPoses()`, otherwise a labelled outline ([nyu.md](docs/nyu.md)).
 
 ```tsx
-<Nyu shell="mirror" mood="happy" size={96} />
+<NyuScene name="inbox" />          // in EmptyState's art: 240 px, compact 150 px
+<Nyu pose="jubelt" size={96} />    // one pose; alt empty next to text
+<NyuBusy label="Verbinde …" />     // longer waits, floats gently
 ```
 
-`@uwusuite/design/nyu-svg` (`nyuSvg`) draws her without React for websites,
-installers and build scripts.
-
-- **Sticker style**, fixed artwork that is never themed: outline plum
-  `#4B1D3F`, body `#FF6FA6`, light face or glass `#FFB8D3`, blush `#FF4D8D` at
-  50 % (`#FF7FB0` on the mail envelope), a white die-cut edge. Props: star
-  `#FFD66E`, tear `#9ED8FF`, lilac `#CDB8FF`, violet `#A78BFA`, mint
-  `#B9F0D0`, sky `#BDE6FF`, kraft `#F2C58F` / `#F8DDB8` / `#E3AE6F`, cloud
-  `#ECE6F4`, pink tile `#FFE4EF`, a status light `#6EE7B0`. All of them are
-  `NYU` in `src/nyu/svg.ts`. The white edge keeps her readable on dark ground.
-- **Moods:** `uwu` (idle), `happy` (it worked, welcome), `cheer` (done, sent),
-  `sparkle` (new, AI, a nice surprise), `sad` (failed, offline), `puzzled`
-  (not found, no blush), `sleepy` (empty, waiting, no blink).
-- **Scenes** for empty, error and onboarding states: 320 × 220, Nyu at 0.4–0.6
-  scale with props; each app keeps its own `scenes.tsx`.
-- **Motion:** blinks every 5 s, ears twitch on hover (480 ms), one hop
-  (560 ms) for a real event such as new mail, never on every sync; flies off
-  the "sent" toast (1.1 s); thinking dots while the AI works.
+- **Poses:** froh, jubelt, glitzer, zwinkert, winkt, zeigt, guckt, lupe, wartet, muede,
+  schlaeft, traurig, erschrocken, and one with each app's prop (box, brief, spiegel, notiz,
+  schloss, terminal, monitor, ausweis, lampe) for welcome, onboarding and about.
+- **Scenes** map states to poses (`NYU_SCENES`); `loadError` and every real error show no Nyu.
+- **Motion:** `hop` once for a real event, `bob` while waiting; still under reduced motion.
 - **App icons:** Nyu tilted -6° to -8° on the pastel tile (512 × 512,
   `rx="116"`, vertical gradient `#FFF3F8` → `#FFD3E5`), about 330 px wide, drop
   shadow `#C2306F` at 25 % (dy 10, blur 10), two or three props. Never on a

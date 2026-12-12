@@ -84,8 +84,8 @@ export { Android, DevicesSync, HandMirror, NyuFaceIcon, Paw, SUITE_ICON_NODES, T
 export type { SuiteIconName } from "./icons/suite.js";
 
 // Nyu
-export { Nyu, NyuEars, NyuFace, Paw as NyuPaw, Sticker, NYU, MOODS, SHELLS, VIEWBOX } from "./nyu/Nyu.js";
-export type { NyuFaceProps, NyuMood, NyuProps, NyuShell } from "./nyu/Nyu.js";
+export { Nyu, NyuBusy, NyuScene, NYU_APP_POSES, NYU_POSES, NYU_SCENES, scenePose, setNyuPoses } from "./nyu/Nyu.js";
+export type { NyuBusyProps, NyuPose, NyuPoseSource, NyuProps, NyuSceneName, NyuSceneProps } from "./nyu/Nyu.js";
 
 // Motion (docs/motion.md)
 export { motionAllowed, revealFrom, tokenMs } from "./lib/motion.js";

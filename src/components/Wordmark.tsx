@@ -1,26 +1,34 @@
 import { clsx } from "clsx";
-import { Nyu, type NyuShell } from "../nyu/Nyu.js";
+import type { ReactNode } from "react";
 
 export interface WordmarkProps {
   /** The part after "UwU": "Mail", "Mirror", "Notes", "Suite". */
   product: string;
-  /** The app's Nyu. Leave out for text only. */
-  shell?: NyuShell;
-  /** Changing this number makes Nyu hop once, e.g. when new mail arrives. */
+  /**
+   * The app's icon in front (2.0: the app icon's symbol, e.g. `<img src={appIcon} alt="" />`; the
+   * painted Nyu is too detailed at title-bar size). Leave out for text only.
+   */
+  icon?: ReactNode;
+  /** Changing this number makes the icon hop once, e.g. when new mail arrives. */
   hop?: number;
   className?: string;
 }
 
 /**
- * The app's name as a logo: Nyu, then "UwU" in pink and the product in ink, extra bold, slightly
- * tight. "UwU" uses --uwu-brand-pink-solid (never the accent), which stays readable at title-bar size (docs/brand.md).
+ * The app's name as a logo: its icon, then "UwU" in pink and the product in ink, extra bold,
+ * slightly tight. "UwU" uses --uwu-brand-pink-solid (never the accent), which stays readable at
+ * title-bar size (docs/brand.md).
  */
-export function Wordmark({ product, shell, hop = 0, className }: WordmarkProps) {
+export function Wordmark({ product, icon, hop = 0, className }: WordmarkProps) {
   return (
     <span className={clsx("inline-flex items-center gap-2 font-extrabold tracking-[-0.02em]", className)}>
-      {shell && (
-        <span key={hop} className={clsx("inline-flex", hop > 0 && "nyu-logo-hop")}>
-          <Nyu shell={shell} size="1.35em" blink={false} title="" />
+      {icon && (
+        <span
+          key={hop}
+          aria-hidden
+          className={clsx("inline-flex size-[1.35em] [&>*]:size-full", hop > 0 && "nyu-logo-hop")}
+        >
+          {icon}
         </span>
       )}
       <span>

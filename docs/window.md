@@ -14,7 +14,7 @@ const platform = detectPlatform();
 <TitleBar
   platform={platform}
   controls={useTauriWindow()}
-  brand={<Wordmark product="Mirror" shell="mirror" />}
+  brand={<Wordmark product="Mirror" icon={<img src={appSymbol} alt="" />} />}
   actions={
     <TitleBarAction label={withShortcut("Einstellungen", "CmdOrCtrl+,", platform)} onClick={openSettings}>
       <Icon icon={ICONS.settings} size="md" />

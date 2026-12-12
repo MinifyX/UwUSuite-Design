@@ -53,11 +53,16 @@ with no release of its own: the change ships with the app's next release.
    - Replace direct `lucide-react` imports and inline `Icon.tsx` path maps with
      `Icon` + `ICONS`.
    - An icon the vocabulary lacks goes into the package first.
-7. **Nyu:**
-   - Keep the app's scenes.
-   - Take `Sticker`, `NyuFace`, `NyuEars`, the palette and `nyu.css` from the
-     package.
-   - Rename the logo hop class `animate-nyu-hop` to `nyu-logo-hop`.
+7. **Nyu (2.0):**
+   - Add `@minifyx/nyu` (private, from Git with a token in CI) and call
+     `setNyuPoses(UWU_POSEN, { app: <prop pose> })` once before the first
+     render ([nyu](nyu.md)).
+   - Delete the app's own `components/nyu/` (`scenes.tsx`, `Nyu.tsx`,
+     `NyuStage`, `NyuThinking`); use `<NyuScene name>` with the same scene
+     names, `<Nyu pose>` and `<NyuBusy>`. `loadError` and every real error
+     lose their Nyu.
+   - `Wordmark`: `shell` is gone; pass the app icon's symbol as `icon`.
+   - The logo hop class stays `nyu-logo-hop`.
 8. **Window:** use `TitleBar` + `useTauriWindow()` with native macOS chrome.
    On macOS ([macos.md](macos.md)):
    - Move the title bar's actions into `setMacMenu()`; settings go to ⌘,.

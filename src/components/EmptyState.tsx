@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import type { ReactNode } from "react";
 
 export interface EmptyStateProps {
-  /** A Nyu scene (320 × 220) from the app, or <Nyu /> on its own. */
+  /** Usually `<NyuScene name="empty" />`. Leave out for real errors (docs/nyu.md): text only. */
   art?: ReactNode;
   title: ReactNode;
   body?: ReactNode;
@@ -19,7 +19,7 @@ export function EmptyState({ art, title, body, action, compact = false, classNam
       {art && (
         <div
           className={clsx(
-            "animate-pop drop-shadow-nyu [&>svg]:h-auto [&>svg]:w-full",
+            "animate-pop [&>*]:h-auto [&>*]:max-h-[220px] [&>*]:w-full [&>*]:object-contain",
             compact ? "w-[150px]" : "w-[240px]",
           )}
         >

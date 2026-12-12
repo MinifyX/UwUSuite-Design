@@ -93,7 +93,7 @@ export function Sticker() {
               onClick={() => setHop(true)}
               onAnimationEnd={() => setHop(false)}
             >
-              <Nyu shell="box" mood="happy" size="auto" title="" className="w-full [&>svg]:h-auto [&>svg]:w-full" />
+              <Nyu pose="box" size="auto" className="w-full" />
             </button>
           </div>
         </div>
