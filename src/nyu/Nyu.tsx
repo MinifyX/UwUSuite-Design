@@ -39,6 +39,14 @@ export const NYU_POSES = [
   "ausweis",
   "lampe",
   "ordner",
+  // Event poses for cameos, e.g. UwUMail.
+  "weihnacht",
+  "party",
+  "nacht",
+  "verschickt",
+  "papierkorb",
+  "freund",
+  "kamera",
 ] as const;
 export type NyuPose = (typeof NYU_POSES)[number];
 
