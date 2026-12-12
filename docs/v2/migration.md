@@ -1,23 +1,24 @@
 # Migration 1.20 → 2.0
 
 No big bang. The large systems that switched to a new system on a fixed date spent years on the stragglers afterwards.
-2.0 comes in four phases, each its own release.
+2.0 comes in four phases, each its own release. `n` is the first minor release that starts the work (1.21.0 already
+shipped drag and drop, so `n` is 1.22 at the earliest); other features may ship in between.
 
-## Phase 1 · 1.21: foundation, nothing looks different
+## Phase 1 · n: foundation, nothing looks different
 
 - `tokens/*.json` in DTCG format; `tokens.css` is generated from it and identical apart from comments.
 - Primitive ramps are added, every 1.x value as an anchor.
 - `@uwusuite/lint` in warning mode.
 - Adoption report and screenshot tests set up, with today's state as the reference.
 
-## Phase 2 · 1.22: new names as aliases
+## Phase 2 · n+1: new names as aliases
 
 - `accent`, `accent-solid`, `accent-ink`, `accent-tint`, `info`, `focus-ring`, `chart-*`, density tokens.
 - `pink`, `pink-solid` and the rest stay and point at the new names, marked `@deprecated`.
 - Codemod `npx uwu-migrate accent` rewrites Tailwind classes and `var(--uwu-pink…)`.
 - Swift and Kotlin output; UwULock and UwUMail Android replace copied hex values.
 
-## Phase 3 · 1.23–1.24: new parts
+## Phase 3 · n+2 to n+3: new parts
 
 - `Table`, `Combobox`, `Checkbox`, `Radio`, `Banner`, `Skeleton` as `beta`.
 - `SecretField`, `Fingerprint`, `ArmedButton` as `beta`.
