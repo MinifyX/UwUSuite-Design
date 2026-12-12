@@ -38,6 +38,7 @@ import {
   type UploadStatus,
   useTabsId,
 } from "../../src";
+import { Receipts } from "./Receipts";
 import { Panel, Rules, Section, Sub } from "./ui";
 
 const SERVER_TABS = [
@@ -494,6 +495,7 @@ export function Components() {
         </Dialog>
         <Toaster store={toasts} />
       </Sub>
+      <Receipts />
       <Sub title="Leerer Zustand">
         <Panel>
           <EmptyState

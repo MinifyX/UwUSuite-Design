@@ -14,6 +14,8 @@ export interface DialogProps {
   title?: ReactNode;
   /** Id of a heading inside `children` that names the dialog, for dialogs without a `title`. */
   labelledBy?: string;
+  /** Id of the text that explains the question (aria-describedby), read when the dialog opens. */
+  describedBy?: string;
   children: ReactNode;
   /** sm 420 confirmations · md 560 forms · lg 860 settings · viewer 1200 full height. */
   width?: "sm" | "md" | "lg" | "viewer";
@@ -39,6 +41,7 @@ export function Dialog({
   onClose,
   title,
   labelledBy,
+  describedBy,
   children,
   width = "md",
   tone = "default",
@@ -82,6 +85,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={title !== undefined ? titleId : labelledBy}
+      aria-describedby={describedBy}
       onCancel={(event) => {
         // The browser fires `cancel` only at the topmost modal, but React hands it on up the
         // component tree, so a dialog opened from inside another would close both. Only the

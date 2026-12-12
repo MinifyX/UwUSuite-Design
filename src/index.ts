@@ -28,6 +28,26 @@ export { EmptyState } from "./components/EmptyState.js";
 export type { EmptyStateProps } from "./components/EmptyState.js";
 export { Card, SettingRow, StatTile, Hint } from "./components/Card.js";
 export type { CardProps, HintTone, SettingRowProps, StatTileProps, StatTone } from "./components/Card.js";
+export {
+  formatAmount,
+  formatDay,
+  ReceiptCard,
+  ReceiptDeleteDialog,
+  ReceiptMonthHeader,
+  ReceiptPurgeBadge,
+  ReceiptRow,
+  RECEIPT_LABELS_DE,
+} from "./components/Receipt.js";
+export type {
+  ReceiptCardProps,
+  ReceiptData,
+  ReceiptDeleteDialogProps,
+  ReceiptKind,
+  ReceiptLabels,
+  ReceiptMonthHeaderProps,
+  ReceiptPurgeBadgeProps,
+  ReceiptRowProps,
+} from "./components/Receipt.js";
 export { ProgressBar } from "./components/ProgressBar.js";
 export { CountUp } from "./components/CountUp.js";
 export type { CountUpProps } from "./components/CountUp.js";

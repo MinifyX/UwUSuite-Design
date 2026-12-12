@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.22.0
+
+Receipts („Belege“) for UwUMail: the building blocks for payments, invoices and refunds found in mails.
+
+- **`ReceiptCard`**, **`ReceiptRow`**, **`ReceiptMonthHeader`**, **`ReceiptPurgeBadge`**,
+  **`ReceiptDeleteDialog`** (new, `src/components/Receipt.tsx`) on `Card`, `Pill`, `Tag`, `Hint` and
+  `Dialog`; every word through `labels` (`RECEIPT_LABELS_DE`). Refunds say so in words and with a
+  plus sign, business is a toggle with `aria-pressed` and a tag with icon and word. Deleting a
+  business receipt asks twice (GoBD warning, then a box to tick before the final button works).
+- **`formatAmount`**, **`formatDay`**: minor units by the currency's own decimals; calendar days
+  without a time-zone shift.
+- **`ICONS.receipt`** (new meaning, lucide `Receipt`).
+- **`Dialog`**: `describedBy` sets `aria-describedby`.
+- No new colours: only tested pairs (`pink-ink`/`success-ink`/`warning-ink` on their tints, `muted`).
+- Styleguide: „Belege“ under Komponenten.
+
 ## 1.21.0
 
 Drag and drop, first for moving mail into folders in UwUMail (webmail and app).
