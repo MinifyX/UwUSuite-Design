@@ -368,3 +368,40 @@
 :root[data-motion="reduced"] .nyu-flyer {
   display: none;
 }
+
+/*
+ * ---- The chibi catgirl (2.0, <Nyu pose>): painted poses from @minifyx/nyu with their own white
+ * sticker edge. The rules above stay for the SVG catalogue that still draws the app icons. ----
+ */
+.nyu {
+  display: inline-block;
+  flex-shrink: 0;
+  max-width: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* No poses registered (setNyuPoses missing, or the public styleguide): a labelled outline. */
+.nyu-missing {
+  display: inline-grid;
+  place-items: center;
+  border: 2px dashed var(--uwu-border);
+  border-radius: 16px;
+  color: var(--uwu-muted);
+  font-size: var(--uwu-text-caption, 12px);
+  font-weight: 600;
+}
+
+.nyu-bob,
+.nyu-hop {
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) .nyu-bob {
+    animation: nyu-bob 2.6s ease-in-out infinite;
+  }
+  :root:not([data-motion="reduced"]) .nyu-hop {
+    animation: nyu-logo-hop 560ms cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+}

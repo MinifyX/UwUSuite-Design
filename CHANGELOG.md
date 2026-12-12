@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0
+
+Nyu is the chibi catgirl now. Breaking: the vector Nyu is no longer a UI part.
+
+- **`<Nyu pose>`**, **`<NyuScene name>`**, **`<NyuBusy>`** (new): 22 painted poses (13 moods, 9 with
+  an app's prop) and 32 scenes, merged from the apps' own copies. The pictures are private and
+  come from `@minifyx/nyu` via `setNyuPoses(UWU_POSEN, { app })`; this public package never
+  contains them and shows a labelled outline until they are registered.
+- **Real errors show no Nyu:** `NyuScene name="loadError"` renders nothing.
+- **Removed:** the SVG `Nyu` component (`shell`, `mood`, `blink`, `title`), `NyuFace`, `NyuEars`,
+  `NyuPaw`, `Sticker`, `NYU`, `MOODS`, `SHELLS`, `VIEWBOX` from the main entry. The SVG catalogue
+  stays in `@uwusuite/design/nyu-svg` only as the source of the app icons and for the website.
+- **`Wordmark`:** `shell` is replaced by `icon` (the app icon's symbol).
+- **`EmptyState`** fits images as well as SVG art.
+- Migration: [docs/migration.md](docs/migration.md) step 7, [docs/nyu.md](docs/nyu.md).
+
 ## 1.25.0
 
 Trees in grouped lists, and a few fixes for the iOS bar.

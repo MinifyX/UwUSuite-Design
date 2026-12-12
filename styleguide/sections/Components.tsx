@@ -16,6 +16,7 @@ import {
   Menu,
   NavIndicator,
   Nyu,
+  NyuScene,
   Pill,
   ProgressBar,
   revealFrom,
@@ -486,7 +487,7 @@ export function Components() {
           }
         >
           <div className="flex flex-col items-center gap-2 px-6 pt-6 pb-4 text-center">
-            <Nyu shell="mail" mood="happy" size={96} title="" />
+            <Nyu pose="jubelt" size={96} />
             <h2 id="sg-own-title" className="text-section font-bold">
               Alles eingerichtet
             </h2>
@@ -499,7 +500,7 @@ export function Components() {
       <Sub title="Leerer Zustand">
         <Panel>
           <EmptyState
-            art={<Nyu shell="mail" mood="sleepy" size={140} title="" />}
+            art={<NyuScene name="inbox" />}
             title={keepKaomojiTogether("Posteingang leer! Zeit für einen Tee (っ˘ω˘ς)")}
             body="Neue Mails tauchen hier von selbst auf."
             action={<Button size="sm">Ordner wechseln</Button>}

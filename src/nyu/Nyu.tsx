@@ -1,170 +1,201 @@
 import { clsx } from "clsx";
-import type { ReactNode } from "react";
-import { NYU, nyuSvg, type NyuMood, type NyuShell } from "./svg.js";
-
-export { NYU, MOODS, SHELLS, VIEWBOX, type NyuMood, type NyuShell } from "./svg.js";
-
-/** Draws its children twice: first as the white die-cut edge, then as they are. */
-export function Sticker({ edge, children }: { edge: number; children: ReactNode }) {
-  return (
-    <>
-      <g className="nyu-edge" strokeWidth={edge}>
-        {children}
-      </g>
-      {children}
-    </>
-  );
-}
-
-const line = { fill: "none", stroke: NYU.ink, strokeWidth: 8 } as const;
-
-/** Eyes per mood on the suite's 256 grid (terminal, monitor, page, lock, mirror, badge, box). */
-const EYES: Record<NyuMood, ReactNode> = {
-  uwu: (
-    <g {...line}>
-      <path d="M88 142 Q102 160 116 142" />
-      <path d="M140 142 Q154 160 168 142" />
-    </g>
-  ),
-  happy: (
-    <g>
-      <g fill={NYU.ink}>
-        <ellipse cx="102" cy="148" rx="8" ry="10" />
-        <ellipse cx="154" cy="148" rx="8" ry="10" />
-      </g>
-      <g fill={NYU.paper} className="no-edge">
-        <circle cx="105" cy="144" r="3" />
-        <circle cx="157" cy="144" r="3" />
-      </g>
-    </g>
-  ),
-  cheer: (
-    <g {...line}>
-      <path d="M92 138 L110 148 L92 158" />
-      <path d="M164 138 L146 148 L164 158" />
-    </g>
-  ),
-  sparkle: (
-    <g fill={NYU.star} stroke={NYU.ink} strokeWidth={4}>
-      <path d="M102 134 Q104 146 116 148 Q104 150 102 162 Q100 150 88 148 Q100 146 102 134Z" />
-      <path d="M154 134 Q156 146 168 148 Q156 150 154 162 Q152 150 140 148 Q152 146 154 134Z" />
-    </g>
-  ),
-  sad: (
-    <g>
-      <g {...line}>
-        <path d="M90 152 Q102 142 114 152" />
-        <path d="M142 152 Q154 142 166 152" />
-      </g>
-      <g fill={NYU.tear} stroke={NYU.ink} strokeWidth={4}>
-        <path d="M94 158 q-6 9 0 13 q6 -4 0 -13Z" />
-        <path d="M162 158 q-6 9 0 13 q6 -4 0 -13Z" />
-      </g>
-    </g>
-  ),
-  puzzled: (
-    <g fill={NYU.ink}>
-      <circle cx="102" cy="148" r="7" />
-      <circle cx="154" cy="148" r="7" />
-    </g>
-  ),
-  sleepy: (
-    <g {...line}>
-      <path d="M90 150 q12 8 24 0" />
-      <path d="M142 150 q12 8 24 0" />
-    </g>
-  ),
-};
-
-const W_MOUTH = <path d="M112 170 q8 13 16 0 q8 13 16 0" {...line} />;
-
-const MOUTHS: Record<NyuMood, ReactNode> = {
-  uwu: W_MOUTH,
-  happy: W_MOUTH,
-  sparkle: W_MOUTH,
-  cheer: <path d="M114 170 Q128 194 142 170 Z" fill={NYU.ink} stroke={NYU.ink} strokeWidth={6} />,
-  sad: <path d="M114 184 Q128 172 142 184" {...line} />,
-  puzzled: <path d="M114 180 q7 -6 14 0 q7 6 14 0" {...line} strokeWidth={7} />,
-  sleepy: <path d="M120 180 q4 5 8 0 q4 5 8 0" {...line} strokeWidth={6} />,
-};
-
-export interface NyuFaceProps {
-  mood?: NyuMood;
-  /** Moves the whole face up or down, e.g. -46 for the box cat. */
-  dy?: number;
-  /** Replaces the mood's eyes, e.g. pupils that follow something. The mouth stays the mood's. */
-  eyes?: ReactNode;
-}
+import type { CSSProperties, ReactNode } from "react";
 
 /**
- * Nyu's face on the 256 grid: blush, eyes and mouth exactly where every shell expects them. A new
- * app draws its shell (ears + body) and puts <NyuFace> on top; see docs/nyu.md.
+ * Nyu, the chibi catgirl (2.0, docs/nyu.md). The painted poses are private and live in
+ * `@minifyx/nyu`; this package only knows their names and draws whatever the app registers:
+ *
+ *   import { UWU_POSEN } from "@minifyx/nyu/uwu";
+ *   setNyuPoses(UWU_POSEN, { app: "brief" });
+ *
+ * Never put the images themselves into this (public) package.
  */
-export function NyuFace({ mood = "uwu", dy = 0, eyes }: NyuFaceProps) {
-  return (
-    <g transform={dy ? `translate(0 ${dy})` : undefined}>
-      {mood !== "puzzled" && (
-        <g className="no-edge" fill={NYU.blushSolid} opacity={0.5}>
-          <ellipse cx={74} cy={168} rx={12} ry={7.5} />
-          <ellipse cx={182} cy={168} rx={12} ry={7.5} />
-        </g>
-      )}
-      <g className="nyu-face">
-        <g className={mood === "sleepy" ? "nyu-look" : "nyu-look nyu-eyes"}>{eyes ?? EYES[mood]}</g>
-        <g className="nyu-look">{MOUTHS[mood]}</g>
-      </g>
-    </g>
-  );
+
+/** Every pose in the Nyu repo's assets/: twelve moods and nine with an app's prop. */
+export const NYU_POSES = [
+  "froh",
+  "jubelt",
+  "glitzer",
+  "zwinkert",
+  "winkt",
+  "zeigt",
+  "guckt",
+  "lupe",
+  "wartet",
+  "muede",
+  "schlaeft",
+  "traurig",
+  "erschrocken",
+  "box",
+  "brief",
+  "spiegel",
+  "notiz",
+  "schloss",
+  "terminal",
+  "monitor",
+  "ausweis",
+  "lampe",
+] as const;
+export type NyuPose = (typeof NYU_POSES)[number];
+
+/** The pose with each app's prop, for welcome, onboarding and the about dialog. */
+export const NYU_APP_POSES = {
+  UwUSuite: "box",
+  UwUMail: "brief",
+  UwUMirror: "spiegel",
+  UwUNotes: "notiz",
+  UwULock: "schloss",
+  UwUSSH: "terminal",
+  UwURDP: "monitor",
+  UwUAuth: "ausweis",
+  UwUStatus: "lampe",
+} as const satisfies Record<string, NyuPose>;
+
+/**
+ * The scenes the apps use, merged from their own copies. `"app"` is the app's prop pose; `null`
+ * means no Nyu at all: a real error (loading failed, security, data loss) stays plain text.
+ */
+export const NYU_SCENES = {
+  welcome: "app",
+  about: "app",
+  goodbye: "winkt",
+  done: "jubelt",
+  happy: "froh",
+  sparkle: "glitzer",
+  uwu: "zwinkert",
+  pick: "zeigt",
+  files: "zeigt",
+  addons: "zeigt",
+  puzzled: "guckt",
+  noPreview: "guckt",
+  search: "lupe",
+  noResults: "lupe",
+  connecting: "wartet",
+  waiting: "wartet",
+  startup: "wartet",
+  sleepy: "muede",
+  emptyFolder: "muede",
+  empty: "schlaeft",
+  inbox: "schlaeft",
+  sad: "traurig",
+  offline: "traurig",
+  conflict: "erschrocken",
+  keys: "app",
+  vault: "app",
+  pair: "app",
+  invite: "app",
+  family: "app",
+  letter: "app",
+  noAccount: "app",
+  loadError: null,
+} as const satisfies Record<string, NyuPose | "app" | null>;
+export type NyuSceneName = keyof typeof NYU_SCENES;
+
+export interface NyuPoseSource {
+  src: string;
+  /** The same pose at twice the size, for sharp screens. */
+  src2x?: string;
+  /** Size of `src` in px, so the layout doesn't jump while it loads. */
+  width: number;
+  height: number;
 }
 
-/** The two pointed ears every 256-grid shell shares, behind the body. */
-export function NyuEars({ y = 0 }: { y?: number }) {
-  return (
-    <g transform={y ? `translate(0 ${y})` : undefined}>
-      <g className="nyu-ear nyu-ear-l">
-        <path d="M62 88 L80 36 L114 88 Z" fill={NYU.body} stroke={NYU.ink} strokeWidth={9} />
-        <path d="M76 82 L84 52 L100 82 Z" fill={NYU.flap} />
-      </g>
-      <g className="nyu-ear nyu-ear-r">
-        <path d="M142 88 L176 36 L194 88 Z" fill={NYU.body} stroke={NYU.ink} strokeWidth={9} />
-        <path d="M156 82 L172 52 L180 82 Z" fill={NYU.flap} />
-      </g>
-    </g>
-  );
+let poses: Partial<Record<NyuPose, NyuPoseSource>> = {};
+let appPose: NyuPose = "box";
+
+/**
+ * Registers the poses (once, before the first render). `app` is this app's prop pose, used by
+ * the scenes marked "app" (see NYU_APP_POSES). Unknown names are ignored.
+ */
+export function setNyuPoses(map: Partial<Record<string, NyuPoseSource>>, { app }: { app?: NyuPose } = {}) {
+  poses = Object.fromEntries(
+    Object.entries(map).filter(([name]) => (NYU_POSES as readonly string[]).includes(name)),
+  ) as typeof poses;
+  if (app) appPose = app;
 }
 
-/** A paw on the 256 grid. */
-export function Paw({ x, y, className }: { x: number; y: number; className?: string }) {
-  return (
-    <g className={className}>
-      <ellipse cx={x} cy={y} rx="17" ry="13" fill={NYU.body} stroke={NYU.ink} strokeWidth={8} />
-      <path d={`M${x - 4} ${y + 2} v6 M${x + 4} ${y + 2} v6`} fill="none" stroke={NYU.ink} strokeWidth={4.5} />
-    </g>
-  );
+/** The pose a scene shows in this app, or null for none. */
+export function scenePose(name: NyuSceneName): NyuPose | null {
+  const pose = NYU_SCENES[name];
+  return pose === "app" ? appPose : pose;
 }
 
 export interface NyuProps {
-  /** Which app's Nyu: mail (UwUMail), mirror (UwUMirror), terminal (UwUSSH), monitor (UwURDP),
-   *  page (UwUNotes), lock (UwULock), badge (UwUAuth), box (UwUSuite). */
-  shell?: NyuShell;
-  mood?: NyuMood;
-  /** Height (px, or any CSS length such as "1.35em"); the width follows the shell. */
+  pose: NyuPose;
+  /**
+   * Height in px or any CSS length; the width follows the pose. Leave out to size her from CSS
+   * (EmptyState's art box, an app's own width rule): then no inline size is set.
+   */
   size?: number | string;
-  /** On by default; stops on its own when motion is reduced. */
-  blink?: boolean;
-  /** Accessible name. Pass "" when the text next to it already says it (the wordmark). */
-  title?: string;
+  /** Leave empty (the default) when the text next to her says it; else what she does. */
+  alt?: string;
+  /** `bob` floats gently (waiting), `hop` jumps once (an event). Both stop under reduced motion. */
+  motion?: "none" | "bob" | "hop";
+  className?: string;
+  style?: CSSProperties;
+}
+
+/**
+ * Nyu in one pose, with her white sticker edge, the same on light and dark. Until the app has
+ * registered the poses she is a labelled placeholder, so a missing setNyuPoses() is visible.
+ */
+export function Nyu({ pose, size, alt = "", motion = "none", className, style }: NyuProps) {
+  const source = poses[pose];
+  const classes = clsx("nyu", motion !== "none" && `nyu-${motion}`, className);
+  if (!source)
+    return (
+      <span
+        role={alt ? "img" : undefined}
+        aria-label={alt || undefined}
+        aria-hidden={alt ? undefined : true}
+        data-nyu-missing={pose}
+        className={clsx(classes, "nyu-missing")}
+        style={{ ...style, height: size ?? 96, aspectRatio: "3 / 4" }}
+      >
+        {pose}
+      </span>
+    );
+  return (
+    <img
+      src={source.src}
+      srcSet={source.src2x ? `${source.src} 1x, ${source.src2x} 2x` : undefined}
+      width={source.width}
+      height={source.height}
+      alt={alt}
+      draggable={false}
+      decoding="async"
+      className={classes}
+      style={size === undefined ? style : { ...style, height: size, width: "auto" }}
+    />
+  );
+}
+
+export interface NyuSceneProps extends Omit<NyuProps, "pose"> {
+  name: NyuSceneName;
+}
+
+/** A scene by name (`empty`, `offline`, `welcome` …). Renders nothing for real errors. */
+export function NyuScene({ name, ...props }: NyuSceneProps) {
+  const pose = scenePose(name);
+  return pose ? <Nyu pose={pose} {...props} /> : null;
+}
+
+export interface NyuBusyProps {
+  /** What is happening, read out politely: „Verbinde …“. */
+  label: ReactNode;
+  size?: number | string;
   className?: string;
 }
 
-/** Nyu on her own, from the suite's catalogue: title bar, about pages, empty states. */
-export function Nyu({ shell = "box", mood = "uwu", size = 96, blink = true, title = "Nyu", className }: NyuProps) {
+/**
+ * Nyu waiting, with a line of text: for longer waits (connecting, starting up). Show it through
+ * useDelayedVisible, never for errors, and use a plain spinner inside buttons.
+ */
+export function NyuBusy({ label, size = 120, className }: NyuBusyProps) {
   return (
-    <span
-      className={clsx("inline-flex shrink-0 [&>svg]:h-full [&>svg]:w-auto", className)}
-      style={{ height: size }}
-      // The markup comes from the package's own constants; the only outside string (the title) is escaped.
-      dangerouslySetInnerHTML={{ __html: nyuSvg({ shell, mood, label: title, blink }) }}
-    />
+    <div role="status" className={clsx("flex flex-col items-center gap-3 text-center", className)}>
+      <Nyu pose="wartet" size={size} motion="bob" />
+      <p className="text-meta text-muted">{label}</p>
+    </div>
   );
 }
