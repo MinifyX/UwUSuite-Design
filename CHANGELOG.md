@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.4.0
+
+UwUSuite for native apps: the new crate `uwu-gpui` for GPUI (first user: UwUNotes).
+
+- **uwu-gpui:** the 2.x tokens as a GPUI theme (light, dark, both with high contrast), following the
+  system appearance; UwU Sans and UwU Console embedded; the icon vocabulary for `svg()`; base
+  components (button, text input, checkbox/radio, tabs with close button and ● for unsaved,
+  tooltip, status bar) and Nyu with all poses and the modes normal, quiet and off.
+  Use it as `uwu-gpui = { git = "https://github.com/MinifyX/UwUSuite-Design", tag = "v2.4.0" }`.
+
 ## 2.3.0
 
 What the UwUMail portal still took straight from Lucide, and a name for every menu.
