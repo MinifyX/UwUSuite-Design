@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.25.1
+
+The fix of 2.4.1 for apps that stay on 1.x (UwUMail client).
+
+- **IconButton:** a `className` with `absolute`, `fixed` or `sticky` places the button again; its own
+  `relative` came later in the CSS and always won.
+
 ## 1.25.0
 
 Trees in grouped lists, and a few fixes for the iOS bar.

@@ -47,6 +47,13 @@ describe("Button", () => {
     expect(button.getAttribute("title")).toBe("Einstellungen");
     expect(button.getAttribute("aria-pressed")).toBe("true");
   });
+
+  it("lets the caller place an icon button", () => {
+    render(<IconButton icon={Settings} label="Anzeigen" className="absolute right-1.5" />);
+    render(<IconButton icon={Settings} label="Mehr" />);
+    expect(screen.getByRole("button", { name: "Anzeigen" }).className.split(" ")).not.toContain("relative");
+    expect(screen.getByRole("button", { name: "Mehr" }).className.split(" ")).toContain("relative");
+  });
 });
 
 describe("Field", () => {
