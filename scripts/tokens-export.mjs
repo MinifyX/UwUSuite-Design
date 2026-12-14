@@ -150,6 +150,132 @@ export function kotlin(all) {
   return lines.join("\n");
 }
 
+const SNAKE = (s) => s.replace(/-/g, "_");
+const UPPER = (s) => SNAKE(s).toUpperCase();
+const f32 = (n) => (Number.isInteger(n) ? `${n}.0` : `${n}`);
+const rgba = (hex) => {
+  const h = hex.slice(1);
+  const [r, g, b] = [0, 2, 4].map((i) => +(parseInt(h.slice(i, i + 2), 16) / 255).toFixed(4));
+  const a = h.length === 8 ? +(parseInt(h.slice(6), 16) / 255).toFixed(4) : 1;
+  return `Rgba { r: ${f32(r)}, g: ${f32(g)}, b: ${f32(b)}, a: ${f32(a)} }`;
+};
+
+/** GPUI (crates/uwu-gpui/src/tokens.rs): one `Palette` per theme, sizes and timings as constants. */
+export function rust(all) {
+  const colors = (tokens) => {
+    const out = {};
+    for (const [name, raw] of Object.entries(tokens)) {
+      if (!name.startsWith("--uwu-") || SKIP.test(name)) continue;
+      const t = dtcg(raw);
+      if (t?.$type === "color") out[SNAKE(key(name))] = t.$value;
+    }
+    // The focus ring is a box-shadow in CSS; GPUI only needs its colour.
+    out.focus = /#[0-9a-f]{6}/i.exec(tokens["--uwu-focus"])[0].toLowerCase();
+    return out;
+  };
+  const fields = Object.keys(colors(all.light));
+  const lines = [
+    "// UwUSuite design tokens. Generated from tokens.css by scripts/tokens-export.mjs; do not edit.",
+    "#![allow(missing_docs)]",
+    "use gpui::Rgba;",
+    "",
+    "/// Every colour token of one theme.",
+    "#[derive(Clone, Copy, Debug, PartialEq)]",
+    "pub struct Palette {",
+    ...fields.map((f) => `    pub ${f}: Rgba,`),
+    "}",
+    "",
+  ];
+  for (const [theme, tokens] of Object.entries(all)) {
+    const c = colors(tokens);
+    lines.push(
+      `pub const ${UPPER(theme)}: Palette = Palette {`,
+      ...fields.map((f) => `    ${f}: ${rgba(c[f])},`),
+      "};",
+      "",
+    );
+  }
+  const light = all.light;
+  const consts = { size: [], motion: [] };
+  for (const [name, raw] of Object.entries(light)) {
+    if (!name.startsWith("--uwu-")) continue;
+    const k = key(name);
+    const t = dtcg(raw);
+    if (t?.$type === "dimension") consts.size.push(`    pub const ${UPPER(k)}: f32 = ${f32(t.$value.value)};`);
+    else if (/^pt-text-/.test(k) && t?.$type === "number")
+      consts.size.push(`    pub const ${UPPER(k.replace(/^pt-/, ""))}: f32 = ${f32(t.$value)};`);
+    else if (/^leading/.test(k) && t?.$type === "number")
+      consts.size.push(`    pub const ${UPPER(k)}: f32 = ${f32(t.$value)};`);
+    else if (t?.$type === "duration") consts.motion.push(`    pub const ${UPPER(k)}: u64 = ${t.$value.value};`);
+  }
+  lines.push("/// Radii, spaces, text sizes (px) and line heights.", "pub mod size {", ...consts.size, "}", "");
+  lines.push("/// Durations and delays in milliseconds.", "pub mod motion {", ...consts.motion, "}", "");
+  return lines.join("\n");
+}
+
+/** gpui-component's `ThemeSet` (crates/uwu-gpui/assets/uwusuite-theme.json): its widgets in UwU colours. */
+export function kitThemeSet(all) {
+  const names = { light: "Hell", dark: "Dunkel", "high-light": "Hell Kontrast", "high-dark": "Dunkel Kontrast" };
+  const themes = Object.entries(all).map(([theme, tokens]) => {
+    const hex = (name) => dtcg(tokens[`--uwu-${name}`]).$value;
+    const c = (name) => (name === "focus" ? /#[0-9a-f]{6}/i.exec(tokens["--uwu-focus"])[0].toLowerCase() : hex(name));
+    const colors = {
+      background: c("surface"),
+      foreground: c("ink"),
+      border: c("border"),
+      "input.border": c("control"),
+      ring: c("focus"),
+      caret: c("accent-solid"),
+      "selection.background": c("accent-tint-strong"),
+      "accent.background": c("accent-tint"),
+      "accent.foreground": c("accent-ink"),
+      "primary.background": c("accent-solid"),
+      "primary.hover.background": c("accent-solid-hover"),
+      "primary.active.background": c("accent-solid-hover"),
+      "primary.foreground": c("on-accent"),
+      "secondary.background": c("elevated"),
+      "secondary.hover.background": c("hairline"),
+      "secondary.active.background": c("border"),
+      "secondary.foreground": c("ink"),
+      "muted.background": c("canvas"),
+      "muted.foreground": c("muted"),
+      "popover.background": c("surface"),
+      "popover.foreground": c("ink"),
+      "list.background": c("surface"),
+      "list.hover.background": c("accent-tint"),
+      "list.active.background": c("accent-tint-strong"),
+      "list.active.border": c("accent"),
+      "title_bar.background": c("canvas"),
+      "title_bar.border": c("hairline"),
+      "status_bar.background": c("canvas"),
+      "status_bar.border": c("hairline"),
+      "tab_bar.background": c("canvas"),
+      "tab.background": c("canvas"),
+      "tab.foreground": c("muted"),
+      "tab.active.background": c("surface"),
+      "tab.active.foreground": c("ink"),
+      "scrollbar.thumb.background": c("faint"),
+      "scrollbar.thumb.hover.background": c("control"),
+      "window.border": c("border"),
+      overlay: c("backdrop"),
+      link: c("accent-ink"),
+      "link.hover": c("accent-solid"),
+      "link.active": c("accent-solid"),
+      "danger.background": c("danger"),
+      "danger.foreground": c("on-accent"),
+      "success.background": c("success"),
+      "success.foreground": c("on-accent"),
+      "warning.background": c("warning"),
+      "warning.foreground": c("on-accent"),
+      "info.background": c("accent-solid"),
+      "info.foreground": c("on-accent"),
+    };
+    const mode = theme.endsWith("dark") ? "dark" : "light";
+    return { name: `UwUSuite ${names[theme]}`, mode, is_default: !theme.startsWith("high"), colors };
+  });
+  return `${JSON.stringify({ name: "UwUSuite", author: "MinifyX", themes }, null, 2)}\n`;
+}
+
 export function exportTokens(tokensCssPath) {
   const all = themes(readFileSync(tokensCssPath, "utf8"));
   const files = { "UwUTokens.swift": swift(all), "UwUTokens.kt": kotlin(all) };

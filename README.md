@@ -15,22 +15,23 @@ up in one file (tokens, components, rules, in the
 [DESIGN.md format](https://github.com/google-labs-code/design.md)). The
 package stays the source of truth.
 
-| What                                                                  | Where                                    | Rules                                                      |
-| --------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------- |
-| Tokens (light, dark, high contrast), Tailwind v4 theme, base styles   | `src/css/`                               | [color](docs/color.md)                                     |
-| UwU Sans (bundled, OFL) + JetBrains Mono, font picker                 | `fonts/`, `src/lib/fonts.ts`             | [typography](docs/typography.md)                           |
-| `<Icon>`, the `ICONS` vocabulary (Lucide), suite icons                | `src/icons/`                             | [icons](docs/icons.md)                                     |
-| App icon tile, template, `uwu-icons` generator                        | `brand/`, `bin/`                         | [app-icons](docs/app-icons.md)                             |
-| Nyu: the catalogue of every app's shell, face kit, motion             | `src/nyu/`, `nyu.css`                    | [nyu](docs/nyu.md)                                         |
-| React components (Button … Dialog, Toaster, TitleBar)                 | `src/components/`                        | [components](docs/components.md), [window](docs/window.md) |
-| Motion tokens and keyframes                                           | `motion.css`                             | [motion](docs/motion.md)                                   |
-| Waiting, skeletons, selection, forms, offline, tray, updates, print   | `src/lib/states.ts`, `print.css`         | [states](docs/states.md)                                   |
-| Accent colours, uwu-lint, uwu-codemod, token export                   | `bin/`, `dist/tokens/`                   | [color](docs/color.md), [lint](docs/lint.md)               |
-| Tone of voice, copy, i18n                                             |                                          | [tone](docs/tone.md)                                       |
-| Names, wordmark, licence                                              |                                          | [brand](docs/brand.md)                                     |
-| macOS: menu bar, shortcuts, closing and quitting, Dock and tray icons | `src/tauri/`, `crates/uwu-macos`, `bin/` | [macos](docs/macos.md)                                     |
-| iPhone, iPad, Android: Liquid Glass, Material 3, gestures, haptics    | `src/mobile/`, `mobile.css`              | [mobile](docs/mobile.md)                                   |
-| Moving an app onto the package                                        |                                          | [migration](docs/migration.md)                             |
+| What                                                                       | Where                                    | Rules                                                      |
+| -------------------------------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------- |
+| Tokens (light, dark, high contrast), Tailwind v4 theme, base styles        | `src/css/`                               | [color](docs/color.md)                                     |
+| UwU Sans (bundled, OFL) + JetBrains Mono, font picker                      | `fonts/`, `src/lib/fonts.ts`             | [typography](docs/typography.md)                           |
+| `<Icon>`, the `ICONS` vocabulary (Lucide), suite icons                     | `src/icons/`                             | [icons](docs/icons.md)                                     |
+| App icon tile, template, `uwu-icons` generator                             | `brand/`, `bin/`                         | [app-icons](docs/app-icons.md)                             |
+| Nyu: the catalogue of every app's shell, face kit, motion                  | `src/nyu/`, `nyu.css`                    | [nyu](docs/nyu.md)                                         |
+| React components (Button … Dialog, Toaster, TitleBar)                      | `src/components/`                        | [components](docs/components.md), [window](docs/window.md) |
+| Motion tokens and keyframes                                                | `motion.css`                             | [motion](docs/motion.md)                                   |
+| Waiting, skeletons, selection, forms, offline, tray, updates, print        | `src/lib/states.ts`, `print.css`         | [states](docs/states.md)                                   |
+| Accent colours, uwu-lint, uwu-codemod, token export                        | `bin/`, `dist/tokens/`                   | [color](docs/color.md), [lint](docs/lint.md)               |
+| Tone of voice, copy, i18n                                                  |                                          | [tone](docs/tone.md)                                       |
+| Names, wordmark, licence                                                   |                                          | [brand](docs/brand.md)                                     |
+| macOS: menu bar, shortcuts, closing and quitting, Dock and tray icons      | `src/tauri/`, `crates/uwu-macos`, `bin/` | [macos](docs/macos.md)                                     |
+| Native apps (GPUI): tokens, fonts, icons, components, gpui-component theme | `crates/uwu-gpui`                        | [native](docs/native.md)                                   |
+| iPhone, iPad, Android: Liquid Glass, Material 3, gestures, haptics         | `src/mobile/`, `mobile.css`              | [mobile](docs/mobile.md)                                   |
+| Moving an app onto the package                                             |                                          | [migration](docs/migration.md)                             |
 
 ## Use it
 
@@ -68,7 +69,7 @@ import { nyuSvg } from "@uwusuite/design/nyu-svg"; // no React needed
 pnpm install
 pnpm styleguide        # live styleguide on http://localhost:5173
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
-cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace   # crates/uwu-macos
+cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace   # crates/uwu-macos, crates/uwu-gpui
 ```
 
 The tests check WCAG contrast for every token pair in all four themes, the
