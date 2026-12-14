@@ -1,4 +1,6 @@
-# Native apps: `crates/uwu-gpui`
+# Native apps: `crates/uwu-gpui` and `crates/uwu-slint`
+
+Slint apps: see [Slint](#slint) at the end.
 
 The suite's native apps draw their own UI with GPUI instead of a WebView. `uwu-gpui` gives them
 the same design as the web package. It builds on **gpui-kit `=0.13.0`** (GPUI as gpui-pre 0.3.16
@@ -78,3 +80,39 @@ cargo test -p uwu-gpui     # renders the gallery offscreen, light + dark, into t
 The screenshot test needs a Vulkan driver; without a GPU, Mesa's lavapipe (`mesa-vulkan-drivers`)
 is enough. On Windows the test draws with wgpu (DX12) and cosmic-text. Linux build dependencies: `libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev
 libx11-xcb-dev libxcb1-dev libfontconfig-dev libfreetype-dev libvulkan-dev`.
+
+## Slint
+
+`crates/uwu-slint` is a Slint library, not Rust code: `pnpm build` writes `ui/tokens.slint`,
+`ui/icons.slint` and `ui/icons/*.svg` from tokens.css, src/lib/type.ts and the icon vocabulary
+(scripts/slint-export.mjs; committed, CI checks they match). Take it as a build dependency and hand
+it to the Slint compiler:
+
+```toml
+[build-dependencies]
+uwu-slint = { git = "https://github.com/MinifyX/UwUSuite-Design", tag = "vX.Y.Z" }
+```
+
+```rust
+let config = slint_build::CompilerConfiguration::new()
+    .with_library_paths([("uwusuite".into(), uwu_slint::LIBRARY.into())].into());
+slint_build::compile_with_config("ui/main.slint", config)?;
+```
+
+```slint
+import { Tokens, Ease, Type, Icons } from "@uwusuite";
+```
+
+- `Tokens.theme`: 0 light, 1 dark, 2 high contrast light, 3 high contrast dark; the app sets it
+  from the system. Every colour, space, radius, duration and line height of tokens.css, named
+  without `--uwu-` (`Tokens.accent-solid`, `Tokens.space-4`, `Tokens.duration-fast`), plus
+  `focus` and `focus-width` for the ring.
+- `Ease.out`, `Ease.pop`, `Ease.spring`: apart from `Tokens` because Slint cannot hand easings to
+  Rust.
+- `Type`: the text sizes (`Type.body`, `Type.title`, …) and roles (`Type.role-headline`) in the
+  platform's points times the optical factor; set `Type.scale` to the system's text size.
+- `Icons`: the vocabulary in kebab-case (`Icons.open-external`), monochrome, coloured with
+  `colorize`. Stroke 1.8 as `<Icon size="sm|md|lg">`.
+
+Not in it: accent colours other than pink, shadows (Slint draws one `drop-shadow`; tokens.css
+has layered ones) and the fonts (the app bundles UwU Sans itself).

@@ -7,6 +7,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gpuiIcons } from "./gpui-icons.mjs";
+import { slintIcons, slintTokens } from "./slint-export.mjs";
 import { exportTokens, kitThemeSet, rust, themes } from "./tokens-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,6 +40,16 @@ rmSync(iconDir, { recursive: true, force: true });
 mkdirSync(iconDir, { recursive: true });
 for (const [file, svg] of Object.entries(icons.files)) writeFileSync(join(iconDir, file), svg);
 writeFileSync(join(root, "crates/uwu-gpui/src/icons.rs"), icons.rust);
+
+// The Slint crate, committed for the same reason (scripts/slint-export.mjs).
+const slintUi = join(root, "crates/uwu-slint/ui");
+const type = await import(pathToFileURL(join(dist, "lib/type.js")).href);
+writeFileSync(join(slintUi, "tokens.slint"), slintTokens(allThemes, type));
+const slint = slintIcons(ICONS);
+rmSync(join(slintUi, "icons"), { recursive: true, force: true });
+mkdirSync(join(slintUi, "icons"), { recursive: true });
+for (const [file, svg] of Object.entries(slint.files)) writeFileSync(join(slintUi, "icons", file), svg);
+writeFileSync(join(slintUi, "icons.slint"), slint.slint);
 
 // The boot script as a file, for apps whose CSP forbids inline scripts (bootFile in appearance.ts).
 const { bootFile } = await import(pathToFileURL(join(dist, "lib/appearance.js")).href);

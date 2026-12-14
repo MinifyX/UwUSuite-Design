@@ -1,0 +1,12 @@
+[package]
+name = "uwu-slint"
+description = "UwUSuite for Slint apps: design tokens, type scale, Ease and the icon vocabulary as a Slint library."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dev-dependencies]
+# Compiles the generated library in the test; the apps use the same Slint.
+slint-build = "1.19"

@@ -1,0 +1,16 @@
+// Uses every kind of value the library has, so the compile test notices a broken generator.
+import { Tokens, Ease, Type, Icons } from "@uwusuite";
+export { Tokens, Type }
+
+export component Check inherits Window {
+    background: Tokens.canvas;
+    Rectangle {
+        width: Tokens.space-4;
+        border-radius: Tokens.radius-card;
+        border-width: Tokens.focus-width;
+        border-color: Tokens.focus;
+        animate width { duration: Tokens.duration-fast; easing: Ease.spring; }
+    }
+    Text { text: "UwU"; font-size: Type.role-large-title; }
+    Image { source: Icons.open-external; colorize: Tokens.ink; }
+}

@@ -107,3 +107,20 @@ describe("crates/uwu-gpui/src/tokens.rs", () => {
     );
   });
 });
+
+describe("crates/uwu-slint", () => {
+  it("is generated from tokens.css, type.ts and the vocabulary (run pnpm build after changing them)", async () => {
+    // @ts-expect-error plain ESM without types
+    const { themes } = await import("../scripts/tokens-export.mjs");
+    // @ts-expect-error plain ESM without types
+    const { slintIcons, slintTokens } = await import("../scripts/slint-export.mjs");
+    const type = await import("../src/lib/type");
+    const { ICONS } = await import("../src/icons/vocabulary");
+    const css = readFileSync(join(ROOT, "src/css/tokens.css"), "utf8");
+    const ui = join(ROOT, "crates/uwu-slint/ui");
+    expect(readFileSync(join(ui, "tokens.slint"), "utf8")).toBe(slintTokens(themes(css), type));
+    const icons = slintIcons(ICONS);
+    expect(readFileSync(join(ui, "icons.slint"), "utf8")).toBe(icons.slint);
+    expect(readdirSync(join(ui, "icons")).sort()).toEqual(Object.keys(icons.files).sort());
+  });
+});

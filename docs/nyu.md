@@ -34,6 +34,17 @@ Without registration every `<Nyu>` is a labelled dashed outline (`missing: "none
 styleguide shows, and how a missing `setNyuPoses()` is easy to spot. The rig (WebGL, tracking,
 Live2D) stays in the Nyu repo and never comes into the apps.
 
+Release builds get the poses with the composite action `nyu-assets` and a secret `NYU_TOKEN`
+(fine-grained, Contents read-only on `MinifyX/Nyu` only). Without the secret the folder stays
+empty and the build has no Nyu:
+
+```yaml
+- uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@vX.Y.Z
+  with:
+    token: ${{ secrets.NYU_TOKEN }}
+    path: dist/nyu
+```
+
 ## Parts
 
 | Part                                                      | Use                                                                                                  |
