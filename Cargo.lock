@@ -7553,7 +7553,7 @@ dependencies = [
 
 [[package]]
 name = "uwu-gpui"
-version = "2.4.0"
+version = "2.4.1"
 dependencies = [
  "gpui-kit",
  "gpui-pre-wgpu",
@@ -7564,7 +7564,7 @@ dependencies = [
 
 [[package]]
 name = "uwu-macos"
-version = "2.4.0"
+version = "2.4.1"
 dependencies = [
  "objc2 0.6.5",
 ]

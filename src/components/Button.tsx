@@ -93,6 +93,9 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   { icon, label, active, size = "md", className, type = "button", ...rest },
   ref,
 ) {
+  // `relative` only when the caller does not place the button itself: both set `position`, and in the
+  // generated CSS `relative` comes after `absolute`, so it would always win.
+  const placed = /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(className ?? "");
   return (
     <button
       ref={ref}
@@ -101,7 +104,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       title={label}
       aria-pressed={active}
       className={clsx(
-        "relative inline-flex shrink-0 items-center justify-center rounded-full transition-colors duration-150 disabled:opacity-40",
+        !placed && "relative",
+        "inline-flex shrink-0 items-center justify-center rounded-full transition-colors duration-150 disabled:opacity-40",
         // On a phone an invisible margin makes the target 44 px without making the button look bigger.
         size === "md"
           ? "size-9 phone:after:absolute phone:after:-inset-1"
