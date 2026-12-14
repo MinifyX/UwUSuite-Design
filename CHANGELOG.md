@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1
+
+- **IconButton:** a `className` with `absolute`, `fixed` or `sticky` places the button again. The
+  button's own `relative` (for the 44 px touch target) came later in the CSS and always won, so the
+  eye in password fields fell below the field.
+
 ## 2.4.0
 
 UwUSuite for native apps: the new crate `uwu-gpui` for GPUI (first user: UwUNotes).
