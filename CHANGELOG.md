@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0
+
+What the UwUMail portal still took straight from Lucide, and a name for every menu.
+
+- **Menu:** the open menu has an accessible name: `label` (default: the labels' `actions`,
+  "Aktionen"), like `ContextMenu`.
+- **Icons:** new meanings `mailProblem` (MailWarning), `spamFilter` (ShieldBan), `options`
+  (Settings2), `undelivered` (MailX), `unavailable` (CircleSlash) and `continue` (ArrowRight).
+  ArrowUp and ScrollText were already in as `moveUp` and `summary`.
+
 ## 2.2.0
 
 Painted event poses for Nyu's cameos.
