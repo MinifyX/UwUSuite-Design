@@ -1,0 +1,57 @@
+# Nyu's painted poses for a release build. They are private (MinifyX/Nyu) and never go into a
+# public repository or this package: the release workflow fetches them with a read-only token and
+# ships them in its build (docs/nyu.md). Without a token the folder stays empty and the app simply
+# shows no Nyu.
+#
+#   - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@v2.5.0
+#     with:
+#       token: ${{ secrets.NYU_TOKEN }}   # fine-grained, Contents read-only on MinifyX/Nyu only
+#       path: dist/nyu
+name: Nyu assets
+description: Copies Nyu's poses (*.webp and uwu.json) from the private Nyu repo into a folder.
+inputs:
+  token:
+    description: Read-only token for MinifyX/Nyu. Empty means no Nyu.
+    required: false
+    default: ""
+  path:
+    description: The folder the poses go into (created if missing).
+    required: true
+  ref:
+    description: The Nyu repo's branch or tag.
+    required: false
+    default: main
+outputs:
+  found:
+    description: "'true' when the poses were copied."
+    value: ${{ steps.copy.outputs.found }}
+runs:
+  using: composite
+  steps:
+    - name: Checkout Nyu
+      if: ${{ inputs.token != '' }}
+      uses: actions/checkout@v5
+      with:
+        repository: MinifyX/Nyu
+        ref: ${{ inputs.ref }}
+        token: ${{ inputs.token }}
+        path: .nyu-src
+        sparse-checkout: assets
+        persist-credentials: false
+    - name: Copy poses
+      id: copy
+      shell: bash
+      env:
+        DEST: ${{ inputs.path }}
+      run: |
+        mkdir -p -- "$DEST"
+        if [ ! -d .nyu-src/assets ]; then
+          echo "No Nyu token: the build has no Nyu."
+          echo "found=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        # Regular files only: a symlink in the Nyu repo must not pull a runner file into the build.
+        find .nyu-src/assets -maxdepth 1 -type f \( -name '*.webp' -o -name uwu.json \) -exec cp -- {} "$DEST"/ \;
+        rm -rf .nyu-src
+        test -f "$DEST/uwu.json"
+        echo "found=true" >> "$GITHUB_OUTPUT"

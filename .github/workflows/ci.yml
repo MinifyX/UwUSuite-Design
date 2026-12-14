@@ -30,8 +30,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
-      # build writes the GPUI crate's tokens and icons; they are committed and must match.
-      - run: git diff --exit-code crates/uwu-gpui
+      # build writes the GPUI and Slint crates' tokens and icons; they are committed and must match.
+      - run: git diff --exit-code crates/uwu-gpui crates/uwu-slint
       - run: pnpm build:styleguide
       - run: pnpm pack
       - uses: actions/upload-artifact@v4
