@@ -20,6 +20,8 @@ import {
   ProgressBar,
   revealFrom,
   ResizeHandle,
+  PresetBar,
+  type PresetState,
   Segmented,
   Section as PageSection,
   Select,
@@ -57,6 +59,7 @@ const toasts = createToasts();
 export function Components() {
   const [airplay, setAirplay] = useState(true);
   const [tone, setTone] = useState<"playful" | "neutral">("playful");
+  const [preset, setPreset] = useState<PresetState>("custom");
   const [filter, setFilter] = useState("alle");
   const [dialog, setDialog] = useState<"none" | "form" | "warning" | "three" | "own">("none");
   const [column, setColumn] = useState(200);
@@ -165,6 +168,24 @@ export function Components() {
             <p id="sg-quality-hint" className="-mt-2 text-meta text-muted">
               4K braucht eine schnellere Verbindung.
             </p>
+            <PresetBar
+              label="Voreinstellung für Kontakte"
+              value={preset}
+              onChange={setPreset}
+              descriptions={{
+                off: "Alles aus: keine Erinnerungen, keine Vorschläge, keine KI.",
+                balanced: "Ausgewogen: Erinnerungen und Vorschläge an, Chats nur lokal ausgewertet.",
+                on: "Alles an: alle Erinnerungen, Vorschläge und Auswertungen.",
+                custom: "Eigene: einzeln eingestellt. Ein Klick auf eine Voreinstellung setzt alles neu.",
+              }}
+            />
+            <PresetBar
+              fill
+              label="Voreinstellung für UwUMail (Handy)"
+              labels={{ off: "Ruhig" }}
+              value="balanced"
+              onChange={() => {}}
+            />
           </div>
         </Panel>
       </Sub>

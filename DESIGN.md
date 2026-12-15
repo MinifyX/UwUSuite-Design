@@ -952,6 +952,12 @@ input.
 - **Drawing a suite icon:** 24 × 24 grid, 2 px padding, strokes only, round
   caps and joins from `<Icon>`, rectangles `rx="2"`, no own fill, stroke,
   transform or text. `pnpm lint` checks it.
+- **Channel icons** (`CHANNEL_ICONS`, `channelIcon`): a separate neutral set
+  for the channels people create in contacts, never a service logo. Keys:
+  `message`, `chat`, `send`, `phone`, `video`, `mic`, `headphones`, `camera`,
+  `users`, `globe`, `mail`, `at`, `hash`, `gamepad`, `music`, `heart`,
+  `home`, `work`, `school`. The server accepts only these; keys are added,
+  never renamed (docs/icons.md).
 - **Window controls** (minimize, maximize, close) are `TitleBar`'s own 10 × 10
   glyphs at stroke 1, not Lucide icons.
 
@@ -1005,6 +1011,12 @@ and the tooltip.
   move the choice.
 
 ### Selection and status
+
+- **`PresetBar`**: presets over a group of settings, a `Segmented` with
+  "Alles aus · Ausgewogen · Alles an" plus a read-only "Eigene" that is chosen
+  when the settings match no preset; one `text-meta` `muted` line below says
+  what the current state does (linked as the group's description). Own names
+  via `labels` (global presets: "Ruhig"), `fill` for phones (full width).
 
 - **`Pill`**: a filter that is on or off, 32 px, `text-meta` 500, optional
   count. Off: 1 px `border`, `muted`, hover `ink`. On: `pink-tint`, `pink-ink`.
