@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.26.0
+
+PresetBar and channel icons from 2.6.0 for apps that stay on 1.x.
+
+- **PresetBar:** presets over a group of settings: Alles aus · Ausgewogen · Alles an, plus a
+  read-only "Eigene" that is chosen when the settings match no preset, with one line below that
+  says what the current state does. `labels` renames states, `fill` spreads it over the width.
+- **Channel icons:** `CHANNEL_ICONS`, `CHANNEL_ICON_KEYS` and `channelIcon()`, the same 19 neutral
+  keys as 2.6.0 (docs/icons.md).
+- **Segmented:** a disabled option that is the chosen one no longer fades.
+
 ## 1.25.1
 
 The fix of 2.4.1 for apps that stay on 1.x (UwUMail client).

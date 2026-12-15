@@ -154,6 +154,44 @@ package, not in the app.
    meaning to `ICONS`.
 6. `pnpm lint` runs `scripts/check-icons.mjs`, which checks steps 1 to 4.
 
+## Channel icons
+
+`CHANNEL_ICONS` is a second, small set for the channels people create in UwUMail's contacts (PRM):
+where they talk to someone. It is neutral on purpose: no service names, no logos, only what the
+channel is for. The keys are a contract between the server (which accepts only these in
+`prm_channels.icon`) and the apps (which draw them). Keys are only ever added, never renamed or
+removed; `channelIcon(key)` falls back to `message` for a key an app does not know yet.
+
+```tsx
+import { CHANNEL_ICON_KEYS, channelIcon, Icon } from "@uwusuite/design";
+
+<Icon icon={channelIcon(channel.icon)} size="lg" />;
+```
+
+| Key          | Lucide           | Typical use                        |
+| ------------ | ---------------- | ---------------------------------- |
+| `message`    | `MessageCircle`  | Messenger, direct messages         |
+| `chat`       | `MessagesSquare` | Group or thread chats              |
+| `send`       | `Send`           | Messengers with a paper plane feel |
+| `phone`      | `Phone`          | Calls, SMS                         |
+| `video`      | `Video`          | Video calls                        |
+| `mic`        | `Mic`            | Voice messages, voice chat         |
+| `headphones` | `Headphones`     | Gaming and voice chat              |
+| `camera`     | `Camera`         | Photo apps, photo DMs              |
+| `users`      | `Users`          | Communities                        |
+| `globe`      | `Globe`          | Websites, forums                   |
+| `mail`       | `Mail`           | Other mail addresses               |
+| `at`         | `AtSign`         | Handles                            |
+| `hash`       | `Hash`           | Channels, servers                  |
+| `gamepad`    | `Gamepad2`       | Games                              |
+| `music`      | `Music`          | Music                              |
+| `heart`      | `Heart`          | Dating, close people               |
+| `home`       | `House`          | Family                             |
+| `work`       | `Briefcase`      | Work                               |
+| `school`     | `GraduationCap`  | School, university                 |
+
+A test keeps this table and `CHANNEL_ICON_KEYS` equal (same keys, same order).
+
 ## Colour and state
 
 - Always `currentColor`.

@@ -12,6 +12,8 @@ export { leave, sharedName, useDelayedVisible, useScrolled, useWindowActive, vie
 export type { AccentPickerProps } from "./components/AccentPicker.js";
 export { Segmented } from "./components/Segmented.js";
 export type { SegmentedOption, SegmentedProps } from "./components/Segmented.js";
+export { PresetBar } from "./components/PresetBar.js";
+export type { Preset, PresetBarProps, PresetState } from "./components/PresetBar.js";
 export { Tabs, TabPanel, useTabsId } from "./components/Tabs.js";
 export type { Tab, TabsProps, TabPanelProps } from "./components/Tabs.js";
 export { Section } from "./components/Section.js";
@@ -80,6 +82,8 @@ export { Icon, ICON_SIZES } from "./icons/Icon.js";
 export type { IconProps, IconSize } from "./icons/Icon.js";
 export { ICONS } from "./icons/vocabulary.js";
 export type { IconMeaning } from "./icons/vocabulary.js";
+export { CHANNEL_ICON_KEYS, CHANNEL_ICONS, channelIcon } from "./icons/channels.js";
+export type { ChannelIconKey } from "./icons/channels.js";
 export { Android, DevicesSync, HandMirror, NyuFaceIcon, Paw, SUITE_ICON_NODES, Tunnel } from "./icons/suite.js";
 export type { SuiteIconName } from "./icons/suite.js";
 

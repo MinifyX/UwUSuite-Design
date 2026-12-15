@@ -93,8 +93,9 @@ export function Segmented<T extends string>({
                   // shape (an ink outline, 7:1 or more) and doesn't depend on colour alone.
                   "bg-surface text-accent-ink shadow-sm contrast-high:outline-2 contrast-high:-outline-offset-2 contrast-high:outline-ink"
                 : "text-muted enabled:hover:text-ink",
-              // A single disabled option fades; a disabled group already fades as a whole.
-              off && !disabled && "opacity-55",
+              // A single disabled option fades unless it is the chosen one (e.g. PresetBar's
+              // read-only "Eigene"); a disabled group already fades as a whole.
+              off && !disabled && !checked && "opacity-55",
             )}
           >
             {option.label}

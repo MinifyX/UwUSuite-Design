@@ -1,7 +1,7 @@
 import { Bell, Heart, Settings } from "lucide-react";
 import { useEffect, useState } from "react";
 import { macMasterSvg, trayTemplateSvg } from "../../bin/mac-icon.mjs";
-import { Icon, ICON_SIZES, ICONS, IconButton, SUITE_ICON_NODES, type IconSize } from "../../src";
+import { CHANNEL_ICONS, Icon, ICON_SIZES, ICONS, IconButton, SUITE_ICON_NODES, type IconSize } from "../../src";
 import { Panel, Rules, Section, Sub } from "./ui";
 
 const SIZE_USE: Record<IconSize, string> = {
@@ -53,6 +53,19 @@ export function Icons() {
             >
               <Icon icon={glyph} size="md" className="text-muted" />
               <code className="truncate text-[11.5px]">{meaning}</code>
+            </div>
+          ))}
+        </div>
+      </Sub>
+      <Sub title="Kanal-Symbole (neutral, ohne Dienst-Logos)">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2">
+          {Object.entries(CHANNEL_ICONS).map(([key, glyph]) => (
+            <div
+              key={key}
+              className="flex items-center gap-2.5 rounded-control border border-hairline bg-surface px-3 py-2"
+            >
+              <Icon icon={glyph} size="md" className="text-muted" />
+              <code className="truncate text-[11.5px]">{key}</code>
             </div>
           ))}
         </div>
