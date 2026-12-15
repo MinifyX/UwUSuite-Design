@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.6.0
+
+For PRM 2 in UwUMail: presets over settings and neutral symbols for channels.
+
+- **PresetBar:** presets over a group of settings: Alles aus · Ausgewogen · Alles an, plus a
+  read-only "Eigene" that is chosen when the settings match no preset. One line below says what the
+  current state does and describes the group for screen readers. `labels` renames states (global
+  presets), `fill` spreads it over the width on phones.
+- **Channel icons:** `CHANNEL_ICONS`, `CHANNEL_ICON_KEYS` and `channelIcon()`, a neutral set of
+  19 keys (`message`, `chat`, `phone`, `headphones`, `camera`, `users`, `globe` …) for the channels
+  people create. No service logos. The server accepts only these keys (docs/icons.md).
+- **Segmented:** a disabled option that is the chosen one no longer fades.
+
 ## 2.5.0
 
 UwUSuite for Slint apps, and Nyu for release builds of any app.
