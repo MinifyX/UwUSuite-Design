@@ -55,7 +55,7 @@ export function Avatar({ name, src, seed, size = "md", className }: AvatarProps)
   return (
     <span
       className={clsx(
-        "inline-grid shrink-0 place-items-center overflow-hidden rounded-full select-none",
+        "inline-grid shrink-0 grid-rows-1 place-items-center overflow-hidden rounded-full select-none",
         SIZES[size],
         className,
       )}
