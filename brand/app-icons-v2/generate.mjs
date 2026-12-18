@@ -101,6 +101,20 @@ const APPS = {
     <path d="M96 170 H416" stroke="#fff" stroke-opacity="0.6" stroke-width="7" stroke-linecap="round"/>
     <rect x="70" y="178" width="372" height="64" rx="32" fill="url(#shine)" opacity="0.45"/>`,
 
+  uwudocs: `<rect x="168" y="60" width="270" height="340" rx="36" fill="url(#back)" transform="rotate(9 303 230)"/>
+    <path d="M92 104 a44 44 0 0 1 44 -44 H300 L392 152 V404 a44 44 0 0 1 -44 44 H136 a44 44 0 0 1 -44 -44Z" fill="url(#front)" ${O}/>
+    <path d="M300 60 V118 a34 34 0 0 0 34 34 H392Z" fill="url(#paper2)" ${O}/>
+    <rect x="112" y="78" width="168" height="56" rx="28" fill="url(#shine)" opacity="0.45"/>
+    <rect x="132" y="186" width="220" height="214" rx="24" fill="url(#paper)" ${O}/>
+    ${lines(162, 222, [
+      [0, 108, P],
+      [0, 160, G],
+      [0, 128, G],
+      [0, 72, G],
+    ])}
+    <circle cx="384" cy="398" r="74" fill="url(#paper)" ${O}/>
+    <path d="M346 400 L372 426 L420 372" fill="none" stroke="#D9266C" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`,
+
   uwunotes: `<rect x="76" y="64" width="340" height="376" rx="44" fill="url(#front)"/>
     <rect x="76" y="64" width="340" height="120" rx="44" fill="url(#shine)" opacity="0.35"/>
     <rect x="112" y="104" width="268" height="300" rx="22" fill="url(#paper)" ${O}/>
@@ -187,6 +201,7 @@ const APPS = {
 const PROPS = {
   uwumail: spark(438, 92, 1.2) + spark(78, 102, 0.7) + heart(436, 418, 0.7),
   uwufiles: spark(84, 92, 1.1) + heart(434, 96, 0.7),
+  uwudocs: spark(80, 96, 1.1) + heart(440, 92, 0.65),
   uwunotes: heart(80, 92, 0.7) + spark(440, 110, 1.0),
   uwulock: spark(436, 94, 1.2) + spark(80, 120, 0.75),
   uwussh: spark(80, 92, 1.0) + heart(436, 432, 0.7),
@@ -220,8 +235,8 @@ const bar = (bg, size) =>
   `<div style="background:${bg};padding:10px 16px;display:flex;gap:${size / 2 + 6}px;align-items:center">${names
     .map((n) => `<img width=${size} height=${size} src="${D}${n}-taskbar-icon.svg">`)
     .join("")}</div>`;
-let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1000px">
-  <div style="display:grid;grid-template-columns:repeat(10,1fr);gap:8px;padding:14px">${names
+let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1210px">
+  <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:8px;padding:14px">${names
     .map(
       (n) =>
         `<div style="text-align:center;font-size:12px"><img width=100 src="${D}${n}-app-icon.svg"><div>${label(n)}</div></div>`,
