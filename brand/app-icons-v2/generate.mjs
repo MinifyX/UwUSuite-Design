@@ -56,14 +56,29 @@ const DEFS =
     [0, "#FFE9A6"],
     [1, "#FFC94A"],
   ]) +
-  // Dark outline around the silhouette, then the white die-cut edge with its drop shadow.
-  `<filter id="sticker" x="-20%" y="-20%" width="140%" height="150%">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="o"/>
-    <feFlood flood-color="#4B1D3F"/><feComposite in2="o" operator="in" result="line"/>
-    <feMorphology in="SourceAlpha" operator="dilate" radius="18" result="d"/>
-    <feFlood flood-color="#FFFFFF"/><feComposite in2="d" operator="in" result="edge"/>
-    <feDropShadow in="edge" dx="0" dy="10" stdDeviation="10" flood-color="#C2306F" flood-opacity="0.25" result="es"/>
-    <feMerge><feMergeNode in="es"/><feMergeNode in="line"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  // Drop shadow under the white die-cut edge.
+  `<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#C2306F" flood-opacity="0.25"/></filter>`;
+// The sticker: the white die-cut edge (with its shadow) and the dark outline are the object's own shapes, painted
+// behind it in one colour with a wide round stroke. Unlike a feMorphology filter, which grows the shape with a square
+// and leaves stair steps and square corners, this keeps every edge round, smooth and equally thick at any size.
+// Shine overlays are left out so they never widen the silhouette.
+const silhouette = (body, color, width) =>
+  `<g fill="${color}" stroke="${color}" stroke-linejoin="round" stroke-linecap="round">${body
+    .replace(/<(?:rect|path|circle|ellipse)\b[^>]*url\(#shine\)[^>]*\/>/g, "")
+    .replace(/<(rect|path|circle|ellipse|g)\b([^>]*?)(\/?)>/g, (_, tag, attrs, end) => {
+      // A stroked part (a shackle, a line) grows by its own stroke; a sparkle or heart scaled on its own keeps the
+      // same edge as everything else.
+      const own = /\sstroke="(?!none)/.test(attrs) ? Number(/\sstroke-width="([\d.]+)"/.exec(attrs)?.[1] ?? 1) : 0;
+      const k = Number(/scale\(([\d.]+)\)/.exec(attrs)?.[1] ?? 1);
+      const rest = attrs.replace(
+        /\s(?:fill(?!="none")|fill-opacity|stroke|stroke-width|stroke-opacity|stroke-linejoin|stroke-linecap|opacity)="[^"]*"/g,
+        "",
+      );
+      return tag === "g" ? `<g${rest}>` : `<${tag}${rest} stroke-width="${own + width / k}"${end}>`;
+    })}</g>`;
+const sticker = (body) =>
+  `<g filter="url(#shadow)">${silhouette(body, "#FFFFFF", 46)}</g>${silhouette(body, "#4B1D3F", 10)}${body}`;
 // Inner outlines, the same ink as the outer one.
 const O = `stroke="#4B1D3F" stroke-width="10" stroke-linejoin="round"`;
 const spark = (x, y, s) =>
@@ -218,12 +233,12 @@ for (const [n, body] of Object.entries(APPS)) {
   // Taskbar: the sticker alone, shrunk so the die-cut edge stays inside the canvas.
   writeFileSync(
     join(out, `${n}-taskbar-icon.svg`),
-    wrap(`<g transform="translate(256 256) scale(0.9) translate(-256 -256)"><g filter="url(#sticker)">${body}</g></g>`),
+    wrap(`<g transform="translate(256 256) scale(0.9) translate(-256 -256)">${sticker(body)}</g>`),
   );
   writeFileSync(
     join(out, `${n}-app-icon.svg`),
     wrap(
-      `<rect width="512" height="512" rx="116" fill="url(#tile)"/><g transform="translate(256 262) scale(0.7) translate(-256 -256)"><g filter="url(#sticker)">${body}</g></g><g filter="url(#sticker)">${PROPS[n]}</g>`,
+      `<rect width="512" height="512" rx="116" fill="url(#tile)"/><g transform="translate(256 262) scale(0.7) translate(-256 -256)">${sticker(body)}</g>${sticker(PROPS[n])}`,
     ),
   );
 }
