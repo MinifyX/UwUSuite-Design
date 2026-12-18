@@ -10,6 +10,7 @@ without sparkles. There are no faces.
 | --------- | -------------------------------------------- |
 | UwUMail   | open envelope with a letter, straight        |
 | UwUFiles  | closed folder with a tab                     |
+| UwUDocs   | document with a folded corner and a check    |
 | UwUNotes  | spiral pad with code lines and a pencil      |
 | UwULock   | padlock with a metal shackle and a keyhole   |
 | UwUSSH    | terminal window with `>_`                    |
