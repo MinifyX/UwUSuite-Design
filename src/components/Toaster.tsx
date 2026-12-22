@@ -146,17 +146,19 @@ export function Toaster({ store }: { store: ToastStore }) {
   const keyboard = useRef<{ on: HTMLElement; from: HTMLElement | null } | null>(null);
 
   useEffect(() => {
-    // A closed toast takes its focus along without a blur event: go on to the newest one left, or back.
-    if (keyboard.current && !keyboard.current.on.isConnected && document.activeElement === document.body) {
+    // A closed toast, or a closed dialog around the stack, takes the focus along without a blur event:
+    // go on to the newest toast left, or back, unless focus already went elsewhere.
+    if (keyboard.current && !keyboard.current.on.isConnected) {
+      const lost = document.activeElement === document.body;
       const { from } = keyboard.current;
-      const next = [...(root.current?.querySelectorAll("button") ?? [])].pop();
-      (next ?? from)?.focus();
+      const next = lost && [...(root.current?.querySelectorAll("button") ?? [])].pop();
+      if (lost) (next || from)?.focus();
       // Still the keyboard, whatever the browser makes of :focus-visible after focus().
       keyboard.current = next ? { on: next, from } : null;
     }
     setFocused(!!root.current?.contains(document.activeElement));
     if (toasts.length === 0) setHovered(false);
-  }, [toasts]);
+  }, [toasts, host]);
 
   useEffect(() => {
     if (held) toasts.forEach((item) => store.pause(item.id));
@@ -172,8 +174,14 @@ export function Toaster({ store }: { store: ToastStore }) {
     const over = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) setHovered(false);
     };
+    // A tap into an iframe (a mail body) only shows here as the window losing focus.
+    const blur = () => setHovered(false);
     document.addEventListener("pointerover", over);
-    return () => document.removeEventListener("pointerover", over);
+    window.addEventListener("blur", blur);
+    return () => {
+      document.removeEventListener("pointerover", over);
+      window.removeEventListener("blur", blur);
+    };
   }, [hovered]);
 
   const stack = (
@@ -210,11 +218,12 @@ export function Toaster({ store }: { store: ToastStore }) {
             key={item.id}
             role={item.tone === "error" ? "alert" : "status"}
             className={clsx(
-              "pointer-events-auto flex w-full items-center gap-3 rounded-2xl bg-toast py-2.5 pr-2 pl-4 text-meta font-medium text-toast-ink shadow-float transition-[translate,scale] duration-200 ease-uwu",
+              // Five fit the window; a longer text scrolls in its toast, with the buttons kept in view.
+              "pointer-events-auto flex max-h-[max(60px,calc(20dvh-16px))] w-full items-center gap-3 rounded-2xl bg-toast py-2.5 pr-2 pl-4 text-meta font-medium text-toast-ink shadow-float transition-[translate,scale] duration-200 ease-uwu",
               toasts.length > 1 && !held && "ring-1 ring-toast-ink/25",
               // Behind the front one a toast takes its size and shows only an edge.
               behind === 0
-                ? "relative animate-slide-up"
+                ? "relative animate-slide-up overflow-y-auto"
                 : "absolute inset-0 origin-top overflow-hidden *:opacity-0 phone:origin-bottom",
               behind === 1 && "-translate-y-2 scale-95 phone:translate-y-2",
               behind > 1 && "-translate-y-4 scale-90 phone:translate-y-4",
@@ -229,7 +238,8 @@ export function Toaster({ store }: { store: ToastStore }) {
                 />
               )}
             </span>
-            <span className="flex-1">
+            {/* my-auto: centred, but an overflowing text starts at the top and can be scrolled to. */}
+            <span className="my-auto min-w-0 flex-1 wrap-anywhere">
               {item.message}
               {item.detail && <span className="block font-normal opacity-75">{item.detail}</span>}
             </span>
@@ -241,7 +251,7 @@ export function Toaster({ store }: { store: ToastStore }) {
                   store.dismiss(item.id);
                   item.action?.run();
                 }}
-                className="shrink-0 rounded-full px-3 py-1.5 text-meta font-bold text-toast-accent hover:bg-toast-ink/10"
+                className="sticky inset-y-0 shrink-0 rounded-full px-3 py-1.5 text-meta font-bold text-toast-accent hover:bg-toast-ink/10"
               >
                 {item.action.label}
               </button>
@@ -250,7 +260,7 @@ export function Toaster({ store }: { store: ToastStore }) {
               type="button"
               aria-label={labels.close}
               onClick={() => store.dismiss(item.id)}
-              className="grid size-7 shrink-0 place-items-center rounded-full opacity-70 hover:bg-toast-ink/10 hover:opacity-100"
+              className="sticky inset-y-0 grid size-7 shrink-0 place-items-center rounded-full opacity-70 hover:bg-toast-ink/10 hover:opacity-100"
             >
               <X className="size-4" strokeWidth={1.8} aria-hidden />
             </button>

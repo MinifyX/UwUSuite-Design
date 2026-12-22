@@ -159,10 +159,11 @@ export function useModalFocus(ref: RefObject<HTMLElement | null>, active: boolea
     const before = document.activeElement as HTMLElement | null;
     // Like showModal(): everything beside the overlay, up to <body>, is out of reach while it is
     // open. Only what was not inert already is set and later freed, so stacked overlays nest.
+    // Toasts lie above the overlay and stay usable: an error waits there to be closed.
     const inerted: Element[] = [];
     for (let node: Element | null = el; node?.parentElement && node !== document.body; node = node.parentElement) {
       for (const sibling of node.parentElement.children) {
-        if (sibling === node || sibling.hasAttribute("inert")) continue;
+        if (sibling === node || sibling.matches("[inert], .uwu-mtoast, .uwu-snackbar, [data-uwu-toaster]")) continue;
         sibling.setAttribute("inert", "");
         inerted.push(sibling);
       }

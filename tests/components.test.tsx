@@ -698,6 +698,11 @@ describe("toasts", () => {
     // The toast under the pointer went away: no pointerleave, just the next move elsewhere.
     fireEvent.pointerOver(document.body);
     expect(stack.hasAttribute("data-open")).toBe(false);
+    // A tap into an iframe sends no pointer event here, the window only loses focus.
+    fireEvent.pointerEnter(screen.getAllByRole("status")[1]!);
+    expect(stack.hasAttribute("data-open")).toBe(true);
+    fireEvent.blur(window);
+    expect(stack.hasAttribute("data-open")).toBe(false);
     act(() => vi.advanceTimersByTime(5000));
     expect(store.get()).toHaveLength(0);
   });
@@ -723,6 +728,39 @@ describe("toasts", () => {
     fireEvent.click(one!);
     expect(document.activeElement).toBe(two);
     fireEvent.click(two!);
+    expect(document.activeElement).toBe(before);
+  });
+
+  it("lets go of the stack when the dialog around it closes with focus on a toast", () => {
+    vi.useFakeTimers();
+    const proto = HTMLDialogElement.prototype as { showModal?: () => void };
+    proto.showModal = function (this: HTMLDialogElement) {
+      this.setAttribute("open", "");
+    };
+    const store = createToasts();
+    const view = (open: boolean) => (
+      <>
+        <button type="button">Davor</button>
+        <Toaster store={store} />
+        <Dialog open={open} onClose={() => {}} title="Neu">
+          <p>Inhalt</p>
+        </Dialog>
+      </>
+    );
+    const { container, rerender } = render(view(false));
+    const before = screen.getByRole("button", { name: "Davor" });
+    before.focus();
+    rerender(view(true));
+    delete proto.showModal;
+    act(() => void store.show("Kopiert"));
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => screen.getByRole("status").querySelector("button")!.focus());
+    expect(document.querySelector("[data-uwu-toaster]")!.hasAttribute("data-open")).toBe(true);
+    rerender(view(false));
+    act(() => before.focus());
+    expect(container.querySelector("[data-uwu-toaster]")!.hasAttribute("data-open")).toBe(false);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(store.get()).toHaveLength(0);
     expect(document.activeElement).toBe(before);
   });
 

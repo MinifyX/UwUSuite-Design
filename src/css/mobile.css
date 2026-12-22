@@ -1682,6 +1682,27 @@
     font-weight: 700;
   }
 
+  /* A long text scrolls in its toast, with the buttons kept in view. */
+  .uwu-mtoast,
+  .uwu-snackbar {
+    max-height: 40dvh;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+  }
+
+  /* Centred, but an overflowing text starts at the top and can be scrolled to. */
+  .uwu-mtoast-text,
+  .uwu-snackbar-text {
+    margin-block: auto;
+  }
+
+  .uwu-mtoast button,
+  .uwu-snackbar button {
+    position: sticky;
+    top: 0;
+    bottom: 0;
+  }
+
   /* Errors stay until they are closed. 44 px to tap; the margin keeps the toast's height. */
   .uwu-mtoast .uwu-toast-close,
   .uwu-snackbar .uwu-toast-close {

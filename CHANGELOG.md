@@ -7,8 +7,9 @@ Toasts that can be read, and the app icons as stickers.
 - **Toaster:** errors stay until they are closed; a long text stays longer; at most 5 instead of 4,
   lying on top of each other and fanning out on hover, tap or focus, which holds them all. The same
   toast again counts up (`×3`) instead of piling up, except with an action. Closing a toast by
-  keyboard hands the focus on.
-- **MobileToaster:** errors have a close button, repeats show their count.
+  keyboard hands the focus on. A very long text scrolls in its toast, the close button stays in view.
+- **MobileToaster:** errors have a close button, repeats show their count, and an open sheet no longer
+  blocks a toast that was up before it.
 - **Upgrading:** `createToasts({ errorMs })` still limits how long errors stay; leave it out for the
   new rule. An app with its own `ToastStore` sets `Toast.count` itself. The unused token
   `--uwu-toast-error` is gone (`toast-error` in uwu-slint, `TOAST_ERROR` in uwu-gpui).

@@ -390,6 +390,24 @@ describe("MobileToaster", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
+  it("stays usable above a sheet that opens while an error is up", () => {
+    const store = createToasts();
+    store.show("Nicht gesendet", { tone: "error" });
+    const view = (open: boolean) => (
+      <MobileShell kind="phone-ios">
+        <p>Seite</p>
+        <MobileToaster store={store} />
+        <Sheet open={open} onClose={() => {}} title="Ordner">
+          <p>Inhalt</p>
+        </Sheet>
+      </MobileShell>
+    );
+    const { rerender } = render(view(false));
+    rerender(view(true));
+    expect(screen.getByText("Seite").closest("[inert]")).not.toBeNull();
+    expect(screen.getByText("Nicht gesendet").closest("[inert]")).toBeNull();
+  });
+
   it("is a glass toast with a detail line on iOS", () => {
     const store = createToasts();
     render(
