@@ -169,6 +169,22 @@ export function Typography() {
           </Panel>
         </div>
       </Sub>
+      <Sub title="Ziffern">
+        <div className="grid gap-3 sm:grid-cols-2">
+          {[
+            { nums: "proportional-nums", text: "Ohne: Die 1 ist schmal, die 8 breit. Jeder Takt verschiebt die Zahl." },
+            { nums: "tabular-nums", text: "Mit tabular-nums: Jede Ziffer ist gleich breit. Nichts springt." },
+          ].map(({ nums, text }) => (
+            <Panel key={nums} className="flex flex-col gap-2">
+              <p className={`text-large font-bold ${nums}`}>
+                <span className="block">11:11 Uhr</span>
+                <span className="block">08:48 Uhr</span>
+              </p>
+              <p className="text-meta text-muted">{text}</p>
+            </Panel>
+          ))}
+        </div>
+      </Sub>
       <Sub title="Mono">
         <Panel className="uwu-mono text-meta">
           SHA256:4f2a…9c1e · 192.0.2.17:7000 · v1.0.0-beta.1 · ssh nyu@example.com
@@ -180,7 +196,10 @@ export function Typography() {
             true,
             "Überall UwU Sans über --font-ui. Die Laufweite steht in --tracking-ui (-0,008em), nie in der Schrift selbst.",
           ],
-          [true, "Zahlen in Listen, Zählern und Zeiten mit tabular-nums."],
+          [
+            true,
+            "Zahlen, die sich ändern oder untereinander stehen (Timer, Preise, Zähler, Zeiten), mit tabular-nums. <time>, <output>, <table>, role=timer und CountUp bringen es mit.",
+          ],
           [
             true,
             "Gewichte: 400 Text, Zeilen und Zähler, 500 Menüs und Labels, 600 Titel und Buttons, 700 Dialogtitel und Gruppentitel, 800 nur die Wortmarke.",

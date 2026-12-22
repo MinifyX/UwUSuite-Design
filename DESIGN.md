@@ -771,7 +771,9 @@ Line heights: `--uwu-leading` 1.45 (body, set on `<body>`),
 | 800    | The wordmark only                                                       |
 
 Group titles are caption, bold, uppercase, `tracking-wide`, `text-muted`.
-Counts, dates and times use `tabular-nums`. Sidebar and list rows stay regular
+Counts, dates, times and every number that changes in place (timers, prices,
+percentages) use `tabular-nums`; `<time>`, `<output>`, `<table>`, `role="timer"`
+and `CountUp` have it built in. Sidebar and list rows stay regular
 and mark the selection with colour; UwU Sans is sturdy enough already.
 
 ## Layout
