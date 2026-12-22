@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.1
+
+The app icons are soft pink instead of magenta.
+
+- **App icons:** all eleven sticker icons in a soft pastel pink, with a neutral dark outline and shadow. The
+  UwUSSH prompt is green. The motifs are unchanged.
+
 ## 2.9.0
 
 Pointers to download, the look of system surfaces, and a styleguide with Nyu and the new app icons.

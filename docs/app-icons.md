@@ -2,8 +2,8 @@
 
 Since 2.7 the icons are stickers without Nyu, drawn by
 [`brand/app-icons-v2/generate.mjs`](../brand/app-icons-v2/README.md): one thing per app that shows
-what it does, pink with light from the top, a dark outline and a white die-cut edge. UwUSuite,
-UwUAuth and UwUSync still have the old icon with the vector Nyu.
+what it does, soft pastel pink (no magenta) with light from the top, a dark outline and a white
+die-cut edge. UwUSuite, UwUAuth and UwUSync still have the old icon with the vector Nyu.
 
 Every app has five files in its `brand/` folder:
 
@@ -18,7 +18,7 @@ Every app has five files in its `brand/` folder:
 ## The tile
 
 - **Tile:** 512 × 512, `rx="116"`, a very pale pink gradient, the same for every UwU app.
-- **Sticker:** centred, at 70 % of the canvas, drop shadow `#C2306F` at 25 % (`dy 10`, blur 10).
+- **Sticker:** centred, at 70 % of the canvas, drop shadow `#3A2B45` at 25 % (`dy 10`, blur 10).
   Highlights stay inside the outline.
 - **Corners:** one or two sparkles or a heart, arranged differently in every app (`PROPS`), so the
   icons stay apart at a glance. They are left out in the taskbar.

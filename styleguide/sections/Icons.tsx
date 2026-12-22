@@ -199,9 +199,9 @@ export function AppIcons() {
       title="App-Icons"
       lead={
         <>
-          Jedes Icon ist ein Sticker und zeigt, was die App tut: weicher Farbverlauf mit Licht von oben, dunkle Kontur,
-          weißer Stanzrand. Auf der blassen Kachel ist es das <strong>App-Icon</strong> für macOS-Dock, Stores, Website
-          und GitHub, ohne Kachel und Funkeln das <strong>Taskleisten</strong>-Icon für Windows, das Fenster und Linux.
+          Jedes Icon ist ein Sticker und zeigt, was die App tut: weiches Rosa mit Licht von oben, dunkle Kontur, weißer
+          Stanzrand. Auf der blassen Kachel ist es das <strong>App-Icon</strong> für macOS-Dock, Stores, Website und
+          GitHub, ohne Kachel und Funkeln das <strong>Taskleisten</strong>-Icon für Windows, das Fenster und Linux.
         </>
       }
     >
@@ -226,7 +226,7 @@ export function AppIcons() {
       </Sub>
       <Rules
         items={[
-          [true, "Kachel 512 × 512, rx 116, blasser Verlauf, Schatten #C2306F mit 25 %. Bei allen Apps dieselbe."],
+          [true, "Kachel 512 × 512, rx 116, blasser Verlauf, Schatten #3A2B45 mit 25 %. Bei allen Apps dieselbe."],
           [true, "Ein Ding pro App, das auch mit 24 px in der Taskleiste zu erkennen ist. Kein Gesicht, keine Nyu."],
           [true, "Ein oder zwei Funkel oder ein Herz in den Ecken, bei jeder App anders angeordnet."],
           [true, "Glanz und Schatten bleiben innerhalb der Kontur."],
