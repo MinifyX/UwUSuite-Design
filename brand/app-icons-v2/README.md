@@ -1,8 +1,8 @@
 # App icons v2
 
 New icons for every UwUSuite app, without Nyu. Each icon shows what its app does and stays readable in a 24 px
-taskbar. All icons share one style: a pink sticker with soft gradients and light from the top, a white "paper" part, a
-dark outline and a white die-cut edge with a soft shadow. On the pale pink tile one or two sparkles or a heart sit in
+taskbar. All icons share one style: a soft pastel pink sticker (no magenta) with light from the top, a white
+"paper" part, a dark outline and a white die-cut edge with a soft shadow. On the pale pink tile one or two sparkles or a heart sit in
 the corners, arranged differently for every app (`PROPS` in `generate.mjs`). The taskbar icon is the sticker alone,
 without sparkles. There are no faces.
 
