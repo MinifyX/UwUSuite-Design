@@ -646,6 +646,16 @@ per address) uses a tint and an ink per colour, which do change with the theme:
   `tile-from` #fff3f8 → `tile-to` #ffd3e5, `plum` #4b1d3f, `plum-soft`
   #7a5670.
 
+### System surfaces and rainbow touches
+
+Surfaces that belong to the system rather than to an app (desktop, taskbar, file
+manager, settings) are neutral grey and carry no brand pink: canvas `#f5f5f7`,
+surface `#ffffff`, ink `#1b1a1f`, accent `#5f5d66`. Six rainbow colours that run
+into each other (`#ff4d8d` `#ff9a3c` `#ffd93b` `#3ddc84` `#38b6ff` `#9b5cff`) may
+appear there as a small touch, never as a surface, behind text or as the only
+sign of a state. The whole set is in [system](docs/system.md). Apps keep their
+accent.
+
 ### High contrast
 
 `<html data-contrast="high">` (Darstellung → Kontrast, or
@@ -921,6 +931,13 @@ durations outside the tokens above:
 | Scrim fades                             | 300 ms                         | (same)       |
 
 Apps use the components and never copy these numbers.
+
+**Pointers.** The Nyu pointers are dark with a white rim of constant width, so they
+stand out on any background. Colour appears only where something is said: rainbow
+sand while waiting, a rainbow question mark, a red "not here" sign. Apps never set
+their own pointers; they use the system's CSS keywords (`pointer`, `text`,
+`not-allowed`), and people install the set themselves. Details in
+[cursors](docs/cursors.md).
 
 With `data-motion="reduced"` every animation and transition collapses to 1 ms
 and runs once, Nyu holds still, the flying Nyu is hidden and gestures finish

@@ -41,6 +41,7 @@
 | ------------------------------------ | --------------- |
 | Code                                 | MIT             |
 | UwU Sans                             | SIL OFL 1.1     |
+| Pointers (`cursors/`)                | MIT             |
 | Nyu, the app icons and the wordmarks | MinifyX's marks |
 
 That includes Nyu's pictures in `styleguide/public/nyu/`.

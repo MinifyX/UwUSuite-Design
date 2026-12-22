@@ -1,0 +1,16 @@
+Nyu-Zeiger für Windows 10 und 11
+
+Einrichten
+1. Den ganzen Ordner entpacken.
+2. Rechtsklick auf install.inf, dann "Installieren". Unter Windows 11 steht das
+   unter "Weitere Optionen anzeigen". Windows fragt nach Administratorrechten,
+   weil die Dateien nach C:\Windows\Cursors\Nyu kommen.
+3. Einstellungen > Bluetooth und Geräte > Maus > Weitere Mauseinstellungen >
+   Zeiger. Dort das Schema "Nyu" wählen und mit OK bestätigen.
+
+Entfernen
+Am selben Ort ein anderes Schema wählen, "Nyu" löschen und danach den Ordner
+C:\Windows\Cursors\Nyu löschen.
+
+In English: extract, right-click install.inf, "Install", then pick the scheme
+"Nyu" in the mouse settings under Pointers.

@@ -27,6 +27,8 @@ package stays the source of truth.
 | Waiting, skeletons, selection, forms, offline, tray, updates, print        | `src/lib/states.ts`, `print.css`         | [states](docs/states.md)                                   |
 | Accent colours, uwu-lint, uwu-codemod, token export                        | `bin/`, `dist/tokens/`                   | [color](docs/color.md), [lint](docs/lint.md)               |
 | Tone of voice, copy, i18n                                                  |                                          | [tone](docs/tone.md)                                       |
+| Pointers for Windows and macOS                                             | `cursors/`                               | [cursors](docs/cursors.md)                                 |
+| Neutral look for system surfaces, small colourful touches                  |                                          | [system](docs/system.md)                                   |
 | Names, wordmark, licence                                                   |                                          | [brand](docs/brand.md)                                     |
 | macOS: menu bar, shortcuts, closing and quitting, Dock and tray icons      | `src/tauri/`, `crates/uwu-macos`, `bin/` | [macos](docs/macos.md)                                     |
 | Native apps (GPUI): tokens, fonts, icons, components, gpui-component theme | `crates/uwu-gpui`                        | [native](docs/native.md)                                   |
@@ -62,6 +64,14 @@ import { nyuSvg } from "@uwusuite/design/nyu-svg"; // no React needed
   - Required: React 18.3 or 19, `lucide-react` 1.x.
   - Optional: Tailwind 4 for the components, `@tauri-apps/api` 2 for
     `/tauri`.
+
+## Pointers
+
+The Nyu pointers are attached to every [release](https://github.com/MinifyX/UwUSuite-Design/releases/latest):
+[Windows](https://github.com/MinifyX/UwUSuite-Design/releases/latest/download/nyu-cursors-windows.zip) ·
+[macOS](https://github.com/MinifyX/UwUSuite-Design/releases/latest/download/nyu-cursors-macos.zip) (needs
+[Mousecape](https://github.com/alexzielenski/Mousecape)). How to install them: `LIESMICH.txt` in the zip and
+[docs/cursors.md](docs/cursors.md).
 
 ## Develop
 
