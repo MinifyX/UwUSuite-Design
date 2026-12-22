@@ -1,24 +1,25 @@
 import { NYU_APP_POSES, NYU_POSES, NYU_SCENES, Nyu, NyuScene, type NyuSceneName } from "../../src";
 import { Code, Panel, Rules, Section, Sub } from "./ui";
 
-// The painted poses are private (@minifyx/nyu) and never part of this public styleguide: every
-// pose shows as a labelled outline here. Apps register the real images with setNyuPoses().
+/** Planned for UwUFiles, not painted yet (docs/nyu.md). */
+const NOT_PAINTED = "ordner";
+
 export function NyuSection() {
   return (
     <Section
       id="nyu"
       title="Nyu"
-      lead="Nyu ist das Maskottchen: ein Chibi-Katzenmädchen mit rosa Haaren, lila Schleife und braunem Hoodie, gemalt, mit weißem Stickerrand. Die Bilder liegen im privaten Paket @minifyx/nyu, dieses Paket kennt nur ihre Namen und zeichnet, was die App anmeldet. Hier im öffentlichen Styleguide steht deshalb an jeder Stelle ein Platzhalter."
+      lead="Nyu ist das Maskottchen: ein Chibi-Katzenmädchen mit rosa Haaren, lila Schleife und braunem Hoodie, gemalt, mit weißem Stickerrand. Das Paket kennt nur die Namen der Posen; Apps melden die Bilder einmal beim Start an."
     >
       <Code>{`import { setNyuPoses, NyuScene } from "@uwusuite/design";
-import { UWU_POSEN } from "@minifyx/nyu/uwu"; // privat, mit Token
+import { UWU_POSEN } from "@minifyx/nyu/uwu"; // eigenes Paket, mit Token
 
 setNyuPoses(UWU_POSEN, { app: "brief" }); // einmal beim Start
 
 <EmptyState art={<NyuScene name="inbox" />} title="Posteingang leer" />`}</Code>
       <Sub title="Posen">
         <Panel className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-4">
-          {NYU_POSES.map((pose) => (
+          {NYU_POSES.filter((pose) => pose !== NOT_PAINTED).map((pose) => (
             <figure key={pose} className="flex flex-col items-center gap-1 text-center">
               <Nyu pose={pose} size={96} />
               <figcaption className="text-caption text-muted">{pose}</figcaption>
@@ -70,7 +71,7 @@ setNyuPoses(UWU_POSEN, { app: "brief" }); // einmal beim Start
           ],
           [
             false,
-            "Die Bilder nie in ein öffentliches Repo, einen öffentlichen Tarball oder auf eine öffentliche Seite legen, außer Lorin gibt sie frei.",
+            "Die Bilder gehören MinifyX. Sie sind hier zu sehen, stehen aber nicht unter der MIT-Lizenz und gehören nicht in andere Produkte.",
           ],
         ]}
       />

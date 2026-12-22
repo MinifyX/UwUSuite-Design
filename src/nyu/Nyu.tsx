@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 /**
- * Nyu, the chibi catgirl (2.0, docs/nyu.md). The painted poses are private and live in
+ * Nyu, the chibi catgirl (2.0, docs/nyu.md). The painted poses live in the private
  * `@minifyx/nyu`; this package only knows their names and draws whatever the app registers:
  *
  *   import { UWU_POSEN } from "@minifyx/nyu/uwu";
@@ -11,7 +11,7 @@ import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } fr
  * or, where the build can't reach the private package (a public server image), at run time from
  * a folder the private build fills: `loadNyuPoses("/nyu/", { app: "brief" })`.
  *
- * Never put the images themselves into this (public) package.
+ * The images are not part of this package; the styleguide has its own copies (docs/nyu.md).
  */
 
 /** Every pose in the Nyu repo's assets/: thirteen moods, eleven with an app's prop and seven for events. */

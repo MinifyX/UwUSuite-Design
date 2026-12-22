@@ -1,38 +1,33 @@
 # App icons
 
+Since 2.7 the icons are stickers without Nyu, drawn by
+[`brand/app-icons-v2/generate.mjs`](../brand/app-icons-v2/README.md): one thing per app that shows
+what it does, pink with light from the top, a dark outline and a white die-cut edge. UwUSuite,
+UwUAuth and UwUSync still have the old icon with the vector Nyu.
+
 Every app has five files in its `brand/` folder:
 
 | File                           | What                                                                       | Used for                                                                                                     |
 | ------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `<app>-app-icon.svg`           | Nyu, slightly tilted, on the pastel tile, with props                       | macOS Dock (`icon.icns`, set into Apple's grid), Windows Store tiles, Android, iOS, website, GitHub, favicon |
-| `<app>-taskbar-icon.svg`       | Nyu alone, upright, no tile, white die-cut edge                            | Windows taskbar, window icon, Linux menus (`icon.ico`, `icon.png`, `32…256` PNGs)                            |
+| `<app>-app-icon.svg`           | The sticker on the pastel tile, with sparkles or heart                     | macOS Dock (`icon.icns`, set into Apple's grid), Windows Store tiles, Android, iOS, website, GitHub, favicon |
+| `<app>-taskbar-icon.svg`       | The sticker alone, no tile, white die-cut edge                             | Windows taskbar, window icon, Linux menus (`icon.ico`, `icon.png`, `32…256` PNGs)                            |
 | `<app>-taskbar-icon-small.svg` | Simplified cut: thicker outlines, no blush, no inner ears, no face details | The 16 and 24 px ICO frames, the tray (`tray.png`)                                                           |
-| `<app>-symbol.svg`             | Nyu alone with edge, for the app's UI and docs                             | About pages, README                                                                                          |
+| `<app>-symbol.svg`             | The sticker alone, for the app's UI and docs                               | About pages, README                                                                                          |
 | `<app>-symbol-mono.svg`        | Outlines only in `currentColor`, stroke about 9 on the 256 grid            | Monochrome places: notifications, print, embossing, the macOS menu bar (`tray-template.png`)                 |
 
 ## The tile
 
-Start from [`brand/app-icon-template.svg`](../brand/app-icon-template.svg).
+- **Tile:** 512 × 512, `rx="116"`, a very pale pink gradient, the same for every UwU app.
+- **Sticker:** centred, at 70 % of the canvas, drop shadow `#C2306F` at 25 % (`dy 10`, blur 10).
+  Highlights stay inside the outline.
+- **Corners:** one or two sparkles or a heart, arranged differently in every app (`PROPS`), so the
+  icons stay apart at a glance. They are left out in the taskbar.
 
-- **Tile:** 512 × 512, `rx="116"`. Vertical gradient `#FFF3F8` → `#FFD3E5`,
-  the same for every UwU app.
-- **Nyu:**
-  - The app's shell from the catalogue, with the white die-cut edge.
-  - Tilted -6° to -8°.
-  - Centred a little below the middle, about 330 px wide (the guide circle).
-  - Drop shadow `#C2306F` at 25 %: `dy 10`, blur 10.
-- **Props:** two or three, from Nyu's palette: sparkles `#FFD66E`, a heart
-  `#FF6FA6`, the app's thing (a phone, a key, a letter). Arrange them
-  differently in every app so the icons stay apart at a glance:
+Never put the sticker on a saturated pink tile, which reads as a telecom app. Never use
+another tile colour, a photo, a face or text on the tile.
 
-| App       | Props                                                               |
-| --------- | ------------------------------------------------------------------- |
-| UwUMail   | Two sparkles top right and left, a heart                            |
-| UwUMirror | A big star top right, a small one left, a heart bottom right        |
-| UwUSuite  | A star top right, a small one left, a heart bottom right on the box |
-
-Never put Nyu on a saturated pink tile, which reads as a telecom app. Never use
-another tile colour, a photo, or text on the tile.
+The simplified small cut and the mono symbol don't exist for the new icons yet. Until then
+the apps keep their own for the tray and the menu bar.
 
 ## Generating the platform files
 
