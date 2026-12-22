@@ -740,7 +740,7 @@ mod tests {
         for pose in NyuPose::ALL {
             assert_eq!(NyuPose::from_name(pose.name()), Some(*pose));
         }
-        assert_eq!(NyuPose::ALL.len(), 23);
+        assert_eq!(NyuPose::ALL.len(), 24);
     }
 
     #[test]
