@@ -6,10 +6,13 @@ edge, so she looks the same on light and dark ground.
 
 ## Where the pictures live
 
-The painted poses are **private**. They live only in the private repo `MinifyX/Nyu`
-(`@minifyx/nyu`, installed from Git with a token) and never go into this public package, its
-tarball, the public styleguide or any public page. This package knows only their names and
-draws whatever the app registers once at start:
+The painted poses are made in the private repo `MinifyX/Nyu` (`@minifyx/nyu`, installed from Git
+with a token). Copies of the finished poses are public in `styleguide/public/nyu/`, for the
+styleguide (Lorin approved this on 2026-12-22). They are MinifyX's marks and **not** under the MIT
+licence ([brand.md](brand.md)). The rig and the sources stay in the private repo.
+
+This package's tarball doesn't contain them. It knows only their names and draws whatever the app
+registers once at start:
 
 ```tsx
 import { setNyuPoses } from "@uwusuite/design";
@@ -27,11 +30,8 @@ at all, no outlines and no broken images:
 loadNyuPoses("/nyu/", { app: "brief" }); // before the first render, no await needed
 ```
 
-Never commit the pictures to such a repo; they come in only at image build time.
-
-Without registration every `<Nyu>` is a labelled dashed outline (`missing: "none"` in
-`setNyuPoses` turns that off): that is what the public
-styleguide shows, and how a missing `setNyuPoses()` is easy to spot. The rig (WebGL, tracking,
+Without registration every `<Nyu>` is a labelled dashed outline, so a missing `setNyuPoses()` is
+easy to spot (`missing: "none"` in `setNyuPoses` turns that off). The rig (WebGL, tracking,
 Live2D) stays in the Nyu repo and never comes into the apps.
 
 Release builds get the poses with the composite action `nyu-assets` and a secret `NYU_TOKEN`
@@ -110,7 +110,7 @@ into the bin: trashed, deleted), `freund` (letter with hearts: mail from a conta
 - Nyu appears by name only in the playful tone („Hi! Ich bin Nyu“).
 - A server admin may turn the mascot off (UwUMail branding): then no Nyu and no kaomoji.
 - New poses are made in the Nyu repo (`assets-src/`, `scripts/build.py`, `tools/uwu-posen.py`)
-  and need Lorin's approval.
+  and need Lorin's approval. Then copy them to `styleguide/public/nyu/`, with `uwu.json`.
 
 ## The old vector Nyu
 

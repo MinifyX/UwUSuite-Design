@@ -1115,8 +1115,8 @@ German by default, `labels="en"` for English.
 ## Nyu
 
 Nyu is a chibi catgirl (pink hair, lilac bow, brown hoodie with a heart, pink tail), painted, with
-a white sticker edge that keeps her the same on light and dark ground. The poses are private
-(`@minifyx/nyu`); this package ships only the parts and draws what the app registers with
+a white sticker edge that keeps her the same on light and dark ground. The poses come from
+`@minifyx/nyu`; this package ships only the parts and draws what the app registers with
 `setNyuPoses()`, otherwise a labelled outline ([nyu.md](docs/nyu.md)).
 
 ```tsx
