@@ -89,8 +89,9 @@ describe("Nyu poses", () => {
     expect(render(<NyuBusy label="Verbinde …" />).container.textContent).toBe("Verbinde …");
   });
 
-  it("knows UwUFiles' folder pose and the SSH onboarding scenes", () => {
+  it("knows UwUFiles' folder pose, UwUPulse's heart and the SSH onboarding scenes", () => {
     expect(NYU_APP_POSES.UwUFiles).toBe("ordner");
+    expect(NYU_APP_POSES.UwUPulse).toBe("herz");
     expect([scenePose("design"), scenePose("assist")]).toEqual(["glitzer", "zeigt"]);
   });
 

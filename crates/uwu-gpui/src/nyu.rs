@@ -50,7 +50,7 @@ poses! {
     Muede = "muede", Schlaeft = "schlaeft", Traurig = "traurig", Erschrocken = "erschrocken",
     Box = "box", Brief = "brief", Spiegel = "spiegel", Notiz = "notiz", Schloss = "schloss",
     Terminal = "terminal", Monitor = "monitor", Ausweis = "ausweis", Lampe = "lampe",
-    Ordner = "ordner",
+    Ordner = "ordner", Herz = "herz",
 }
 
 /// What a scene shows: a pose, the app's prop pose, or no Nyu at all (a real error).
@@ -740,7 +740,7 @@ mod tests {
         for pose in NyuPose::ALL {
             assert_eq!(NyuPose::from_name(pose.name()), Some(*pose));
         }
-        assert_eq!(NyuPose::ALL.len(), 23);
+        assert_eq!(NyuPose::ALL.len(), 24);
     }
 
     #[test]
