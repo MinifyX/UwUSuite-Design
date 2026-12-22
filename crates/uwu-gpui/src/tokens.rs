@@ -527,6 +527,5 @@ pub mod motion {
     pub const DELAY_SPINNER: u64 = 400;
     pub const SPINNER_MIN: u64 = 500;
     pub const TOAST_INFO: u64 = 5000;
-    pub const TOAST_ERROR: u64 = 9000;
     pub const TOAST_ACTION: u64 = 10000;
 }

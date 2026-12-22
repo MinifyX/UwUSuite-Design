@@ -1682,6 +1682,28 @@
     font-weight: 700;
   }
 
+  /* Errors stay until they are closed. 44 px to tap; the margin keeps the toast's height. */
+  .uwu-mtoast .uwu-toast-close,
+  .uwu-snackbar .uwu-toast-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -4px;
+    padding: 0;
+    color: inherit;
+  }
+
+  .uwu-mtoast .uwu-toast-close {
+    margin-right: -14px;
+  }
+
+  .uwu-toast-close svg {
+    width: 18px;
+    height: 18px;
+  }
+
   /* ── FAB and the Material 3 search bar ──────────────────────────────────────────────────────── */
 
   .uwu-fab {

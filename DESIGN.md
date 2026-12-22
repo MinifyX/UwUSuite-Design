@@ -1083,8 +1083,14 @@ and the tooltip.
   app's own groups, e.g. a "Befehl aus Worten" row built from the query.
 - **`Toaster`** (`createToasts()`): bottom centre (top on phones), at most
   440 px wide, inverted `toast` colours, `rounded-2xl`, `shadow-float`,
-  `animate-slide-up`. 5 s for info, 9 s for errors, at most 4, one optional
-  action in `toast-accent`.
+  `animate-slide-up`, one optional action in `toast-accent`.
+  - 5 s for info, 10 s with an action, longer for a long text (1.5 s plus 65 ms
+    per character). Errors stay until they are closed.
+  - At most 5; the oldest goes first, errors last. They lie on top of each
+    other, the newest in front. Hover, tap or focus fans them out and holds
+    them all.
+  - The same toast again counts up (`×3`) and starts its time over. Toasts with
+    an action never merge, each one undoes something else.
 - **`Tooltip`**: for inline text such as names and addresses; `ink` with
   `canvas` text, `text-caption` 500, `rounded-lg`, `shadow-float`. Buttons use
   their `title` instead.

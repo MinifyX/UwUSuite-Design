@@ -627,23 +627,103 @@ describe("toasts", () => {
     store.dismiss(1);
   });
 
-  it("keeps four at most and lets them go after their time", () => {
+  it("keeps five at most, lets them go after their time and errors stay", () => {
     vi.useFakeTimers();
     const store = createToasts();
     render(<Toaster store={store} />);
     act(() => {
-      for (let i = 1; i <= 5; i++) store.show(`Toast ${i}`);
+      for (let i = 1; i <= 6; i++) store.show(`Toast ${i}`);
     });
     expect(screen.queryByText("Toast 1")).toBeNull();
-    expect(screen.getAllByRole("status")).toHaveLength(4);
+    expect(screen.getAllByRole("status")).toHaveLength(5);
     act(() => {
       store.show("Kaputt", { tone: "error" });
       vi.advanceTimersByTime(5000);
     });
     expect(screen.queryAllByRole("status")).toHaveLength(0);
     expect(screen.getByRole("alert").textContent).toContain("Kaputt");
-    act(() => vi.advanceTimersByTime(4000));
+    act(() => vi.advanceTimersByTime(3_600_000));
+    fireEvent.click(screen.getByRole("button", { name: "Schließen" }));
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("gives a long text longer", () => {
+    vi.useFakeTimers();
+    const store = createToasts();
+    store.show("x".repeat(100));
+    vi.advanceTimersByTime(7999);
+    expect(store.get()).toHaveLength(1);
+    vi.advanceTimersByTime(1);
+    expect(store.get()).toHaveLength(0);
+  });
+
+  it("counts the same toast instead of repeating it, but never one with an action", () => {
+    vi.useFakeTimers();
+    const store = createToasts();
+    render(<Toaster store={store} />);
+    act(() => {
+      store.show("Kopiert");
+      store.show("Gesendet");
+      vi.advanceTimersByTime(4000);
+      store.show("Kopiert");
+      store.show("Kopiert");
+    });
+    expect(screen.getAllByRole("status").map((toast) => toast.textContent)).toEqual(["Gesendet", "Kopiert×3"]);
+    // The repeat starts the time again.
+    act(() => vi.advanceTimersByTime(4000));
+    expect(screen.getByRole("status").textContent).toBe("Kopiert×3");
+    const action = { label: "Rückgängig", run: () => {} };
+    act(() => {
+      store.show("Gelöscht", { action });
+      store.show("Gelöscht", { action });
+    });
+    expect(screen.getAllByText("Gelöscht")).toHaveLength(2);
+  });
+
+  it("fans the stack out and holds all of it, also one that comes in meanwhile", () => {
+    vi.useFakeTimers();
+    const store = createToasts();
+    const { container } = render(<Toaster store={store} />);
+    const stack = container.querySelector("[data-uwu-toaster]")!;
+    act(() => {
+      store.show("Eins");
+      store.show("Zwei");
+    });
+    expect(stack.hasAttribute("data-open")).toBe(false);
+    fireEvent.pointerEnter(screen.getAllByRole("status")[1]!);
+    expect(stack.hasAttribute("data-open")).toBe(true);
+    act(() => void store.show("Drei"));
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(store.get()).toHaveLength(3);
+    // The toast under the pointer went away: no pointerleave, just the next move elsewhere.
+    fireEvent.pointerOver(document.body);
+    expect(stack.hasAttribute("data-open")).toBe(false);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(store.get()).toHaveLength(0);
+  });
+
+  it("hands keyboard focus on when a toast is closed, and back after the last", () => {
+    const store = createToasts();
+    render(
+      <>
+        <button type="button">Davor</button>
+        <Toaster store={store} />
+      </>,
+    );
+    act(() => {
+      store.show("Eins", { tone: "error" });
+      store.show("Zwei", { tone: "error" });
+    });
+    const before = screen.getByRole("button", { name: "Davor" });
+    // The keys tell :focus-visible that the keyboard is in use.
+    fireEvent.keyDown(document.body, { key: "Tab" });
+    act(() => before.focus());
+    const [one, two] = screen.getAllByRole("button", { name: "Schließen" });
+    act(() => one!.focus());
+    fireEvent.click(one!);
+    expect(document.activeElement).toBe(two);
+    fireEvent.click(two!);
+    expect(document.activeElement).toBe(before);
   });
 
   it("holds a toast while the pointer is on it", () => {
