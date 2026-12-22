@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.7.1
+
+Numbers that change no longer jump: every digit has the same width.
+
+- **base.css:** `<time>`, `<output>`, `<table>` and `role="timer"` use tabular figures.
+- **CountUp:** tabular figures built in, not only inside a `StatTile`.
+- **Docs:** when to use `tabular-nums` (docs/typography.md → Digits), with a comparison in the styleguide.
+
 ## 2.7.0
 
 Toasts that can be read, and the app icons as stickers.

@@ -171,6 +171,20 @@ selection with colour only; UwU Sans is a sturdy face already, so a 500 or 600
 row reads bolder than the system's. Group titles are caption, bold, uppercase,
 `tracking-wide`, `text-muted`. Counts, dates and times use `tabular-nums`.
 
+### Digits
+
+In UwU Sans a 1 is narrower than an 8, so a number that changes would shift itself and the text next
+to it. Every number that changes in place (timer, countdown, price, counter, percentage) or stands in
+a column has digits of equal width:
+
+- `<time>`, `<output>`, `<table>` and `role="timer"` have it from `base.css`; `CountUp`, `StatTile`,
+  `Badge`, `UploadButton` and the rows' values bring their own.
+- Anywhere else, such as a countdown in a button, add Tailwind's `tabular-nums`
+  (`font-variant-numeric: tabular-nums`).
+- Numbers in running text stay proportional; a wide 1 leaves holes there.
+- It keeps the digits still, not their number: pad where the length changes (`09:59`, not `9:59`).
+- DM Sans (picker) has no tabular figures, so numbers still move in it.
+
 ## Rules
 
 - Nyu and the heart are characters, not ligatures: write U+E000 or U+2665

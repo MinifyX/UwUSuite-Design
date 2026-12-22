@@ -28,6 +28,7 @@ describe("motion", () => {
     root.lang = "de";
     const { container } = render(<CountUp value={12480} />);
     expect(screen.getByText("12.480").className).toBe("sr-only");
+    expect(container.firstElementChild?.className).toBe("tabular-nums");
     await waitFor(() => expect(container.querySelector("[aria-hidden]")?.textContent).toBe("12.480"), {
       timeout: 3000,
     });

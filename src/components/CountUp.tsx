@@ -1,3 +1,4 @@
+import { clsx } from "clsx";
 import { useEffect, useRef, useState } from "react";
 import { motionAllowed, tokenMs } from "../lib/motion.js";
 
@@ -13,7 +14,7 @@ const defaultFormat = (n: number) =>
 
 /**
  * A number that counts up to its value when it appears, and from the old to the new value when it
- * changes. Screen readers only get the final value. Under reduced motion it just shows the value.
+ * changes. Its digits all have the same width, so nothing jumps while it counts. Screen readers only get the final value. Under reduced motion it just shows the value.
  */
 export function CountUp({ value, format = defaultFormat, className }: CountUpProps) {
   const target = Number.isFinite(value) ? value : 0;
@@ -42,7 +43,7 @@ export function CountUp({ value, format = defaultFormat, className }: CountUpPro
   }, [target]);
 
   return (
-    <span className={className}>
+    <span className={clsx("tabular-nums", className)}>
       {/* Whole numbers count in whole steps. */}
       <span aria-hidden="true">{format(Number.isInteger(target) ? Math.round(shown) : shown)}</span>
       <span className="sr-only">{format(target)}</span>
