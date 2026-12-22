@@ -5,26 +5,26 @@ comes from. It is never the point, and it can always be turned off.
 
 ## Tokens
 
-| Token                                   | Value                               | Use                                              |
-| --------------------------------------- | ----------------------------------- | ------------------------------------------------ |
-| `--uwu-duration-fast`                   | 150 ms                              | Colour changes, hover, buttons (`duration-150`)  |
-| `--uwu-duration-base`                   | 200 ms                              | Switches, avatars fading in                      |
-| `--uwu-duration-enter`                  | 220 ms                              | Things coming in (toast, drawer)                 |
-| `--uwu-duration-count`                  | 600ms                               | Numbers counting up, bars filling                |
-| `--uwu-duration-reveal`                 | 480ms                               | The circle reveal                                |
-| `--uwu-stagger-step`                    | 40ms                                | Delay between staggered cards (max. 8 steps)     |
-| `--uwu-duration-leave`                  | 160ms                               | Things going away (`leave()`)                    |
-| `--uwu-duration-theme`                  | 240ms                               | Cross-fade on a theme or accent change           |
-| `--uwu-duration-highlight`              | 1600ms                              | A new row's tint fading out (`data-uwu-new`)     |
-| `--uwu-delay-tooltip`                   | 500ms                               | Hover before a tooltip; focus shows at once      |
-| `--uwu-delay-submenu`                   | 200ms                               | Hover before a submenu opens                     |
-| `--uwu-delay-preview`                   | 700ms                               | Hover before a link or file preview              |
-| `--uwu-delay-spinner`                   | 400ms                               | No spinner or skeleton for faster answers        |
-| `--uwu-spinner-min`                     | 500ms                               | A spinner that appeared stays at least this long |
-| `--uwu-toast-info`, `-error`, `-action` | 5 s, 9 s, 10 s                      | Toast lifetimes; held while hovered or focused   |
-| `--uwu-ease-out`                        | `cubic-bezier(0.2, 0.9, 0.3, 1)`    | Default                                          |
-| `--uwu-ease-pop`                        | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`  | Popups with a little overshoot                   |
-| `--uwu-ease-spring`                     | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Website, installer, Nyu                          |
+| Token                         | Value                               | Use                                              |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------ |
+| `--uwu-duration-fast`         | 150 ms                              | Colour changes, hover, buttons (`duration-150`)  |
+| `--uwu-duration-base`         | 200 ms                              | Switches, avatars fading in                      |
+| `--uwu-duration-enter`        | 220 ms                              | Things coming in (toast, drawer)                 |
+| `--uwu-duration-count`        | 600ms                               | Numbers counting up, bars filling                |
+| `--uwu-duration-reveal`       | 480ms                               | The circle reveal                                |
+| `--uwu-stagger-step`          | 40ms                                | Delay between staggered cards (max. 8 steps)     |
+| `--uwu-duration-leave`        | 160ms                               | Things going away (`leave()`)                    |
+| `--uwu-duration-theme`        | 240ms                               | Cross-fade on a theme or accent change           |
+| `--uwu-duration-highlight`    | 1600ms                              | A new row's tint fading out (`data-uwu-new`)     |
+| `--uwu-delay-tooltip`         | 500ms                               | Hover before a tooltip; focus shows at once      |
+| `--uwu-delay-submenu`         | 200ms                               | Hover before a submenu opens                     |
+| `--uwu-delay-preview`         | 700ms                               | Hover before a link or file preview              |
+| `--uwu-delay-spinner`         | 400ms                               | No spinner or skeleton for faster answers        |
+| `--uwu-spinner-min`           | 500ms                               | A spinner that appeared stays at least this long |
+| `--uwu-toast-info`, `-action` | 5 s, 10 s                           | Toast lifetimes; held while hovered or focused   |
+| `--uwu-ease-out`              | `cubic-bezier(0.2, 0.9, 0.3, 1)`    | Default                                          |
+| `--uwu-ease-pop`              | `cubic-bezier(0.2, 0.9, 0.3, 1.3)`  | Popups with a little overshoot                   |
+| `--uwu-ease-spring`           | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Website, installer, Nyu                          |
 
 ## Animations (Tailwind)
 

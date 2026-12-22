@@ -420,6 +420,20 @@ export function Components() {
           >
             Fehler-Toast
           </Button>
+          <Button
+            onClick={() =>
+              [
+                "Entwurf gespeichert",
+                "Kontakt angelegt",
+                "Termin verschoben",
+                "Filter aktiv",
+                "Ordner geleert",
+              ].forEach((text) => toasts.show(text, { tone: "success" }))
+            }
+          >
+            Fünf Toasts
+          </Button>
+          <Button onClick={() => toasts.show("Link kopiert", { tone: "success" })}>Gleicher Toast</Button>
           <span className="text-meta">
             Absender:{" "}
             <Tooltip content="nyu@example.com">

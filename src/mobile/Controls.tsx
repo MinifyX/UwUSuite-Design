@@ -1,7 +1,7 @@
 import { clsx } from "clsx";
-import { CircleAlert, Check, Info, Minus, Plus, type LucideIcon } from "lucide-react";
+import { CircleAlert, Check, Info, Minus, Plus, X, type LucideIcon } from "lucide-react";
 import { useSyncExternalStore, type ButtonHTMLAttributes, type ReactNode } from "react";
-import type { ToastStore } from "../components/Toaster.js";
+import { ToastCount, type ToastStore } from "../components/Toaster.js";
 import { useLabels } from "../lib/labels.js";
 import type { MobilePlatform } from "./device.js";
 import { stepValue } from "./gestures.js";
@@ -110,11 +110,13 @@ export interface MobileToasterProps {
 /**
  * The same toast store as <Toaster>, drawn the mobile way: iOS/iPad a glass toast that drops in at
  * the top (title, detail line, round tone icon); Android a Material 3 snackbar above the
- * navigation bar with its action ("Rückgängig"). Shows the newest toast only.
+ * navigation bar with its action ("Rückgängig"). Shows the newest toast only; errors stay, so they
+ * get a close button.
  */
 export function MobileToaster({ store, platform: explicit }: MobileToasterProps) {
   const platform = useMobilePlatform(explicit);
   const toasts = useSyncExternalStore(store.subscribe, store.get, store.get);
+  const labels = useLabels();
   const item = toasts[toasts.length - 1];
   if (!item) return null;
   const role = item.tone === "error" ? "alert" : "status";
@@ -122,16 +124,23 @@ export function MobileToaster({ store, platform: explicit }: MobileToasterProps)
     store.dismiss(item.id);
     item.action?.run();
   };
+  const close = item.tone === "error" && (
+    <button type="button" className="uwu-toast-close" aria-label={labels.close} onClick={() => store.dismiss(item.id)}>
+      <X aria-hidden />
+    </button>
+  );
   if (platform === "android")
     return (
       <ShellPortal>
         <div key={item.id} role={role} className="uwu-snackbar">
           <span className="uwu-snackbar-text">{item.message}</span>
+          <ToastCount count={item.count} />
           {item.action && (
             <button type="button" onClick={run}>
               {item.action.label}
             </button>
           )}
+          {close}
         </div>
       </ShellPortal>
     );
@@ -146,11 +155,13 @@ export function MobileToaster({ store, platform: explicit }: MobileToasterProps)
           <b>{item.message}</b>
           {item.detail && <span>{item.detail as ReactNode}</span>}
         </span>
+        <ToastCount count={item.count} />
         {item.action && (
           <button type="button" className="uwu-mtoast-action" onClick={run}>
             {item.action.label}
           </button>
         )}
+        {close}
       </div>
     </ShellPortal>
   );

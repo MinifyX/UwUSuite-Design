@@ -374,6 +374,40 @@ describe("MobileToaster", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
+  it.each(["phone-android", "phone-ios"] as const)("has a close button on an error (%s)", (kind) => {
+    const store = createToasts();
+    render(
+      <MobileShell kind={kind}>
+        <MobileToaster store={store} />
+      </MobileShell>,
+    );
+    act(() => {
+      store.show("Nicht gesendet", { tone: "error" });
+      store.show("Nicht gesendet", { tone: "error" });
+    });
+    expect(screen.getByRole("alert").textContent).toContain("×2");
+    fireEvent.click(screen.getByRole("button", { name: "Schließen" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("stays usable above a sheet that opens while an error is up", () => {
+    const store = createToasts();
+    store.show("Nicht gesendet", { tone: "error" });
+    const view = (open: boolean) => (
+      <MobileShell kind="phone-ios">
+        <p>Seite</p>
+        <MobileToaster store={store} />
+        <Sheet open={open} onClose={() => {}} title="Ordner">
+          <p>Inhalt</p>
+        </Sheet>
+      </MobileShell>
+    );
+    const { rerender } = render(view(false));
+    rerender(view(true));
+    expect(screen.getByText("Seite").closest("[inert]")).not.toBeNull();
+    expect(screen.getByText("Nicht gesendet").closest("[inert]")).toBeNull();
+  });
+
   it("is a glass toast with a detail line on iOS", () => {
     const store = createToasts();
     render(
