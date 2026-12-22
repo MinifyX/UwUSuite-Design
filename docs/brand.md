@@ -44,5 +44,7 @@
 | Pointers (`cursors/`)                | MIT             |
 | Nyu, the app icons and the wordmarks | MinifyX's marks |
 
+That includes Nyu's pictures in `styleguide/public/nyu/`.
+
 Use the marks for UwU apps and for talking about them. Don't use them for
 other products.

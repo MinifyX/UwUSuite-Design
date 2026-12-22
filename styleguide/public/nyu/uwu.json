@@ -1,0 +1,122 @@
+{
+  "froh": {
+    "width": 256,
+    "height": 214
+  },
+  "jubelt": {
+    "width": 196,
+    "height": 256
+  },
+  "glitzer": {
+    "width": 256,
+    "height": 199
+  },
+  "zwinkert": {
+    "width": 256,
+    "height": 218
+  },
+  "winkt": {
+    "width": 163,
+    "height": 256
+  },
+  "zeigt": {
+    "width": 161,
+    "height": 256
+  },
+  "guckt": {
+    "width": 256,
+    "height": 183
+  },
+  "lupe": {
+    "width": 197,
+    "height": 256
+  },
+  "wartet": {
+    "width": 192,
+    "height": 256
+  },
+  "muede": {
+    "width": 256,
+    "height": 218
+  },
+  "schlaeft": {
+    "width": 256,
+    "height": 163
+  },
+  "traurig": {
+    "width": 170,
+    "height": 256
+  },
+  "erschrocken": {
+    "width": 256,
+    "height": 208
+  },
+  "box": {
+    "width": 256,
+    "height": 248
+  },
+  "brief": {
+    "width": 186,
+    "height": 256
+  },
+  "spiegel": {
+    "width": 189,
+    "height": 256
+  },
+  "notiz": {
+    "width": 185,
+    "height": 256
+  },
+  "schloss": {
+    "width": 183,
+    "height": 256
+  },
+  "terminal": {
+    "width": 207,
+    "height": 256
+  },
+  "monitor": {
+    "width": 244,
+    "height": 256
+  },
+  "ausweis": {
+    "width": 175,
+    "height": 256
+  },
+  "lampe": {
+    "width": 199,
+    "height": 256
+  },
+  "herz": {
+    "width": 204,
+    "height": 256
+  },
+  "weihnacht": {
+    "width": 168,
+    "height": 256
+  },
+  "party": {
+    "width": 184,
+    "height": 256
+  },
+  "nacht": {
+    "width": 198,
+    "height": 256
+  },
+  "verschickt": {
+    "width": 256,
+    "height": 252
+  },
+  "papierkorb": {
+    "width": 213,
+    "height": 256
+  },
+  "freund": {
+    "width": 193,
+    "height": 256
+  },
+  "kamera": {
+    "width": 166,
+    "height": 256
+  }
+}

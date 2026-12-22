@@ -182,13 +182,12 @@ const APPS = {
     <path d="M308 312 L338 274 L366 314Z" fill="#B01E5A" stroke="#B01E5A" stroke-width="10" stroke-linejoin="round"/>`,
 
   uwukeygen: `<g transform="translate(256 256) scale(1.12) rotate(-38) translate(-256 -256)">
-      <path fill-rule="evenodd" fill="url(#front)" d="M40 256 a112 112 0 1 0 224 0 a112 112 0 1 0 -224 0Z M108 256 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0Z"/>
-      <path d="M262 232 H448 a24 24 0 0 1 24 24 a24 24 0 0 1 -24 24 H262Z" fill="url(#front)"/>
       <rect x="360" y="262" width="34" height="62" rx="10" fill="url(#back)"/>
       <rect x="414" y="262" width="34" height="84" rx="10" fill="url(#back)"/>
-      <path d="M262 232 H448 a24 24 0 0 1 24 24 a24 24 0 0 1 -24 24 H262Z" fill="url(#front)"/>
-      <path d="M72 232 a88 88 0 0 1 120 -82" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
-      <path d="M280 240 H440" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
+      <path d="M232 232 H448 a24 24 0 0 1 24 24 a24 24 0 0 1 -24 24 H232Z" fill="url(#front)"/>
+      <path fill-rule="evenodd" fill="url(#front)" d="M40 256 a112 112 0 1 0 224 0 a112 112 0 1 0 -224 0Z M108 256 a44 44 0 1 0 88 0 a44 44 0 1 0 -88 0Z"/>
+      <path d="M71 234 A84 84 0 0 1 167 173" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+      <path d="M286 242 H440" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.6"/>
     </g>`,
 
   uwumouse: `<path d="M70 256 L118 214 M70 256 L118 298 M442 256 L394 214 M442 256 L394 298" stroke="url(#back)" stroke-width="22" stroke-linecap="round"/>
@@ -229,14 +228,17 @@ const PROPS = {
 
 const wrap = (b) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>${DEFS}</defs>${b}</svg>\n`;
+// The styleguide shows copies.
+const styleguide = join(dir, "../../styleguide/public/apps");
+const write = (file, svg) => [out, styleguide].forEach((folder) => writeFileSync(join(folder, file), svg));
 for (const [n, body] of Object.entries(APPS)) {
   // Taskbar: the sticker alone, shrunk so the die-cut edge stays inside the canvas.
-  writeFileSync(
-    join(out, `${n}-taskbar-icon.svg`),
+  write(
+    `${n}-taskbar-icon.svg`,
     wrap(`<g transform="translate(256 256) scale(0.9) translate(-256 -256)">${sticker(body)}</g>`),
   );
-  writeFileSync(
-    join(out, `${n}-app-icon.svg`),
+  write(
+    `${n}-app-icon.svg`,
     wrap(
       `<rect width="512" height="512" rx="116" fill="url(#tile)"/><g transform="translate(256 262) scale(0.7) translate(-256 -256)">${sticker(body)}</g>${sticker(PROPS[n])}`,
     ),

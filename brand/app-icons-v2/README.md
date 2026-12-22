@@ -1,4 +1,4 @@
-# App icons v2 (draft)
+# App icons v2
 
 New icons for every UwUSuite app, without Nyu. Each icon shows what its app does and stays readable in a 24 px
 taskbar. All icons share one style: a pink sticker with soft gradients and light from the top, a white "paper" part, a
@@ -22,7 +22,7 @@ without sparkles. There are no faces.
 
 - `icons/<app>-taskbar-icon.svg` is the object alone. Use it for the taskbar, the dock and the window icon.
 - `icons/<app>-app-icon.svg` is the object on the tile. Use it for stores, the website and launchers.
-- `generate.mjs` writes both files and `preview.html`, a sheet showing the taskbars at 24, 32 and 48 px on dark and
+- `generate.mjs` writes both files, copies for the styleguide (`styleguide/public/apps/`) and `preview.html`, a sheet showing the taskbars at 24, 32 and 48 px on dark and
   light. Run it with `node brand/app-icons-v2/generate.mjs`.
 - `preview.png` is a render of that sheet.
 - `drafts/` holds the variant scripts and renders that the motifs were chosen from: Mail a, Files 1, RDP r1 and

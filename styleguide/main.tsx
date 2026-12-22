@@ -5,6 +5,7 @@ import {
   applyUiFont,
   FONT_CHOICES,
   FONT_NAMES,
+  loadNyuPoses,
   Segmented,
   Select,
   useAppearance,
@@ -172,6 +173,9 @@ function App() {
     </div>
   );
 }
+
+// Her pictures lie in public/nyu/ (docs/nyu.md).
+void loadNyuPoses("./nyu/", { app: "box" });
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

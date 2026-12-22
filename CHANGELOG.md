@@ -2,7 +2,7 @@
 
 ## 2.9.0
 
-Pointers to download, and the look of system surfaces.
+Pointers to download, the look of system surfaces, and a styleguide with Nyu and the new app icons.
 
 - **Nyu pointers:** 17 pointers for Windows (`nyu-cursors-windows.zip`, with an installer file) and, through
   the free app Mousecape, for macOS (`nyu-cursors-macos.zip`). Attached to this release. While waiting, rainbow
@@ -10,7 +10,11 @@ Pointers to download, and the look of system surfaces.
   (docs/cursors.md).
 - **System look:** neutral greys for system surfaces, with small touches of the rainbow where something waits
   or helps (docs/system.md). The apps keep their accent.
-- **Styleguide:** new section "Zeiger" with a live preview.
+- **Styleguide:** new section "Zeiger" with a live preview. Nyu's finished poses instead of labelled outlines
+  (`styleguide/public/nyu/`, not under the MIT licence and not in the package), and the sticker app icons
+  instead of the old ones.
+- **App icons:** the stray line on the UwUKeygen key is gone.
+- **Docs:** app-icons.md and DESIGN.md describe the sticker icons.
 
 ## 2.8.0
 
