@@ -1,0 +1,69 @@
+# System look
+
+For surfaces that belong to the system and not to an app: desktop, taskbar,
+window frames, file manager, settings, dialogs of the system. Apps use
+[color](color.md) with their accent.
+
+## Idea
+
+- **Neutral base:** greys without a pink tint. The system stays in the
+  background; the apps bring the colour.
+- **Small colourful touches:** a bit of rainbow where the system waits or helps,
+  such as the sand in the hourglass. Small, rare, and never needed to understand
+  something.
+- **No mascot:** names and symbols are plain ("Dateien", not a brand name). Nyu
+  doesn't appear by herself. Who wants it more playful can choose that.
+
+## Colours
+
+Light theme. `ink`, `muted` and `accent` reach at least 4.5:1 on canvas, surface
+and elevated, `control` 3:1. `danger` reaches 4.5:1 only on surface, so red text
+stays there. `faint` is only for disabled text.
+
+| Role          | Value                 | Use                                     |
+| ------------- | --------------------- | --------------------------------------- |
+| canvas        | `#f5f5f7`             | Behind everything in a window           |
+| surface       | `#ffffff`             | Title bars, lists, cards                |
+| elevated      | `#efeff2`             | Under the pointer                       |
+| ink           | `#1b1a1f`             | Text                                    |
+| muted         | `#6b6a72`             | Second-level text                       |
+| faint         | `#a2a1a9`             | Disabled text                           |
+| hairline      | `#e8e8ec`             | Dividers                                |
+| border        | `#d9d9df`             | Windows, buttons, menus                 |
+| control       | `#86858e`             | Outline of everything that takes input  |
+| accent        | `#5f5d66`             | The primary action and the selection    |
+| danger        | `#d92d44`             | Same as in the apps                     |
+| desktop       | `#dcdfe6` → `#b9bec9` | Background, from top to bottom          |
+| terminal      | `#16151a`             | Console, with text in `#ececf0`         |
+| rainbow (six) | see below             | Small touches, blending into each other |
+
+Rainbow, in this order and back to the start: `#ff4d8d`, `#ff9a3c`, `#ffd93b`,
+`#3ddc84`, `#38b6ff`, `#9b5cff`. It starts with the brand pink.
+
+## Rainbow: do and don't
+
+- Do use it for one small moving or drawn detail at a time: sand, a question
+  mark, a pin.
+- Do put it inside a dark outline or a white rim, so it has contrast on any
+  background.
+- Don't use it for surfaces, text, borders, buttons or progress in per cent.
+- Don't use it to carry meaning: a warning is `danger` with a symbol and words.
+- Don't let two of them move side by side.
+
+## Measures
+
+| What                                   | Size  |
+| -------------------------------------- | ----- |
+| Corner of a window                     | 12 px |
+| Corner of buttons, fields, lists       | 8 px  |
+| Minimise, maximise, close (each, wide) | 46 px |
+| Taskbar                                | 44 px |
+| Text                                   | 14 px |
+
+Fonts are UwU Sans and, in the console, UwU Console. Curves, circles and check
+marks are always drawn with smooth edges, also in old programs that draw
+themselves.
+
+## Pointers
+
+See [cursors](cursors.md).

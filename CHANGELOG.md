@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.9.0
+
+Pointers to download, and the look of system surfaces.
+
+- **Nyu pointers:** 17 pointers for Windows (`nyu-cursors-windows.zip`, with an installer file) and, through
+  the free app Mousecape, for macOS (`nyu-cursors-macos.zip`). Attached to this release. While waiting, rainbow
+  sand runs through an hourglass that then flips over. Drawn by `cursors/draw.mjs`, no picture files
+  (docs/cursors.md).
+- **System look:** neutral greys for system surfaces, with small touches of the rainbow where something waits
+  or helps (docs/system.md). The apps keep their accent.
+- **Styleguide:** new section "Zeiger" with a live preview.
+
 ## 2.8.0
 
 Nyu has a prop for UwUPulse.

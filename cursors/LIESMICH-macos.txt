@@ -1,0 +1,12 @@
+Nyu-Zeiger für macOS
+
+macOS lässt eigene Systemzeiger von Haus aus nicht zu. Dafür braucht es das
+freie Programm Mousecape: https://github.com/alexzielenski/Mousecape
+
+1. Mousecape installieren und öffnen.
+2. nyu.cape doppelt anklicken oder in das Fenster ziehen.
+3. "Nyu" auswählen und anwenden.
+
+Zurück zu den Zeigern von macOS geht es ebenfalls in Mousecape.
+
+In English: install Mousecape, open nyu.cape with it and apply "Nyu".

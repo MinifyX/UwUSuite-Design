@@ -9,3 +9,4 @@ target/
 brand/app-icons-v2/*.html
 brand/app-icons-v2/drafts/*.svg
 brand/app-icons-v2/drafts/*.html
+dist-cursors/

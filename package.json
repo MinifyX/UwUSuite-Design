@@ -1,6 +1,6 @@
 {
   "name": "@uwusuite/design",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "The UwUSuite design package: tokens, Tailwind theme, UwU Sans, icon rules, React components, Nyu and the app icon tool.",
   "license": "MIT",
   "type": "module",
@@ -61,6 +61,7 @@
     "build": "node scripts/build.mjs",
     "styleguide": "vite --config styleguide/vite.config.ts",
     "build:styleguide": "vite build --config styleguide/vite.config.ts",
+    "build:cursors": "node cursors/build.mjs",
     "lint": "eslint . && prettier --check . && node scripts/check-icons.mjs",
     "format": "prettier --write .",
     "typecheck": "tsc -p tsconfig.json --noEmit",

@@ -29,6 +29,12 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm pack
+      - run: pnpm build:cursors
+      - name: Pack the pointers
+        run: |
+          for system in windows macos; do
+            (cd "dist-cursors/$system" && zip -q -9 "../../nyu-cursors-$system.zip" ./*)
+          done
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,9 +54,9 @@ jobs:
           uwu-macos = { git = "https://github.com/${GITHUB_REPOSITORY}", tag = "v${VERSION}" }
           \`\`\`
           NOTES
-          sha256sum "uwusuite-design-$VERSION.tgz" > SHA256SUMS.txt
+          sha256sum "uwusuite-design-$VERSION.tgz" nyu-cursors-*.zip > SHA256SUMS.txt
           prerelease=""; case "$VERSION" in *-*) prerelease="--prerelease";; esac
-          gh release create "v$VERSION" "uwusuite-design-$VERSION.tgz" SHA256SUMS.txt \
+          gh release create "v$VERSION" "uwusuite-design-$VERSION.tgz" nyu-cursors-*.zip SHA256SUMS.txt \
             --title "UwUSuite Design $VERSION" --notes-file notes.md $prerelease
       # Off until the @uwusuite org exists on npmjs.org: set the repository variable NPM_PUBLISH to
       # true (and, for the very first publish only, the secret NPM_TOKEN). After that, configure
