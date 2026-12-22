@@ -14,7 +14,7 @@ import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } fr
  * Never put the images themselves into this (public) package.
  */
 
-/** Every pose in the Nyu repo's assets/: thirteen moods and ten with an app's prop. */
+/** Every pose in the Nyu repo's assets/: thirteen moods, eleven with an app's prop and seven for events. */
 export const NYU_POSES = [
   "froh",
   "jubelt",
@@ -39,6 +39,7 @@ export const NYU_POSES = [
   "ausweis",
   "lampe",
   "ordner",
+  "herz",
   // Event poses for cameos, e.g. UwUMail.
   "weihnacht",
   "party",
@@ -62,6 +63,7 @@ export const NYU_APP_POSES = {
   UwUAuth: "ausweis",
   UwUStatus: "lampe",
   UwUFiles: "ordner",
+  UwUPulse: "herz",
 } as const satisfies Record<string, NyuPose>;
 
 /**

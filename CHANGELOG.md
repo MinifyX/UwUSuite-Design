@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.0
+
+Nyu has a prop for UwUPulse.
+
+- **`herz`:** new app pose, Nyu hugging a heart with a pulse line (picture in the Nyu repo, 0.2.2).
+  `NYU_APP_POSES.UwUPulse`, and `Herz` in uwu-gpui.
+
 ## 2.7.1
 
 Numbers that change no longer jump: every digit has the same width.

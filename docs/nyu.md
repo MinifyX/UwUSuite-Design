@@ -71,6 +71,7 @@ One pose per app with its prop, for welcome, onboarding and the about dialog (`a
 | UwUMirror | `spiegel` | UwUAuth   | `ausweis`  |
 | UwUNotes  | `notiz`   | UwUStatus | `lampe`    |
 | UwULock   | `schloss` | UwUFiles  | `ordner`   |
+| UwUPulse  | `herz`    |           |            |
 
 Event poses for cameos (short scenes when something happens, e.g. UwUMail): `weihnacht`
 (letter + Santa hat, December), `party` (party hat + confetti: birthday, New Year), `nacht`
