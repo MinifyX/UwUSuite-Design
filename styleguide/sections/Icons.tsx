@@ -71,7 +71,7 @@ export function Icons() {
         </div>
       </Sub>
       <Sub title="Eigene Suite-Icons">
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-1">
           {Object.keys(SUITE_ICON_NODES).map((name) => {
             return (
               <Panel key={name} className="flex w-[150px] flex-col items-center gap-2 !p-4">
@@ -155,18 +155,42 @@ export function Icons() {
   );
 }
 
+/** Drawn by brand/app-icons-v2/generate.mjs. */
 const APPS = [
   ["uwumail", "UwUMail", "Umschlag"],
-  ["uwumirror", "UwUMirror", "Handspiegel"],
-  ["uwunotes", "UwUNotes", "Notizblatt"],
+  ["uwufiles", "UwUFiles", "Ordner"],
+  ["uwudocs", "UwUDocs", "Dokument"],
+  ["uwunotes", "UwUNotes", "Notizblock"],
   ["uwulock", "UwULock", "Vorhängeschloss"],
   ["uwussh", "UwUSSH", "Terminal"],
-  ["uwukeygen", "UwUKeygen", "Schlüssel"],
   ["uwurdp", "UwURDP", "Monitor"],
+  ["uwumirror", "UwUMirror", "Handy und Bildschirm"],
+  ["uwukeygen", "UwUKeygen", "Schlüssel"],
+  ["uwumouse", "UwUMouse", "Maus"],
+  ["uwusweep", "UwUSweep", "Mülleimer"],
+] as const;
+/** Still the old icons with the vector Nyu. */
+const OLD_APPS = [
+  ["uwusuite", "UwUSuite", "Kiste"],
   ["uwuauth", "UwUAuth", "Ausweis"],
   ["uwusync", "UwUSync", "Server"],
-  ["uwusuite", "UwUSuite", "Kiste"],
 ] as const;
+
+function AppGrid({ apps }: { apps: readonly (readonly [file: string, name: string, thing: string])[] }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
+      {apps.map(([file, name, thing]) => (
+        <figure key={file} className="flex flex-col items-center gap-2 text-center">
+          <img src={`./apps/${file}-app-icon.svg`} alt="" width={96} height={96} className="drop-shadow-nyu" />
+          <figcaption className="flex flex-col">
+            <strong className="text-meta">{name}</strong>
+            <span className="text-caption text-muted">{thing}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 export function AppIcons() {
   return (
@@ -175,68 +199,39 @@ export function AppIcons() {
       title="App-Icons"
       lead={
         <>
-          Jede App hat drei Formen. Die <strong>App-Icon</strong>-Form ist Nyu leicht geneigt auf der Pastellkachel, für
-          macOS-Dock, Stores, Website und GitHub. Die <strong>Taskleisten</strong>-Form ist Nyu allein und aufrecht,
-          ohne Kachel, für die Windows-Taskleiste, das Fenster und Linux-Menüs. Die <strong>kleine</strong> Form ist ein
-          vereinfachter Schnitt für 16 bis 24 px und das Tray. <code>uwu-icons</code> erzeugt daraus alle
-          Plattformdateien.
+          Jedes Icon ist ein Sticker und zeigt, was die App tut: weicher Farbverlauf mit Licht von oben, dunkle Kontur,
+          weißer Stanzrand. Auf der blassen Kachel ist es das <strong>App-Icon</strong> für macOS-Dock, Stores, Website
+          und GitHub, ohne Kachel und Funkeln das <strong>Taskleisten</strong>-Icon für Windows, das Fenster und Linux.
         </>
       }
     >
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-4">
-        {APPS.map(([file, name, shell]) => (
-          <figure key={file} className="flex flex-col items-center gap-2 text-center">
-            <img src={`./apps/${file}-app-icon.svg`} alt="" width={96} height={96} className="drop-shadow-nyu" />
-            <figcaption className="flex flex-col">
-              <strong className="text-meta">{name}</strong>
-              <span className="text-caption text-muted">{shell}</span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-      <Sub title="Drei Formen am Beispiel UwUMail und UwUMirror">
+      <AppGrid apps={APPS} />
+      <Sub title="In der Taskleiste">
         <div className="grid gap-3 sm:grid-cols-2">
-          {(["uwumail", "uwumirror"] as const).map((app) => (
-            <Panel key={app} className="flex flex-wrap items-end gap-6">
-              <figure className="flex flex-col items-center gap-1">
-                <img src={`./apps/${app}-app-icon.svg`} alt="" width={88} height={88} />
-                <figcaption className="text-caption text-muted">App-Icon</figcaption>
-              </figure>
-              <figure className="flex flex-col items-center gap-1">
-                <span className="grid size-[88px] place-items-center rounded-control bg-[#202020]">
-                  <img src={`./apps/${app}-taskbar-icon.svg`} alt="" width={64} height={64} />
-                </span>
-                <figcaption className="text-caption text-muted">Taskleiste</figcaption>
-              </figure>
-              <figure className="flex flex-col items-center gap-1">
-                <span className="flex size-[88px] items-center justify-center gap-2 rounded-control bg-[#f3f3f3]">
-                  <img src={`./apps/${app}-taskbar-icon-small.svg`} alt="" width={24} height={24} />
-                  <img src={`./apps/${app}-taskbar-icon-small.svg`} alt="" width={16} height={16} />
-                </span>
-                <figcaption className="text-caption text-muted">16 / 24 px</figcaption>
-              </figure>
-              <figure className="flex flex-col items-center gap-1 text-ink">
-                <img src={`./apps/${app}-symbol-mono.svg`} alt="" width={56} height={56} className="dark:invert" />
-                <figcaption className="text-caption text-muted">Mono</figcaption>
-              </figure>
-            </Panel>
+          {["bg-[#202020]", "bg-[#eeeeee]"].map((bar) => (
+            <div key={bar} className={`flex flex-col gap-4 rounded-control p-4 ${bar}`}>
+              {[24, 32].map((size) => (
+                <div key={size} className="flex flex-wrap gap-1">
+                  {APPS.map(([file]) => (
+                    <img key={file} src={`./apps/${file}-taskbar-icon.svg`} alt="" width={size} height={size} />
+                  ))}
+                </div>
+              ))}
+            </div>
           ))}
         </div>
       </Sub>
+      <Sub title="Noch im alten Stil">
+        <AppGrid apps={OLD_APPS} />
+      </Sub>
       <Rules
         items={[
-          [
-            true,
-            "Kachel 512 × 512, rx 116, Verlauf #FFF3F8 → #FFD3E5, Schatten #C2306F mit 25 %. Vorlage: brand/app-icon-template.svg.",
-          ],
-          [true, "Nyu mit weißem Stanzrand, um -6° bis -8° geneigt, etwas unter der Mitte, etwa 330 px breit."],
-          [
-            true,
-            "Zwei oder drei Requisiten (Sterne #FFD66E, Herz, das Ding der App), anders angeordnet als bei den anderen Apps.",
-          ],
-          [true, "Fünf Dateien pro App in brand/: app-icon, taskbar-icon, taskbar-icon-small, symbol, symbol-mono."],
+          [true, "Kachel 512 × 512, rx 116, blasser Verlauf, Schatten #C2306F mit 25 %. Bei allen Apps dieselbe."],
+          [true, "Ein Ding pro App, das auch mit 24 px in der Taskleiste zu erkennen ist. Kein Gesicht, keine Nyu."],
+          [true, "Ein oder zwei Funkel oder ein Herz in den Ecken, bei jeder App anders angeordnet."],
+          [true, "Glanz und Schatten bleiben innerhalb der Kontur."],
           [false, "Nie eine satte pinke Kachel (wirkt wie eine Telekom-App), nie eine andere Kachelfarbe."],
-          [false, "Keine Kachel in der Taskleiste und im Tray, kein Gesicht und keine Wangen unter 24 px."],
+          [false, "Keine Kachel und keine Funkel in der Taskleiste und im Tray."],
         ]}
       />
       <MacIcons />

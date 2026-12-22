@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+The styleguide shows Nyu and the new app icons.
+
+- **Styleguide:** Nyu's finished poses instead of labelled outlines (`styleguide/public/nyu/`, not
+  under the MIT licence and not in the package), and the sticker app icons instead of the old ones.
+- **App icons:** the stray line on the UwUKeygen key is gone.
+- **Docs:** app-icons.md and DESIGN.md describe the sticker icons.
+
 ## 2.8.0
 
 Nyu has a prop for UwUPulse.

@@ -1,5 +1,5 @@
-# Nyu's painted poses for a release build. They are private (MinifyX/Nyu) and never go into a
-# public repository or this package: the release workflow fetches them with a read-only token and
+# Nyu's painted poses for a release build. They come from the private MinifyX/Nyu and
+# are not part of this package (docs/nyu.md): the release workflow fetches them with a read-only token and
 # ships them in its build (docs/nyu.md). Without a token the folder stays empty and the app simply
 # shows no Nyu.
 #

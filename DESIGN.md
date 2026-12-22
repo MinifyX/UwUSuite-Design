@@ -1130,11 +1130,11 @@ a white sticker edge that keeps her the same on light and dark ground. The poses
   schloss, terminal, monitor, ausweis, lampe) for welcome, onboarding and about.
 - **Scenes** map states to poses (`NYU_SCENES`); `loadError` and every real error show no Nyu.
 - **Motion:** `hop` once for a real event, `bob` while waiting; still under reduced motion.
-- **App icons:** Nyu tilted -6° to -8° on the pastel tile (512 × 512,
-  `rx="116"`, vertical gradient `#FFF3F8` → `#FFD3E5`), about 330 px wide, drop
-  shadow `#C2306F` at 25 % (dy 10, blur 10), two or three props. Never on a
-  saturated pink tile, never another tile colour, a photo or text.
-  `uwu-icons` generates the platform files. A web manifest uses
+- **App icons:** no Nyu since 2.7. Each is a pink sticker of the app's thing (envelope, folder,
+  key …) with a dark outline and a white die-cut edge, on a very pale pink tile (512 × 512,
+  `rx="116"`) with one or two sparkles or a heart; without the tile in the taskbar. Never a
+  saturated pink tile, never another tile colour, a face, a photo or text
+  ([app-icons](docs/app-icons.md)). `uwu-icons` generates the platform files. A web manifest uses
   `theme_color` `pink` #ff4d8d and `background_color` `canvas` #f8f4f6, so the
   splash screen turns into the app without a flash.
 - **Mascot off:** a server admin can turn her off. Then there is no cat and no
