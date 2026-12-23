@@ -18,6 +18,8 @@ export interface SegmentedProps<T extends string | number> {
   describedBy?: string;
   /** The whole control is greyed out and can't be changed, e.g. while a request runs. */
   disabled?: boolean;
+  /** `large`: full width, 44 px rows and body-size labels, for a tab's sub-areas above the phone tab bar. */
+  size?: "default" | "large";
   className?: string;
 }
 
@@ -29,6 +31,7 @@ export function Segmented<T extends string | number>({
   label,
   describedBy,
   disabled = false,
+  size = "default",
   className,
 }: SegmentedProps<T>) {
   const usable = (option: SegmentedOption<T>) => !disabled && !option.disabled;
@@ -67,7 +70,8 @@ export function Segmented<T extends string | number>({
       onKeyDown={onKeyDown}
       className={clsx(
         // The ring keeps the track visible on a canvas page, where bg-canvas alone disappears.
-        "inline-flex self-start rounded-full bg-canvas p-1 ring-1 ring-line ring-inset",
+        "rounded-full bg-canvas p-1 ring-1 ring-line ring-inset",
+        size === "large" ? "flex w-full" : "inline-flex self-start",
         disabled && "opacity-55",
         className,
       )}
@@ -85,9 +89,11 @@ export function Segmented<T extends string | number>({
             tabIndex={option === tabStop ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={clsx(
-              "relative h-8 grow rounded-full px-4 text-meta font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed",
-              // 44 px tall to the finger on a phone, 32 px to the eye.
-              "phone:after:absolute phone:after:inset-x-0 phone:after:-inset-y-1.5",
+              "relative grow rounded-full font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed",
+              size === "large"
+                ? "h-11 min-w-0 basis-0 px-3 text-body"
+                : // 44 px tall to the finger on a phone, 32 px to the eye.
+                  "h-8 px-4 text-meta phone:after:absolute phone:after:inset-x-0 phone:after:-inset-y-1.5",
               checked
                 ? // High contrast: canvas and surface are the same colour, so the choice also gets a
                   // shape (an ink outline, 7:1 or more) and doesn't depend on colour alone.

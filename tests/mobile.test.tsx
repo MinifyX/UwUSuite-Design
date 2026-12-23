@@ -14,6 +14,7 @@ import { MobileShell } from "../src/mobile/Shell";
 import { SidebarRow, SplitView } from "../src/mobile/SplitView";
 import { SwipeRow } from "../src/mobile/SwipeRow";
 import { TabBar } from "../src/mobile/TabBar";
+import { Segmented } from "../src/components/Segmented";
 
 afterEach(() => vi.useRealTimers());
 
@@ -73,6 +74,43 @@ describe("TabBar", () => {
     unmount();
     render(<Tabs kind="ipad" />);
     expect(screen.getByRole("navigation").dataset.platform).toBe("ipad");
+  });
+
+  it("puts a tab's segments above the bar and hides them while searching", () => {
+    function WithSegments() {
+      const [area, setArea] = useState<"heute" | "notizen">("heute");
+      const [open, setOpen] = useState(false);
+      return (
+        <MobileShell kind="phone-ios">
+          <TabBar
+            tabs={TABS}
+            value="vault"
+            onChange={() => {}}
+            search={{ open, onOpenChange: setOpen, value: "", onChange: () => {} }}
+            above={
+              <Segmented
+                size="large"
+                label="Space"
+                value={area}
+                onChange={setArea}
+                options={[
+                  { value: "heute", label: "Heute" },
+                  { value: "notizen", label: "Notizen" },
+                ]}
+              />
+            }
+          />
+        </MobileShell>
+      );
+    }
+    const { container } = render(<WithSegments />);
+    const group = screen.getByRole("radiogroup", { name: "Space" });
+    expect(group.closest(".uwu-tabbar-above")).not.toBeNull();
+    expect(screen.getByRole("radio", { name: "Heute" }).className).toContain("h-11");
+    fireEvent.click(screen.getByRole("radio", { name: "Notizen" }));
+    expect(screen.getByRole("radio", { name: "Notizen" }).getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Suchen" }));
+    expect(container.querySelector(".uwu-tabbar-above")).toBeNull();
   });
 });
 

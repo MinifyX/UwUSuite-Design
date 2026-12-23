@@ -34,6 +34,12 @@ export interface TabBarProps<T extends string = string> {
    * button and the field take the bar's place in one row, on top of the keyboard.
    */
   search?: TabSearch;
+  /**
+   * Sits right above the bar, in thumb reach: the current tab's `<Segmented size="large">` for its
+   * sub-areas (docs/mobile.md → Tab-Startseiten). Stays put while the page scrolls, hides while
+   * typing or searching.
+   */
+  above?: ReactNode;
   label?: string;
   className?: string;
 }
@@ -45,6 +51,7 @@ export function TabBar<T extends string>({
   onChange,
   platform: explicit,
   search,
+  above,
   label = "Bereiche",
   className,
 }: TabBarProps<T>) {
@@ -76,6 +83,11 @@ export function TabBar<T extends string>({
 
   return (
     <>
+      {above && (
+        <div className="uwu-tabbar-above" data-platform={platform}>
+          {above}
+        </div>
+      )}
       <nav
         aria-label={label}
         data-platform={platform}

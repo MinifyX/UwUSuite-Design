@@ -37,8 +37,9 @@ render.
   lists (all/due, favourites, types, folders, spaces, extras). Phones have no
   sidebar drawer.
 - **New:** "+" top right in the navigation bar on iOS, a FAB on Android.
-- **Account:** the avatar top left on iOS, at the end of the search bar on
-  Android. It opens the account switcher (a sheet).
+- **Account:** the avatar top left on every tab's root page, on iOS and
+  Android. It opens the account sheet (accounts, security/app lock,
+  settings). See [Tab-Startseiten](#tab-startseiten-tab-root-pages).
 - **Detail and edit:** grouped inset lists. Tapping a field copies it, with a
   toast and a haptic tick.
 - **Gestures:** back by swiping from the edge, swipe actions on rows,
@@ -46,10 +47,54 @@ render.
 - **Updates:** no update settings on iOS (the App Store updates). Android keeps
   the update check, because the APK comes from GitHub.
 
+## Tab-Startseiten (tab root pages)
+
+Every tab's root page on a phone has the same head, so switching tabs never
+moves the controls. Mail's "Postfächer" is the model. Top to bottom:
+
+1. **Navigation bar** (`<Screen largeTitle>`): `leading` = the account avatar
+   (a round 44 px button, the same on every tab, opens the account sheet with
+   accounts, "Sicherheit"/app lock and settings). `trailing` = round
+   `NavButton`s, search first, then the tab's primary action ("Verfassen",
+   "+"); at most three.
+2. **Large title** = the tab's name ("Kalender", "Kontakte", "Pakete",
+   "News", "Space"; Mail keeps "Postfächer"). It collapses into the small
+   centred title as the page scrolls (`Screen` does this). Nothing else up
+   top.
+3. **Content**: grouped lists or cards. A list of a tab's sections or filters
+   (Aufgaben: Heute, Bald, Geplant, Irgendwann; Space: Planer, Rückblick,
+   Sortiert) looks exactly like Mail's mailbox list: `GroupedList` /
+   `ListSection` / `ListRow` with a coloured icon tile (`iconTone`), the count
+   on the right and a chevron. Never small plain rows.
+4. **Segments** for the tab's sub-areas, at the bottom, right above the tab
+   bar, in thumb reach: `<TabBar above={<Segmented size="large" …/>}>`
+   (Kontakte: Heute | Alle Kontakte | Kanäle; Space: Heute | Aufgaben |
+   Notizen | Journal; News: its sections). Two to four segments, full width,
+   44 px tall, body-size labels. They stay put while the page scrolls (the
+   page gets room for them), respect the safe area and disappear while the
+   keyboard is up or search is open. Picking one swaps the content, never
+   pushes a page. A tab without sub-areas passes no `above`.
+5. **Tab bar**, the same width on every tab.
+
+Not on a tab root page: pills or buttons beside or above the title (a
+"Space" or "Quellen" pill), a pill that opens a sheet with the tab's areas,
+segments under the title, a date line above the title (put "Mittwoch, 23. Dezember" into the content or `subtitle` if it matters), a page without a
+large title, a search button beside the tab bar (`TabBar`'s `search` prop
+stays for apps that have not moved yet; new tab roots don't use it). So the
+tab bar is equally wide on every tab and its labels are not cut ("Kalend…").
+
+**Android:** the same `Screen` and `TabBar` with the same props, no
+`searchBar`: a Material 3 top app bar with the avatar at the start, icon
+buttons (search first) at the end, the large title under it that collapses
+into the 64 px bar; the segments sit above the navigation bar. The tab's
+"new" action stays the FAB. No hand-built header or bottom bar on either
+platform.
+
 ## iPhone (iOS 26)
 
-- **Tab bar:** a floating Liquid Glass capsule at the bottom; a round glass
-  search button sits right of it. Searching replaces the bar with a round
+- **Tab bar:** a floating Liquid Glass capsule at the bottom. Search is a
+  `NavButton` top right on tab root pages (older apps: a round glass search
+  button right of the bar). Searching replaces the bar with a round
   back button and the search field in one row, riding on top of the keyboard.
   iOS scrolls the page for the keyboard instead of resizing it, so
   `MobileShell` follows the visible part (`visualViewport`, `data-keyboard`,
@@ -93,8 +138,9 @@ render.
 
 - **Navigation bar:** full width at the bottom, a 64 × 32 pill indicator
   behind the active icon (`m3-indicator`), labels under the icons.
-- **Top:** a search bar with the account avatar at its end on root pages; a
-  64 px top app bar with the title on the left on pushed pages. It takes the
+- **Top:** on tab root pages the top app bar from
+  [Tab-Startseiten](#tab-startseiten-tab-root-pages) (avatar, title, icon
+  buttons); a 64 px top app bar with the title on the left on pushed pages. It takes the
   container tone once the page scrolls.
 - **Surfaces:** tones derived from the suite pink: `m3-surface` (page),
   `m3-container` (rows, navigation bar, sheets), `m3-container-high` (search
@@ -160,7 +206,7 @@ bare system form (first: UwULock's AutoFill sheet, `PasskeyProvider/`).
 | Component / hook                             | Notes                                                                                                                                                                                                                                                         |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `MobileShell`                                | `kind?` pins the device. Overlays portal into it                                                                                                                                                                                                              |
-| `TabBar`                                     | `tabs` (`{ id, label, icon, badge? }`), `value`, `onChange`, `search?` (`{ open, onOpenChange, value, onChange, placeholder? }`, iPhone), `platform?`                                                                                                         |
+| `TabBar`                                     | `tabs` (`{ id, label, icon, badge? }`), `value`, `onChange`, `search?` (`{ open, onOpenChange, value, onChange, placeholder? }`, iPhone), `above?` (the tab's `<Segmented size="large">`, fixed above the bar), `platform?`                                   |
 | `SearchButton`, `SearchField`                | The iPhone pieces `TabBar` uses; the field rises above the keyboard, Escape closes                                                                                                                                                                            |
 | `SearchBar`                                  | Android M3 search bar: `value`/`onChange` (an input) or `onActivate` (a button), `trailing` (avatar), `leading`, `inline`                                                                                                                                     |
 | `Screen`                                     | One page: `title`, `largeTitle`, `subtitle`, `leading`, `trailing`, `onBack` (+ edge/predictive back), `underRef`, `onRefresh` (pull to sync), `searchBar`                                                                                                    |
@@ -260,6 +306,10 @@ nothing animates afterwards: a released back swipe goes back at once.
 ## Rules
 
 - Every swipe action is also in the row's context menu or detail page.
+- One complete menu per page: the "…" menu holds every action of the page, also the ones that sit as
+  buttons in the toolbar (reply, archive, move, delete …); the toolbar is only the fast path. A row's
+  context menu offers the same actions as its swipe actions and the page toolbar. Never split actions so
+  that some are only in the toolbar and others only in the menu. Destructive entries last, in red.
 - Glass carries controls and short labels, never body text.
 - Taps copy only what the user would copy; secrets copy through the app's own
   clipboard code (it clears the clipboard later), `onCopy` is just the hook.
