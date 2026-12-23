@@ -169,13 +169,10 @@ const APPS = [
   ["uwumouse", "UwUMouse", "Maus"],
   ["uwusweep", "UwUSweep", "Mülleimer"],
   ["uwudns", "UwUDNS", "Globus"],
+  ["uwuauth", "UwUAuth", "Ausweis"],
 ] as const;
 /** Still the old icons with the vector Nyu. */
-const OLD_APPS = [
-  ["uwusuite", "UwUSuite", "Kiste"],
-  ["uwuauth", "UwUAuth", "Ausweis"],
-  ["uwusync", "UwUSync", "Server"],
-] as const;
+const OLD_APPS = [["uwusuite", "UwUSuite", "Kiste"]] as const;
 
 function AppGrid({ apps }: { apps: readonly (readonly [file: string, name: string, thing: string])[] }) {
   return (

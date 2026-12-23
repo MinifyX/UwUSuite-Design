@@ -5,6 +5,10 @@
 - **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
   welcome of nyuos.de (docs/system.md → Website).
 
+## 2.9.3
+
+- **App icons:** UwUAuth has a sticker icon, an ID card on a clip with a photo and a gold check.
+
 ## 2.9.2
 
 - **App icons:** UwUDNS has a sticker icon, a globe.

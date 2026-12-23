@@ -3,7 +3,7 @@
 Since 2.7 the icons are stickers without Nyu, drawn by
 [`brand/app-icons-v2/generate.mjs`](../brand/app-icons-v2/README.md): one thing per app that shows
 what it does, soft pastel pink (no magenta) with light from the top, a dark outline and a white
-die-cut edge. UwUSuite, UwUAuth and UwUSync still have the old icon with the vector Nyu.
+die-cut edge. UwUSuite and UwUAuth still have the old icon with the vector Nyu.
 
 Every app has five files in its `brand/` folder:
 
