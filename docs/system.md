@@ -122,9 +122,10 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
 | -------------------------------------- | ----- |
 | Corner of a window                     | 12 px |
 | Corner of buttons, fields, lists       | 8 px  |
-| Minimise, maximise, close (each, wide) | 46 px |
-| Taskbar                                | 44 px |
+| Minimise, maximise, close (each, wide) | 31 px |
+| Taskbar                                | 50 px |
 | Text                                   | 14 px |
+| Text in title bars and status bars     | 13 px |
 
 Fonts are UwU Sans and, in the console, UwU Console. Curves, circles and check
 marks are always drawn with smooth edges, also in old programs that draw
@@ -133,6 +134,10 @@ themselves. Icons are averaged when they shrink, pixels are never just dropped.
 When a program draws its own tabs, the system draws their frame: the active tab
 stands out by 2 px on every side, with a `control` border, a light inner edge
 and 4 px corners at the top. The other tabs get a `border` frame.
+
+Behind a rounded corner sits the colour of whatever lies there, never a white
+rest. A combo box is one line of text plus 8 px tall. The menu is only pale
+while its window is in the background.
 
 ## Pointers
 

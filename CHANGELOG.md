@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- **System look:** a frame for tabs that programs draw themselves, and smooth small icons (docs/system.md → Measures).
+- **System look:** a frame for tabs that programs draw themselves, smooth small icons,
+  13 px text in status bars, clean corners, and the current sizes of window buttons and taskbar
+  (docs/system.md → Measures).
 - **Pointers:** finer strokes and a thinner rim, a round question mark, and the turning NyuOS logo instead of the
   hourglass while waiting (docs/cursors.md).
 - **System look:** ink never shines through under the coloured arc of the logo (docs/system.md → Logo loading).
