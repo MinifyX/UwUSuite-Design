@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press).
+
 ## 2.9.2
 
 - **App icons:** UwUDNS has a sticker icon, a globe.
