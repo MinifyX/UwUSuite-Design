@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **System look:** the NyuOS logo as the loading symbol (docs/system.md → Logo loading).
+- **System look:** the rainbow line in the bar of nyuos.de glides to the next section (docs/system.md → Website).
+
 ## 2.12.0
 
 - **Nyu:** the painted prop poses `ordner`, `laser`, `briefkasten` and `tresor` (new in the Nyu repo).
