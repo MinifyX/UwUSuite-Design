@@ -103,6 +103,24 @@ const phone = (x, y, w = 180, h = 300, inner = "") => `
   <rect x="${x + w / 2 - w * 0.15}" y="${y + h * 0.04}" width="${w * 0.3}" height="${h * 0.033}" rx="5" fill="#B25478" opacity="0.6"/>${inner}`;
 
 const APPS = {
+  // 2 × 2 app tiles, tipped a little: every app of the suite in one place.
+  uwusuite: `<g transform="rotate(-6 256 256)">
+      <rect x="92" y="92" width="152" height="152" rx="42" fill="url(#front)" ${O}/>
+      <rect x="92" y="92" width="152" height="52" rx="26" fill="url(#shine)" opacity="0.45"/>
+      <path transform="translate(168 146) scale(1.25)" d="M0 6 C-14 -12 -40 2 -26 22 L0 46 L26 22 C40 2 14 -12 0 6Z" fill="url(#paper)" stroke="#2F2438" stroke-width="6.4" stroke-linejoin="round"/>
+      <rect x="268" y="92" width="152" height="152" rx="42" fill="url(#paper)" ${O}/>
+      ${lines(300, 130, [
+        [0, 72, P],
+        [0, 88, G],
+        [0, 56, G],
+      ])}
+      <rect x="92" y="268" width="152" height="152" rx="42" fill="url(#back)" ${O}/>
+      <path d="M128 312 L162 340 L128 368" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="176" y="358" width="40" height="20" rx="10" fill="#fff"/>
+      <rect x="268" y="268" width="152" height="152" rx="42" fill="url(#paper2)" ${O}/>
+      ${spark(344, 344, 2.1)}
+    </g>`,
+
   uwumail: `<path d="M52 198 L226 70 a50 50 0 0 1 60 0 L460 198Z" fill="url(#back)"/>
     <rect x="52" y="150" width="408" height="280" rx="48" fill="url(#back)"/>
     <rect x="112" y="70" width="288" height="270" rx="24" fill="url(#paper)" ${O}/>
@@ -239,6 +257,7 @@ const APPS = {
 
 // One or two sparkles or a heart on the tile, arranged differently for every app.
 const PROPS = {
+  uwusuite: spark(440, 92, 1.1) + heart(80, 430, 0.7),
   uwuauth: spark(84, 94, 1.1) + heart(438, 96, 0.7),
   uwudns: spark(438, 92, 1.1) + heart(82, 428, 0.7),
   uwumail: spark(438, 92, 1.2) + spark(78, 102, 0.7) + heart(436, 418, 0.7),
@@ -280,8 +299,8 @@ const bar = (bg, size) =>
   `<div style="background:${bg};padding:10px 16px;display:flex;gap:${size / 2 + 6}px;align-items:center">${names
     .map((n) => `<img width=${size} height=${size} src="${D}${n}-taskbar-icon.svg">`)
     .join("")}</div>`;
-let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1430px">
-  <div style="display:grid;grid-template-columns:repeat(13,1fr);gap:8px;padding:14px">${names
+let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1540px">
+  <div style="display:grid;grid-template-columns:repeat(14,1fr);gap:8px;padding:14px">${names
     .map(
       (n) =>
         `<div style="text-align:center;font-size:12px"><img width=100 src="${D}${n}-app-icon.svg"><div>${label(n)}</div></div>`,

@@ -8,6 +8,7 @@ without sparkles. There are no faces.
 
 | App       | Motif                                        |
 | --------- | -------------------------------------------- |
+| UwUSuite  | 2 × 2 app tiles, tipped a little             |
 | UwUMail   | open envelope with a letter, straight        |
 | UwUFiles  | closed folder with a tab                     |
 | UwUDocs   | document with a folded corner and a check    |
@@ -34,7 +35,6 @@ Still open:
 
 - simplified cuts for 16–20 px
 - mono symbols for the menu bar, tray, Linux symbolic icons and Android notifications
-- a UwUSuite icon
 - `uwu-icons` exports for MSIX unplated, Android adaptive and monochrome, and Linux hicolor
 - `.icon` files from Icon Composer
 - moving the icons into the app repos
