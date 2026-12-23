@@ -10,6 +10,7 @@
 - **System look:** fields, calendar, list headers, dragging, selected pictures and wizards (docs/system.md →
   Fields, calendar and wizards).
 - **System look:** ink never shines through under the coloured arc of the logo (docs/system.md → Logo loading).
+- **System look:** submenus stay open while the pointer is heading for them (docs/system.md → Submenus).
 
 ## 2.12.1
 

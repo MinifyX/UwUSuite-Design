@@ -137,6 +137,18 @@ For the controls that the system draws for programs. A `DatePicker` in the packa
   At the bottom right: back, next (filled) and, a little apart, cancel. On the last page "Fertig" takes the place of
   next.
 
+## Submenus
+
+An open submenu stays open while the pointer is heading for it. Lines from the pointer to all four corners of the
+submenu span an invisible area, and every move of the pointer spans it anew from where the pointer is now.
+
+- **Inside the area** the submenu stays, even while the pointer crosses other items.
+- **Outside, on another item,** the menu switches at once.
+- **Next to the menu** nothing closes, so a small slip costs nothing.
+- **The first 4 px** decide nothing: single steps of a mouse always go straight.
+
+This holds for every menu: menu bars, context menus and menus inside menus.
+
 ## Measures
 
 | What                                   | Size  |
