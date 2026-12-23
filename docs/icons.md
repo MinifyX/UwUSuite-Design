@@ -56,9 +56,8 @@ something in as an item), `image`, `moveUp`/`moveDown` (reorder). Remote
 access: `terminal` (SSH, snippets), `computer` (a desktop host, RDP),
 `network` (the local network, a device on it).
 
-Sessions and files on a host (from UwUSSH and UwURDP): `server` (a server
-or a sync server, the remote side of a file browser), `connect` and
-`disconnect` (open or end a session; plug and unplug), `tunnel` (SSH port
+Sessions and files on a host (from UwUSSH and UwURDP): `server` (a server,
+the remote side of a file browser), `connect` and `disconnect` (open or end a session; plug and unplug), `tunnel` (SSH port
 forwarding), `admin` (root or administrator rights, `sudo`), `keyboard` (send
 keys, like Ctrl+Alt+Del), `fit` (fit a remote desktop into the window;
 `fullscreen` stays fullscreen), `overview` (all open sessions as tiles;
