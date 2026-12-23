@@ -3,7 +3,7 @@
 ## Names
 
 - **UwU names:** "UwU" plus the product, one word, product capitalised:
-  UwUMail, UwUMirror, UwUNotes, UwULock, UwUSSH, UwURDP, UwUAuth, UwUSync,
+  UwUMail, UwUMirror, UwUNotes, UwULock, UwUSSH, UwURDP, UwUAuth,
   UwUKeygen. The family is the **UwUSuite**.
 - **Servers:** "UwUMail Server", "UwULock Server".
 - **Never:** "Uwu Mail", "UWUMAIL" or "uwumail" in text. Lowercase is fine for
