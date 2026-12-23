@@ -306,6 +306,10 @@ nothing animates afterwards: a released back swipe goes back at once.
 ## Rules
 
 - Every swipe action is also in the row's context menu or detail page.
+- One complete menu per page: the "…" menu holds every action of the page, also the ones that sit as
+  buttons in the toolbar (reply, archive, move, delete …); the toolbar is only the fast path. A row's
+  context menu offers the same actions as its swipe actions and the page toolbar. Never split actions so
+  that some are only in the toolbar and others only in the menu. Destructive entries last, in red.
 - Glass carries controls and short labels, never body text.
 - Taps copy only what the user would copy; secrets copy through the app's own
   clipboard code (it clears the clipboard later), `onCopy` is just the hook.

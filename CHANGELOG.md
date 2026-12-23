@@ -13,6 +13,15 @@ One head for every tab on the phone, and the tab's sub-areas in thumb reach.
 - **TabBar:** new `above` slot for the current tab's segments. Fixed above the bar, clear of the safe area, gone
   while typing or searching; the page scrolls clear of it, and the Android FAB moves up above it.
 - **Segmented:** new `size="large"`: full width, 44 px tall, body-size labels.
+- **Menus:** new rule: a page's "…" menu (and a row's context menu) always holds every action of that page,
+  including the ones that also sit as buttons in a toolbar or as swipe actions; the toolbar is only a shortcut.
+  Destructive actions last, in red.
+- **Phone toast:** no longer wraps after every word. It was centred with `left: 50%` + `translate`, which left it
+  only half the screen to lay out in; now `inset-inline: 0` + `margin-inline: auto` + `width: fit-content`.
+
+## 2.9.3
+
+- **App icons:** UwUAuth has a sticker icon, an ID card on a clip with a photo and a gold check.
 
 ## 2.9.2
 
