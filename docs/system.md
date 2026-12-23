@@ -116,6 +116,22 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
   welcome. It comes only after the text is there. Both answers have the same size and colour. "Merken" stores one
   entry, "Nicht merken" stores nothing. "Speicher-Einstellung" in the footer opens the card again.
 
+## Fields, calendar and wizards
+
+For the controls that the system draws for programs. A `DatePicker` in the package should look the same.
+
+- **Fields:** 32 px high with a `control` outline. With focus the outline is 2 px in `accent`, and the selected part
+  is filled with white text on it.
+- **Chevrons** for opening, paging and counting: 1.4 px, round ends, smooth edges, `muted`, and `faint` when disabled.
+- **Calendar:** a card with 12 px corners, each day 33 × 28 px. The chosen day is filled with `accent`, today has an
+  outline, days of the neighbouring months are `muted`. Week numbers are optional, on the left behind a hairline.
+  The last line leads back to today. Opened from a field, it sits 4 px below it.
+- **List headers** can be resized and reordered. Titles line up with their values, on the right as well. The sort
+  arrow is the same fine chevron.
+- **Wizard:** a white head with the title (16 px, semibold) and one grey line, then the content with 18 px around it.
+  At the bottom right: back, next (filled) and, a little apart, cancel. On the last page "Fertig" takes the place of
+  next.
+
 ## Measures
 
 | What                                   | Size  |
