@@ -5,6 +5,25 @@
 - **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
   welcome of nyuos.de (docs/system.md → Website).
 
+## 2.10.0
+
+One head for every tab on the phone, and the tab's sub-areas in thumb reach.
+
+- **Tab-Startseiten:** a new rule in docs/mobile.md and DESIGN.md. Every tab's root page is a `<Screen largeTitle>`
+  with the account avatar on the left (on every tab, opens the account sheet), round `NavButton`s on the right
+  (search first, then the primary action) and the tab's name as the large title. The tab's sub-areas sit at the
+  bottom, right above the tab bar. Section lists look like Mail's mailbox list. No pills or date lines around the
+  title, no search button beside the tab bar, so the tab bar is equally wide on every tab. Android gets the same
+  structure through `Screen` and `TabBar`.
+- **TabBar:** new `above` slot for the current tab's segments. Fixed above the bar, clear of the safe area, gone
+  while typing or searching; the page scrolls clear of it, and the Android FAB moves up above it.
+- **Segmented:** new `size="large"`: full width, 44 px tall, body-size labels.
+- **Menus:** new rule: a page's "…" menu (and a row's context menu) always holds every action of that page,
+  including the ones that also sit as buttons in a toolbar or as swipe actions; the toolbar is only a shortcut.
+  Destructive actions last, in red.
+- **Phone toast:** no longer wraps after every word. It was centred with `left: 50%` + `translate`, which left it
+  only half the screen to lay out in; now `inset-inline: 0` + `margin-inline: auto` + `width: fit-content`.
+
 ## 2.9.3
 
 - **App icons:** UwUAuth has a sticker icon, an ID card on a clip with a photo and a gold check.
