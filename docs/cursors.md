@@ -19,16 +19,16 @@ follows Mousecape's format but has not been tried on a Mac yet.
 
 ## Rules
 
-- **Ink and rim:** dark ink `#1b1a1f` in a white rim of 1.4 units, equally wide
+- **Ink and rim:** dark ink `#1b1a1f` in a white rim of 1.1 units, equally wide
   everywhere. That keeps a pointer visible on light, dark and busy backgrounds.
-- **Round:** round stroke ends and corners, strokes at least 1.6 units wide.
+- **Round:** round stroke ends and corners, strokes at least 1 unit wide, bows are real arcs.
 - **Colour only where it says something:** rainbow while waiting and next to the
   arrow (help, place, person), red for "not available". The arrow, the hand and
   the resize pointers have no colour.
 - **Never colour alone:** every pointer can be told by its shape.
-- **Waiting:** rainbow sand runs through the hourglass for 3 seconds, then it
-  flips over in 0.6 seconds and starts again. Next to the arrow it is small: the
-  computer works, but you can go on.
+- **Waiting:** the NyuOS logo turns, one round takes 1.25 seconds (docs/system.md →
+  Logo loading). Next to the arrow it is small: the computer works, but you can go
+  on. Where the arc is coloured, no ink shows at its edges.
 - **Quiet:** nothing else moves, no trail, no glow, no shadow, no Nyu.
 
 ## In apps

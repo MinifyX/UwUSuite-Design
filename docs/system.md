@@ -9,7 +9,7 @@ window frames, file manager, settings, dialogs of the system. Apps use
 - **Neutral base:** greys without a pink tint. The system stays in the
   background; the apps bring the colour.
 - **Small colourful touches:** a bit of rainbow where the system waits or helps,
-  such as the sand in the hourglass. Small, rare, and never needed to understand
+  such as the arc of the turning logo. Small, rare, and never needed to understand
   something.
 - **No mascot:** names and symbols are plain ("Dateien", not a brand name). Nyu
   doesn't appear by herself. Who wants it more playful can choose that.
@@ -88,7 +88,9 @@ catches up, and it starts again.
   address from the router, the time from a server. Put it at the right end of the row, next to a line that says what
   it is waiting for.
 - Never make anything take longer to show it. If the start takes more than 10 s, the system shows its messages.
-- One at a time. Known progress keeps its bar, the mouse pointer keeps the hourglass.
+- One at a time. Known progress keeps its bar. The mouse pointer turns the same logo.
+- Ink and colour never lie on top of each other: draw ink only where the coloured arc leaves the ring free. Otherwise
+  a dark line shines through at the smooth edges.
 - With reduced motion, show the resting logo and the text.
 
 ## Website

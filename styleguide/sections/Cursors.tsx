@@ -5,8 +5,8 @@ import { Panel, Rules, Section, Sub } from "./ui";
 
 const DOWNLOAD = "https://github.com/MinifyX/UwUSuite-Design/releases/latest/download/";
 const SIZE = 64;
-/** The sand runs, the hourglass has not flipped yet. */
-const STILL = 24;
+/** Part of the ring is coloured, part is ink. */
+const STILL = 6;
 
 function Cursor({ name, running }: { name: string; running: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -32,7 +32,7 @@ export function Cursors() {
     <Section
       id="zeiger"
       title="Zeiger"
-      lead="Dunkel mit hellem Rand, damit sie überall zu sehen sind. Farbe gibt es nur, wo sie etwas sagt: beim Warten rieselt bunter Sand durch eine Sanduhr, die sich danach umdreht."
+      lead="Dunkel mit hellem Rand, damit sie überall zu sehen sind. Farbe gibt es nur, wo sie etwas sagt: beim Warten dreht das NyuOS-Logo seine Runden."
     >
       <Panel className="flex flex-col gap-5">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
@@ -46,7 +46,7 @@ export function Cursors() {
           ))}
         </ul>
         <Button className="self-start" onClick={() => setRunning((value) => !value)}>
-          {running ? "Sanduhr anhalten" : "Sanduhr laufen lassen"}
+          {running ? "Logo anhalten" : "Logo drehen lassen"}
         </Button>
       </Panel>
       <Sub title="Herunterladen">
@@ -69,7 +69,7 @@ export function Cursors() {
       </Sub>
       <Rules
         items={[
-          [true, `Regenbogen aus ${RAINBOW.length} Farben, nur klein: Sand, Fragezeichen, Ort, Person.`],
+          [true, `Regenbogen aus ${RAINBOW.length} Farben, nur klein: Logo, Fragezeichen, Ort, Person.`],
           [true, "Jeder Zeiger ist auch ohne Farbe an der Form zu erkennen."],
           [true, "Apps nutzen die CSS-Namen (pointer, text, wait …) und bekommen, was eingerichtet ist."],
           [false, "Keine eigenen Zeiger in Apps, keine Schweife, kein Leuchten, keine Nyu am Zeiger."],

@@ -1,5 +1,5 @@
 export declare const GRID: number;
-/** Steps of one turn of the hourglass. */
+/** Pictures of one round of the logo. */
 export declare const TURN: number;
 export declare const RAINBOW: string[];
 export declare const CURSORS: Record<string, { label: string; spot: [number, number] }>;

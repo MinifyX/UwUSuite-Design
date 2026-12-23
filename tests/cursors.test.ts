@@ -21,10 +21,27 @@ describe("pointers", () => {
       }
   });
 
-  it("look the same after a turn of the hourglass", () => {
+  it("look the same after a round of the logo", () => {
     const start = drawCursor("wait", 64, 0);
     const end = drawCursor("wait", 64, TURN);
-    for (let i = 3; i < start.length; i += 4) expect(Math.abs(start[i]! - end[i]!)).toBeLessThan(4);
+    for (let i = 0; i < start.length; i++) expect(Math.abs(start[i]! - end[i]!)).toBeLessThan(4);
+  });
+
+  it("let no ink shine through where the logo is coloured", () => {
+    // In the middle of a round nearly the whole ring is coloured.
+    const pixels = drawCursor("wait", 128, Math.floor(TURN / 2));
+    let checked = 0;
+    for (let y = 0; y < 128; y++)
+      for (let x = 0; x < 128; x++) {
+        const [dx, dy] = [x + 0.5 - 66, y + 0.5 - 66];
+        const middle = Math.hypot(dx, dy);
+        // Halfway from green to blue is 200, ink is 27. Left and below, away from both ends of the arc. The dot in the middle stays dark.
+        if (middle < 14 || middle > 42 || dx > -dy) continue;
+        const at = (y * 128 + x) * 4;
+        expect(Math.max(...pixels.slice(at, at + 3)), `at ${x},${y}`).toBeGreaterThan(190);
+        checked++;
+      }
+    expect(checked).toBeGreaterThan(1000);
   });
 
   it("scale the spot they point at", () => {

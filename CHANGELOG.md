@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Pointers:** finer strokes and a thinner rim, a round question mark, and the turning NyuOS logo instead of the
+  hourglass while waiting (docs/cursors.md).
+- **System look:** ink never shines through under the coloured arc of the logo (docs/system.md → Logo loading).
 - **System look:** the NyuOS logo as the loading symbol (docs/system.md → Logo loading).
 - **System look:** the rainbow line in the bar of nyuos.de glides to the next section (docs/system.md → Website).
 
