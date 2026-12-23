@@ -1200,10 +1200,13 @@ by width alone; the desktop layout does not change.
 - **Tab-Startseiten** (every tab's root page, iOS and Android alike): `<Screen
 largeTitle>` with the account avatar as `leading` (opens the account sheet),
   round `NavButton`s as `trailing` (search first, then the primary action),
-  the large title = the tab's name (collapses on scroll), then a `Segmented`
-  for the tab's sub-areas as the first child. No pills or date lines around the
-  title, no title-less root pages, no search button beside the tab bar. Details
-  in docs/mobile.md → Tab-Startseiten.
+  the large title = the tab's name (collapses on scroll), nothing else up top.
+  The tab's sub-areas are a `<Segmented size="large">` in `TabBar`'s `above`
+  slot, fixed right above the tab bar (44 px, body labels, hidden while
+  typing). Section and filter lists look like Mail's mailbox list (icon
+  tiles, counts, chevrons). No pills or date lines around the title, no
+  title-less root pages, no search button beside the tab bar. Details in
+  docs/mobile.md → Tab-Startseiten.
 - **iPhone (iOS 26):** a floating Liquid Glass tab bar capsule; a large title (34 pt, 750) that collapses into a small
   centred title; 44 px round glass toolbar buttons, the sheet's primary action
   pink; grouped inset lists (radius 26, 16 px from the edges, hairlines that

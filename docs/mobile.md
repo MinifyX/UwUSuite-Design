@@ -50,7 +50,7 @@ render.
 ## Tab-Startseiten (tab root pages)
 
 Every tab's root page on a phone has the same head, so switching tabs never
-moves the controls. Mail's "Postfächer" is the model. From top to bottom:
+moves the controls. Mail's "Postfächer" is the model. Top to bottom:
 
 1. **Navigation bar** (`<Screen largeTitle>`): `leading` = the account avatar
    (a round 44 px button, the same on every tab, opens the account sheet with
@@ -59,26 +59,36 @@ moves the controls. Mail's "Postfächer" is the model. From top to bottom:
    "+"); at most three.
 2. **Large title** = the tab's name ("Kalender", "Kontakte", "Pakete",
    "News", "Space"; Mail keeps "Postfächer"). It collapses into the small
-   centred title as the page scrolls (`Screen` does this).
-3. **`Segmented`** for the tab's sub-areas, as the first child of the
-   `Screen`, right under the title, 16 px from the edges (Kontakte: Heute |
-   Alle Kontakte | Kanäle; Space: Heute | Aufgaben | Notizen | Journal). Two
-   to four segments; it scrolls with the page. A tab without sub-areas leaves
-   it out. Picking a segment swaps the content below, never pushes a page.
-4. **Content**: grouped lists or cards.
+   centred title as the page scrolls (`Screen` does this). Nothing else up
+   top.
+3. **Content**: grouped lists or cards. A list of a tab's sections or filters
+   (Aufgaben: Heute, Bald, Geplant, Irgendwann; Space: Planer, Rückblick,
+   Sortiert) looks exactly like Mail's mailbox list: `GroupedList` /
+   `ListSection` / `ListRow` with a coloured icon tile (`iconTone`), the count
+   on the right and a chevron. Never small plain rows.
+4. **Segments** for the tab's sub-areas, at the bottom, right above the tab
+   bar, in thumb reach: `<TabBar above={<Segmented size="large" …/>}>`
+   (Kontakte: Heute | Alle Kontakte | Kanäle; Space: Heute | Aufgaben |
+   Notizen | Journal; News: its sections). Two to four segments, full width,
+   44 px tall, body-size labels. They stay put while the page scrolls (the
+   page gets room for them), respect the safe area and disappear while the
+   keyboard is up or search is open. Picking one swaps the content, never
+   pushes a page. A tab without sub-areas passes no `above`.
+5. **Tab bar**, the same width on every tab.
 
 Not on a tab root page: pills or buttons beside or above the title (a
-"Space" or "Quellen" pill), a date line above the title (put "Mittwoch, 23. Dezember" into the content or the `subtitle` if it matters), a page
-without a large title, a search button beside the tab bar (`TabBar`'s
-`search` prop stays for apps that have not moved yet, new tab roots don't use
-it). So the tab bar is equally wide on every tab and its labels are not cut
-("Kalend…").
+"Space" or "Quellen" pill), a pill that opens a sheet with the tab's areas,
+segments under the title, a date line above the title (put "Mittwoch, 23. Dezember" into the content or `subtitle` if it matters), a page without a
+large title, a search button beside the tab bar (`TabBar`'s `search` prop
+stays for apps that have not moved yet; new tab roots don't use it). So the
+tab bar is equally wide on every tab and its labels are not cut ("Kalend…").
 
-**Android:** the same `Screen` with the same props, no `searchBar`: it draws a
-Material 3 top app bar with the avatar at the start, icon buttons (search
-first) at the end, the large title under it that collapses into the 64 px
-bar, then the `Segmented`. The tab's "new" action stays the FAB. No
-hand-built header on either platform.
+**Android:** the same `Screen` and `TabBar` with the same props, no
+`searchBar`: a Material 3 top app bar with the avatar at the start, icon
+buttons (search first) at the end, the large title under it that collapses
+into the 64 px bar; the segments sit above the navigation bar. The tab's
+"new" action stays the FAB. No hand-built header or bottom bar on either
+platform.
 
 ## iPhone (iOS 26)
 
@@ -196,7 +206,7 @@ bare system form (first: UwULock's AutoFill sheet, `PasskeyProvider/`).
 | Component / hook                             | Notes                                                                                                                                                                                                                                                         |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `MobileShell`                                | `kind?` pins the device. Overlays portal into it                                                                                                                                                                                                              |
-| `TabBar`                                     | `tabs` (`{ id, label, icon, badge? }`), `value`, `onChange`, `search?` (`{ open, onOpenChange, value, onChange, placeholder? }`, iPhone), `platform?`                                                                                                         |
+| `TabBar`                                     | `tabs` (`{ id, label, icon, badge? }`), `value`, `onChange`, `search?` (`{ open, onOpenChange, value, onChange, placeholder? }`, iPhone), `above?` (the tab's `<Segmented size="large">`, fixed above the bar), `platform?`                                   |
 | `SearchButton`, `SearchField`                | The iPhone pieces `TabBar` uses; the field rises above the keyboard, Escape closes                                                                                                                                                                            |
 | `SearchBar`                                  | Android M3 search bar: `value`/`onChange` (an input) or `onActivate` (a button), `trailing` (avatar), `leading`, `inline`                                                                                                                                     |
 | `Screen`                                     | One page: `title`, `largeTitle`, `subtitle`, `leading`, `trailing`, `onBack` (+ edge/predictive back), `underRef`, `onRefresh` (pull to sync), `searchBar`                                                                                                    |

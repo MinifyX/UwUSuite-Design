@@ -2,14 +2,17 @@
 
 ## 2.10.0
 
-One head for every tab on the phone.
+One head for every tab on the phone, and the tab's sub-areas in thumb reach.
 
 - **Tab-Startseiten:** a new rule in docs/mobile.md and DESIGN.md. Every tab's root page is a `<Screen largeTitle>`
   with the account avatar on the left (on every tab, opens the account sheet), round `NavButton`s on the right
-  (search first, then the primary action), the tab's name as the large title, and a `Segmented` for the tab's
-  sub-areas right under it. No pills or date lines around the title, no search button beside the tab bar, so the tab
-  bar is equally wide on every tab. Android gets the same structure through `Screen`'s Material top app bar. Docs
-  only, no component changed.
+  (search first, then the primary action) and the tab's name as the large title. The tab's sub-areas sit at the
+  bottom, right above the tab bar. Section lists look like Mail's mailbox list. No pills or date lines around the
+  title, no search button beside the tab bar, so the tab bar is equally wide on every tab. Android gets the same
+  structure through `Screen` and `TabBar`.
+- **TabBar:** new `above` slot for the current tab's segments. Fixed above the bar, clear of the safe area, gone
+  while typing or searching; the page scrolls clear of it.
+- **Segmented:** new `size="large"`: full width, 44 px tall, body-size labels.
 
 ## 2.9.2
 

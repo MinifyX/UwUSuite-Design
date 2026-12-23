@@ -426,6 +426,31 @@
     right: calc(var(--uwu-safe-right) + 90px);
   }
 
+  /* A tab's sub-areas (TabBar `above`): right above the bar, in thumb reach, fixed while the page
+   scrolls. Gone while typing, so the keyboard keeps the room. */
+  .uwu-tabbar-above {
+    position: absolute;
+    right: calc(var(--uwu-safe-right) + 14px);
+    bottom: calc(max(12px, calc(var(--uwu-safe-bottom) - 10px)) + 72px);
+    left: calc(var(--uwu-safe-left) + 14px);
+    z-index: 50;
+  }
+
+  .uwu-tabbar-above[data-platform="android"] {
+    right: calc(var(--uwu-safe-right) + 16px);
+    bottom: calc(var(--uwu-safe-bottom) + 88px);
+    left: calc(var(--uwu-safe-left) + 16px);
+  }
+
+  .uwu-mshell[data-keyboard] .uwu-tabbar-above {
+    display: none;
+  }
+
+  /* The page scrolls clear of the segments too. */
+  .uwu-mshell:has(.uwu-tabbar-above) {
+    --uwu-screen-bottom: 170px;
+  }
+
   .uwu-tab {
     position: relative;
     display: grid;
