@@ -50,7 +50,8 @@ poses! {
     Muede = "muede", Schlaeft = "schlaeft", Traurig = "traurig", Erschrocken = "erschrocken",
     Box = "box", Brief = "brief", Spiegel = "spiegel", Notiz = "notiz", Schloss = "schloss",
     Terminal = "terminal", Monitor = "monitor", Ausweis = "ausweis", Lampe = "lampe",
-    Ordner = "ordner", Herz = "herz",
+    Ordner = "ordner", Herz = "herz", Laser = "laser", Briefkasten = "briefkasten",
+    Tresor = "tresor",
 }
 
 /// What a scene shows: a pose, the app's prop pose, or no Nyu at all (a real error).

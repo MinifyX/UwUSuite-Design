@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.0
+
+- **Nyu:** the painted prop poses `ordner`, `laser`, `briefkasten` and `tresor` (new in the Nyu repo).
+  `NYU_APP_POSES` gets UwUDocs (`ordner`, like UwUFiles), UwUKeygen (`laser`), UwUMail-Server
+  (`briefkasten`) and UwULock-Server (`tresor`); `uwu-gpui` knows them too. The styleguide shows them.
+
 ## 2.11.0
 
 - **App icons:** UwUSuite, UwUStatus and UwUPulse have sticker icons. UwUSuite shows four app tiles (the styleguide

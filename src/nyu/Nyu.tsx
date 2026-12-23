@@ -14,7 +14,7 @@ import { useState, useSyncExternalStore, type CSSProperties, type ReactNode } fr
  * The images are not part of this package; the styleguide has its own copies (docs/nyu.md).
  */
 
-/** Every pose in the Nyu repo's assets/: thirteen moods, eleven with an app's prop and seven for events. */
+/** Every pose in the Nyu repo's assets/: thirteen moods, fourteen with an app's prop and seven for events. */
 export const NYU_POSES = [
   "froh",
   "jubelt",
@@ -40,6 +40,9 @@ export const NYU_POSES = [
   "lampe",
   "ordner",
   "herz",
+  "laser",
+  "briefkasten",
+  "tresor",
   // Event poses for cameos, e.g. UwUMail.
   "weihnacht",
   "party",
@@ -63,7 +66,11 @@ export const NYU_APP_POSES = {
   UwUAuth: "ausweis",
   UwUStatus: "lampe",
   UwUFiles: "ordner",
+  UwUDocs: "ordner",
   UwUPulse: "herz",
+  UwUKeygen: "laser",
+  "UwUMail-Server": "briefkasten",
+  "UwULock-Server": "tresor",
 } as const satisfies Record<string, NyuPose>;
 
 /**
