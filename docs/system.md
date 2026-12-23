@@ -90,6 +90,11 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
   about 1 s.
 - **Never in the way:** a click, a key or scrolling skips it. It does not run with reduced motion or on a link to a
   section, on reload, on going back or when coming from a subpage. Nothing is stored in the browser without consent.
+- **Page text:** heading, text and bar fade in one after the other (1.2 s each, 0.25 s apart) while the ring lands.
+  Nothing pops in.
+- **Consent:** a small card at the bottom right, full width on phones, asks whether the browser may remember the
+  welcome. It comes only after the text is there. Both answers have the same size and colour. "Merken" stores one
+  entry, "Nicht merken" stores nothing. "Speicher-Einstellung" in the footer opens the card again.
 
 ## Measures
 
