@@ -25,7 +25,7 @@ use crate::{UwuThemeExt, tokens::size};
 
 macro_rules! poses {
     ($($variant:ident = $name:literal),* $(,)?) => {
-        /// Every pose of the suite: thirteen moods and one with each app's prop.
+        /// Every pose of the suite: thirteen moods and the props of the apps (no event poses).
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
         pub enum NyuPose { $($variant),* }
 
@@ -741,7 +741,7 @@ mod tests {
         for pose in NyuPose::ALL {
             assert_eq!(NyuPose::from_name(pose.name()), Some(*pose));
         }
-        assert_eq!(NyuPose::ALL.len(), 24);
+        assert_eq!(NyuPose::ALL.len(), 27);
     }
 
     #[test]
