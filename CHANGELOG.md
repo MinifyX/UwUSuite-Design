@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press).
+- **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
+  welcome of nyuos.de (docs/system.md → Website).
 
 ## 2.9.2
 

@@ -76,6 +76,20 @@ The ring and the dot of the NyuOS logo hang on springs. The same motion runs in 
 - **Turn:** a press on the ring sends the colour round once in 600 ms. A press during a turn finishes it faster
   instead of jumping back to the start. With reduced motion nothing moves.
 
+## Website
+
+nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at the top.
+
+- **Bar:** fixed 14 px below the top edge, 1240 px wide at most, corners 17 px, white at 78 % over a blur. The ring
+  and the name are on the left and lead back up, the links are on the right. A short rainbow line marks the
+  section on screen.
+- **Up to 820 px:** the links fold behind a menu button with three lines that turn into a cross. The open bar is
+  94 % white, each link is 54 px high. Choosing a link, Escape or a tap outside closes it.
+- **Welcome:** only on the first visit. On a dark ground the dot appears, the ring draws itself, the rainbow part
+  comes last, then "Willkommen bei NyuOS". After 3.5 s the ring flies onto the big one of the page in about 1 s.
+- **Never in the way:** a click, a key or scrolling skips it. It does not run with reduced motion or on a link to a
+  section. The browser keeps one entry so it does not come again; the privacy page names it.
+
 ## Measures
 
 | What                                   | Size  |
