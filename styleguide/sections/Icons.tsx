@@ -171,6 +171,8 @@ const APPS = [
   ["uwusweep", "UwUSweep", "Mülleimer"],
   ["uwudns", "UwUDNS", "Globus"],
   ["uwuauth", "UwUAuth", "Ausweis"],
+  ["uwustatus", "UwUStatus", "Statusseite"],
+  ["uwupulse", "UwUPulse", "Smartwatch"],
 ] as const;
 
 function AppGrid({ apps }: { apps: readonly (readonly [file: string, name: string, thing: string])[] }) {

@@ -5,6 +5,12 @@
 - **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
   welcome of nyuos.de with its consent card (docs/system.md → Website).
 
+## 2.11.0
+
+- **App icons:** UwUSuite, UwUStatus and UwUPulse have sticker icons. UwUSuite shows four app tiles (the styleguide
+  uses it as favicon and logo), UwUStatus a status page with uptime bars, one pink outage and a green check, UwUPulse
+  a smartwatch with a heart and a pulse line. Every app of the suite now has a v2 icon.
+
 ## 2.10.0
 
 One head for every tab on the phone, and the tab's sub-areas in thumb reach.
