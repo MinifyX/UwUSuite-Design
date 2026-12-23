@@ -92,6 +92,10 @@ describe("Nyu poses", () => {
   it("knows UwUFiles' folder pose, UwUPulse's heart and the SSH onboarding scenes", () => {
     expect(NYU_APP_POSES.UwUFiles).toBe("ordner");
     expect(NYU_APP_POSES.UwUPulse).toBe("herz");
+    expect(NYU_APP_POSES.UwUDocs).toBe("ordner");
+    expect(NYU_APP_POSES.UwUKeygen).toBe("laser");
+    expect(NYU_APP_POSES["UwUMail-Server"]).toBe("briefkasten");
+    expect(NYU_APP_POSES["UwULock-Server"]).toBe("tresor");
     expect([scenePose("design"), scenePose("assist")]).toEqual(["glitzer", "zeigt"]);
   });
 

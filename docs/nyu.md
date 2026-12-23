@@ -64,14 +64,16 @@ Moods: `froh`, `jubelt`, `glitzer`, `zwinkert`, `winkt`, `zeigt`, `guckt`, `lupe
 One pose per app with its prop, for welcome, onboarding and the about dialog (`app` in
 `setNyuPoses`):
 
-| App       | Pose      | App       | Pose       |
-| --------- | --------- | --------- | ---------- |
-| UwUSuite  | `box`     | UwUSSH    | `terminal` |
-| UwUMail   | `brief`   | UwURDP    | `monitor`  |
-| UwUMirror | `spiegel` | UwUAuth   | `ausweis`  |
-| UwUNotes  | `notiz`   | UwUStatus | `lampe`    |
-| UwULock   | `schloss` | UwUFiles  | `ordner`   |
-| UwUPulse  | `herz`    |           |            |
+| App            | Pose      | App            | Pose          |
+| -------------- | --------- | -------------- | ------------- |
+| UwUSuite       | `box`     | UwUSSH         | `terminal`    |
+| UwUMail        | `brief`   | UwURDP         | `monitor`     |
+| UwUMirror      | `spiegel` | UwUAuth        | `ausweis`     |
+| UwUNotes       | `notiz`   | UwUStatus      | `lampe`       |
+| UwULock        | `schloss` | UwUFiles       | `ordner`      |
+| UwUPulse       | `herz`    | UwUDocs        | `ordner`      |
+| UwUKeygen      | `laser`   | UwUMail-Server | `briefkasten` |
+| UwULock-Server | `tresor`  |                |               |
 
 Event poses for cameos (short scenes when something happens, e.g. UwUMail): `weihnacht`
 (letter + Santa hat, December), `party` (party hat + confetti: birthday, New Year), `nacht`
@@ -119,7 +121,7 @@ The SVG catalogue (`src/nyu/svg.ts`, `@uwusuite/design/nyu-svg`, the `nyu-*` cla
 `scripts/brand.mjs`; UwUMail keeps its cat envelope) and for the website until its redesign.
 
 Every app replaces its vector Nyu with the painted one when it moves to 2.x, also the extras.
-Hats and cameos now have painted poses (see the event poses above). The Pomodoro tomato, the keygen
-laser pad and the mirror animations still lack theirs: they get their own painted poses in the Nyu
+Hats, cameos and the keygen laser pad now have painted poses (`laser`). The Pomodoro tomato
+and the mirror animations still lack theirs: they get their own painted poses in the Nyu
 repo, never a vector copy in the app. Until a pose exists the app shows the outline there, so a
 missing picture is visible.

@@ -25,7 +25,7 @@ use crate::{UwuThemeExt, tokens::size};
 
 macro_rules! poses {
     ($($variant:ident = $name:literal),* $(,)?) => {
-        /// Every pose of the suite: thirteen moods and one with each app's prop.
+        /// Every pose of the suite: thirteen moods and the props of the apps (no event poses).
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
         pub enum NyuPose { $($variant),* }
 
@@ -50,7 +50,8 @@ poses! {
     Muede = "muede", Schlaeft = "schlaeft", Traurig = "traurig", Erschrocken = "erschrocken",
     Box = "box", Brief = "brief", Spiegel = "spiegel", Notiz = "notiz", Schloss = "schloss",
     Terminal = "terminal", Monitor = "monitor", Ausweis = "ausweis", Lampe = "lampe",
-    Ordner = "ordner", Herz = "herz",
+    Ordner = "ordner", Herz = "herz", Laser = "laser", Briefkasten = "briefkasten",
+    Tresor = "tresor",
 }
 
 /// What a scene shows: a pose, the app's prop pose, or no Nyu at all (a real error).
@@ -740,7 +741,7 @@ mod tests {
         for pose in NyuPose::ALL {
             assert_eq!(NyuPose::from_name(pose.name()), Some(*pose));
         }
-        assert_eq!(NyuPose::ALL.len(), 24);
+        assert_eq!(NyuPose::ALL.len(), 27);
     }
 
     #[test]

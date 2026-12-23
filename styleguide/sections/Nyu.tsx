@@ -1,9 +1,6 @@
 import { NYU_APP_POSES, NYU_POSES, NYU_SCENES, Nyu, NyuScene, type NyuSceneName } from "../../src";
 import { Code, Panel, Rules, Section, Sub } from "./ui";
 
-/** Planned for UwUFiles, not painted yet (docs/nyu.md). */
-const NOT_PAINTED = "ordner";
-
 export function NyuSection() {
   return (
     <Section
@@ -19,7 +16,7 @@ setNyuPoses(UWU_POSEN, { app: "brief" }); // einmal beim Start
 <EmptyState art={<NyuScene name="inbox" />} title="Posteingang leer" />`}</Code>
       <Sub title="Posen">
         <Panel className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-4">
-          {NYU_POSES.filter((pose) => pose !== NOT_PAINTED).map((pose) => (
+          {NYU_POSES.map((pose) => (
             <figure key={pose} className="flex flex-col items-center gap-1 text-center">
               <Nyu pose={pose} size={96} />
               <figcaption className="text-caption text-muted">{pose}</figcaption>
