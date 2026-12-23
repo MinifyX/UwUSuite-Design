@@ -47,12 +47,12 @@ describe("pointers", () => {
       pictures++;
     }
     expect(pictures).toBe(ani.readUInt32LE(ani.indexOf("anih") + 12));
-  });
+  }, 30_000); // renders every cursor frame: ~10 s on a busy machine
 
   it("stay within the 24 pictures macOS allows", () => {
     const cape: string = macCape();
     const counts = [...cape.matchAll(/<key>FrameCount<\/key>\s*<integer>(\d+)/g)].map((match) => Number(match[1]));
     expect(counts).toHaveLength(Object.values(MAC_NAMES as Record<string, string[]>).flat().length);
     expect(Math.max(...counts)).toBe(24);
-  });
+  }, 30_000); // renders every cursor frame: ~10 s on a busy machine
 });
