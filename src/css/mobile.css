@@ -446,9 +446,10 @@
     display: none;
   }
 
-  /* The page scrolls clear of the segments too. */
+  /* The page scrolls clear of the segments too, and Android's FAB sits above them, not on them. */
   .uwu-mshell:has(.uwu-tabbar-above) {
     --uwu-screen-bottom: 170px;
+    --uwu-fab-bottom: 156px;
   }
 
   .uwu-tab {

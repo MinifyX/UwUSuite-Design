@@ -11,7 +11,7 @@ One head for every tab on the phone, and the tab's sub-areas in thumb reach.
   title, no search button beside the tab bar, so the tab bar is equally wide on every tab. Android gets the same
   structure through `Screen` and `TabBar`.
 - **TabBar:** new `above` slot for the current tab's segments. Fixed above the bar, clear of the safe area, gone
-  while typing or searching; the page scrolls clear of it.
+  while typing or searching; the page scrolls clear of it, and the Android FAB moves up above it.
 - **Segmented:** new `size="large"`: full width, 44 px tall, body-size labels.
 
 ## 2.9.2
