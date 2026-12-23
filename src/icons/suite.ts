@@ -43,7 +43,7 @@ export const SUITE_ICON_NODES = {
     ["path", { d: "M12 16v5.5", key: "handle" }],
     ["path", { d: "M9 7.5a3.5 3.5 0 0 1 2.5-2", key: "shine" }],
   ],
-  /** Two devices with the sync arrows between them (UwUSync, settings sync). */
+  /** Two devices with the sync arrows between them (settings sync, vault sync). */
   "devices-sync": [
     ["rect", { x: "2.5", y: "4", width: "8", height: "12", rx: "2", key: "a" }],
     ["rect", { x: "13.5", y: "8", width: "8", height: "12", rx: "2", key: "b" }],

@@ -174,7 +174,6 @@ const APPS = [
 const OLD_APPS = [
   ["uwusuite", "UwUSuite", "Kiste"],
   ["uwuauth", "UwUAuth", "Ausweis"],
-  ["uwusync", "UwUSync", "Server"],
 ] as const;
 
 function AppGrid({ apps }: { apps: readonly (readonly [file: string, name: string, thing: string])[] }) {
