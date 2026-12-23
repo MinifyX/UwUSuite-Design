@@ -1,4 +1,4 @@
-<p align="center"><img src="brand/uwusuite-app-icon.svg" width="112" alt=""></p>
+<p align="center"><img src="brand/app-icons-v2/icons/uwusuite-app-icon.svg" width="112" alt=""></p>
 
 <h1 align="center">UwUSuite Design</h1>
 

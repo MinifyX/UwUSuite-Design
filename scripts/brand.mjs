@@ -3,7 +3,8 @@
 //   node scripts/brand.mjs
 //
 //   brand/uwusuite-symbol.svg     the box cat on her own, with the white die-cut edge
-//   brand/uwusuite-app-icon.svg   the box cat on the pastel tile (website, GitHub, store pages)
+//   brand/uwusuite-app-icon.svg   legacy box cat on the pastel tile; the UwUSuite icon is now
+//                                 brand/app-icons-v2/icons/uwusuite-app-icon.svg
 //
 // The SVGs carry the sticker-edge CSS inline, so renderers without the app's stylesheet (resvg in
 // `tauri icon`, browsers opening the file) draw the edge too.
