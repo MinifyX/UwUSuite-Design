@@ -85,10 +85,11 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
   section on screen.
 - **Up to 820 px:** the links fold behind a menu button with three lines that turn into a cross. The open bar is
   94 % white, each link is 54 px high. Choosing a link, Escape or a tap outside closes it.
-- **Welcome:** only on the first visit. On a dark ground the dot appears, the ring draws itself, the rainbow part
-  comes last, then "Willkommen bei NyuOS". After 3.5 s the ring flies onto the big one of the page in about 1 s.
+- **Welcome:** when somebody opens the page afresh. On a dark ground the dot appears, the ring draws itself, the
+  rainbow part comes last, then "Willkommen bei NyuOS". After 3.5 s the ring flies onto the big one of the page in
+  about 1 s.
 - **Never in the way:** a click, a key or scrolling skips it. It does not run with reduced motion or on a link to a
-  section. The browser keeps one entry so it does not come again; the privacy page names it.
+  section, on reload, on going back or when coming from a subpage. Nothing is stored in the browser without consent.
 
 ## Measures
 
