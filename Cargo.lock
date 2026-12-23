@@ -7893,7 +7893,7 @@ dependencies = [
 
 [[package]]
 name = "uwu-gpui"
-version = "2.9.2"
+version = "2.9.3"
 dependencies = [
  "gpui-kit",
  "gpui-pre-wgpu",
@@ -7904,14 +7904,14 @@ dependencies = [
 
 [[package]]
 name = "uwu-macos"
-version = "2.9.2"
+version = "2.9.3"
 dependencies = [
  "objc2 0.6.5",
 ]
 
 [[package]]
 name = "uwu-slint"
-version = "2.9.2"
+version = "2.9.3"
 dependencies = [
  "slint-build",
 ]
