@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.9.3
+
+- **App icons:** UwUAuth has a sticker icon, an ID card on a clip with a photo and a gold check.
+
 ## 2.9.2
 
 - **App icons:** UwUDNS has a sticker icon, a globe.
