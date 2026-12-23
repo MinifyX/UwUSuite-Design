@@ -128,7 +128,11 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
 
 Fonts are UwU Sans and, in the console, UwU Console. Curves, circles and check
 marks are always drawn with smooth edges, also in old programs that draw
-themselves.
+themselves. Icons are averaged when they shrink, pixels are never just dropped.
+
+When a program draws its own tabs, the system draws their frame: the active tab
+stands out by 2 px on every side, with a `control` border, a light inner edge
+and 4 px corners at the top. The other tabs get a `border` frame.
 
 ## Pointers
 
