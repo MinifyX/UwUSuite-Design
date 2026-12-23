@@ -54,7 +54,8 @@ with no release of its own: the change ships with the app's next release.
      `Icon` + `ICONS`.
    - An icon the vocabulary lacks goes into the package first.
 7. **Nyu (2.0):**
-   - Add `@minifyx/nyu` (private, from Git with a token in CI) and call
+   - Add `@minifyx/nyu` (public Git repo, no token; never commit the poses
+     into the app repo) and call
      `setNyuPoses(UWU_POSEN, { app: <prop pose> })` once before the first
      render ([nyu](nyu.md)).
    - Delete the app's own `components/nyu/` (`scenes.tsx`, `Nyu.tsx`,

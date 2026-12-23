@@ -6,10 +6,11 @@ edge, so she looks the same on light and dark ground.
 
 ## Where the pictures live
 
-The painted poses are made in the private repo `MinifyX/Nyu` (`@minifyx/nyu`, installed from Git
-with a token). Copies of the finished poses are public in `styleguide/public/nyu/`, for the
-styleguide (Lorin approved this on 2026-12-22). They are MinifyX's marks and **not** under the MIT
-licence ([brand.md](brand.md)). The rig and the sources stay in the private repo.
+The painted poses are made in the repo `MinifyX/Nyu` (`@minifyx/nyu`, installed from Git). The
+repo is public since 2026-12-23, without a licence: all rights reserved, Nyu is a mark of MinifyX and
+**not** under the MIT licence ([brand.md](brand.md)). No token is needed to fetch them. Copies of the
+finished poses are in `styleguide/public/nyu/`, for the styleguide (Lorin approved this on
+2026-12-22). App repos never commit the poses: builds get them from the Nyu repo.
 
 This package's tarball doesn't contain them. It knows only their names and draws whatever the app
 registers once at start:
@@ -21,9 +22,9 @@ import { UWU_POSEN } from "@minifyx/nyu/uwu";
 setNyuPoses(UWU_POSEN, { app: "brief" }); // the app's prop pose, see below
 ```
 
-A build that can't reach the private package, such as the UwUMail server built from its public
+A build that doesn't bundle the package, such as the UwUMail server built from its public
 (AGPL) source, loads them at run time instead. The official image copies the Nyu repo's `assets/`
-(with `uwu.json`) into a served folder in the private CI; a build without that folder shows no Nyu
+(with `uwu.json`) into a served folder in its CI; a build without that folder shows no Nyu
 at all, no outlines and no broken images:
 
 ```tsx
@@ -34,15 +35,15 @@ Without registration every `<Nyu>` is a labelled dashed outline, so a missing `s
 easy to spot (`missing: "none"` in `setNyuPoses` turns that off). The rig (WebGL, tracking,
 Live2D) stays in the Nyu repo and never comes into the apps.
 
-Release builds get the poses with the composite action `nyu-assets` and a secret `NYU_TOKEN`
-(fine-grained, Contents read-only on `MinifyX/Nyu` only). Without the secret the folder stays
-empty and the build has no Nyu:
+Builds get the poses with the composite action `nyu-assets`, no token or `NYU_TOKEN` secret
+needed (`token` stays as an optional input). If the fetch fails the folder stays empty and the build
+has no Nyu; `require: true` fails the build instead, which release builds should set:
 
 ```yaml
 - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@vX.Y.Z
   with:
-    token: ${{ secrets.NYU_TOKEN }}
     path: dist/nyu
+    require: true
 ```
 
 ## Parts

@@ -107,3 +107,7 @@ deploy.
 | Code                                 | MIT ([LICENSE](LICENSE))                            |
 | UwU Sans                             | SIL OFL 1.1 ([fonts/OFL.txt](fonts/OFL.txt))        |
 | Nyu, the app icons and the wordmarks | MinifyX's marks, see [docs/brand.md](docs/brand.md) |
+
+Nyu's painted poses live in the public [MinifyX/Nyu](https://github.com/MinifyX/Nyu) repo (all rights reserved).
+Builds fetch them with the `nyu-assets` action, no token needed ([docs/nyu.md](docs/nyu.md)); never commit them
+into an app repo.
