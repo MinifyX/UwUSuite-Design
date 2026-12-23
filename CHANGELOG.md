@@ -2,9 +2,24 @@
 
 ## Unreleased
 
+- **System look:** the NyuOS logo as the loading symbol (docs/system.md → Logo loading).
+- **System look:** the rainbow line in the bar of nyuos.de glides to the next section (docs/system.md → Website).
+
+## 2.12.0
+
+- **Nyu:** the painted prop poses `ordner`, `laser`, `briefkasten` and `tresor` (new in the Nyu repo).
+  `NYU_APP_POSES` gets UwUDocs (`ordner`, like UwUFiles), UwUKeygen (`laser`), UwUMail-Server
+  (`briefkasten`) and UwULock-Server (`tresor`); `uwu-gpui` knows them too. The styleguide shows them.
+
+## 2.11.0
+
+- **App icons:** UwUSuite, UwUStatus and UwUPulse have sticker icons. UwUSuite shows four app tiles (the styleguide
+  uses it as favicon and logo), UwUStatus a status page with uptime bars, one pink outage and a green check, UwUPulse
+  a smartwatch with a heart and a pulse line. Every app of the suite now has a v2 icon.
+  `brand/app-icons-v2/icons/uwusuite-app-icon.svg` is now the UwUSuite icon; `brand/uwusuite-app-icon.svg` (box cat)
+  is legacy and stays only until the website and apps switch.
 - **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
   welcome of nyuos.de with its consent card (docs/system.md → Website).
-- **System look:** the NyuOS logo as the loading symbol (docs/system.md → Logo loading).
 
 ## 2.10.0
 

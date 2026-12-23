@@ -8,6 +8,7 @@ without sparkles. There are no faces.
 
 | App       | Motif                                        |
 | --------- | -------------------------------------------- |
+| UwUSuite  | 2 × 2 app tiles, tipped a little             |
 | UwUMail   | open envelope with a letter, straight        |
 | UwUFiles  | closed folder with a tab                     |
 | UwUDocs   | document with a folded corner and a check    |
@@ -21,6 +22,8 @@ without sparkles. There are no faces.
 | UwUSweep  | trash can, lid open, an app tile dropping in |
 | UwUDNS    | globe                                        |
 | UwUAuth   | ID card on a clip, photo and a gold check    |
+| UwUStatus | status page with uptime bars, a green check  |
+| UwUPulse  | smartwatch with a heart and a pulse line     |
 
 - `icons/<app>-taskbar-icon.svg` is the object alone. Use it for the taskbar, the dock and the window icon.
 - `icons/<app>-app-icon.svg` is the object on the tile. Use it for stores, the website and launchers.
@@ -34,7 +37,6 @@ Still open:
 
 - simplified cuts for 16–20 px
 - mono symbols for the menu bar, tray, Linux symbolic icons and Android notifications
-- a UwUSuite icon
 - `uwu-icons` exports for MSIX unplated, Android adaptive and monochrome, and Linux hicolor
 - `.icon` files from Icon Composer
 - moving the icons into the app repos

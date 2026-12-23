@@ -52,6 +52,10 @@ const DEFS =
     0.8,
     1,
   ) +
+  lg("mint", [
+    [0, "#D2F9E3"],
+    [1, "#6FE3A4"],
+  ]) +
   lg("gold", [
     [0, "#FFE9A6"],
     [1, "#FFC94A"],
@@ -90,6 +94,9 @@ const spark = (x, y, s) =>
   `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20Z" fill="url(#gold)" stroke="#2F2438" stroke-width="${5 / s}" stroke-linejoin="round"/>`;
 const heart = (x, y, s) =>
   `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-14 -12 -40 2 -26 22 L0 46 L26 22 C40 2 14 -12 0 6Z" fill="url(#heart)" stroke="#2F2438" stroke-width="${8 / s}" stroke-linejoin="round"/>`;
+// A white check with the ink outline around it.
+const check = (d, w = 30) =>
+  `<path d="${d}" fill="none" stroke="#2F2438" stroke-width="${w + 22}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const lines = (x, y, rows) =>
   rows
     .map(([dx, w, c], i) => `<rect x="${x + dx}" y="${y + i * 38}" width="${w}" height="18" rx="9" fill="${c}"/>`)
@@ -103,6 +110,24 @@ const phone = (x, y, w = 180, h = 300, inner = "") => `
   <rect x="${x + w / 2 - w * 0.15}" y="${y + h * 0.04}" width="${w * 0.3}" height="${h * 0.033}" rx="5" fill="#B25478" opacity="0.6"/>${inner}`;
 
 const APPS = {
+  // 2 × 2 app tiles, tipped a little: every app of the suite in one place.
+  uwusuite: `<g transform="rotate(-6 256 256)">
+      <rect x="92" y="92" width="152" height="152" rx="42" fill="url(#front)" ${O}/>
+      <rect x="92" y="92" width="152" height="52" rx="26" fill="url(#shine)" opacity="0.45"/>
+      <path transform="translate(168 146) scale(1.25)" d="M0 6 C-14 -12 -40 2 -26 22 L0 46 L26 22 C40 2 14 -12 0 6Z" fill="url(#paper)" stroke="#2F2438" stroke-width="6.4" stroke-linejoin="round"/>
+      <rect x="268" y="92" width="152" height="152" rx="42" fill="url(#paper)" ${O}/>
+      ${lines(300, 130, [
+        [0, 72, P],
+        [0, 88, G],
+        [0, 56, G],
+      ])}
+      <rect x="92" y="268" width="152" height="152" rx="42" fill="url(#back)" ${O}/>
+      <path d="M128 312 L162 340 L128 368" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="176" y="358" width="40" height="20" rx="10" fill="#fff"/>
+      <rect x="268" y="268" width="152" height="152" rx="42" fill="url(#paper2)" ${O}/>
+      ${spark(344, 344, 2.1)}
+    </g>`,
+
   uwumail: `<path d="M52 198 L226 70 a50 50 0 0 1 60 0 L460 198Z" fill="url(#back)"/>
     <rect x="52" y="150" width="408" height="280" rx="48" fill="url(#back)"/>
     <rect x="112" y="70" width="288" height="270" rx="24" fill="url(#paper)" ${O}/>
@@ -235,10 +260,34 @@ const APPS = {
     ])}
     <circle cx="384" cy="356" r="56" fill="url(#gold)" ${O}/>
     <path d="M356 358 L376 378 L412 338" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`,
+  // Status page: a window with uptime bars, one short pink outage, and a green check: all up.
+  uwustatus: `<rect x="44" y="84" width="424" height="320" rx="46" fill="url(#front)" ${O}/>
+    <rect x="44" y="84" width="424" height="70" rx="35" fill="url(#shine)" opacity="0.4"/>
+    ${[92, 124, 156].map((x) => `<circle cx="${x}" cy="118" r="11" fill="#fff" opacity="0.75"/>`).join("")}
+    <rect x="76" y="148" width="360" height="224" rx="26" fill="url(#paper)" ${O}/>
+    ${[0, 1, 2, 3, 4, 5, 6, 7]
+      .map(
+        (i) =>
+          `<rect x="${108 + i * 38}" y="${i === 5 ? 218 : 190}" width="24" height="${i === 5 ? 62 : 90}" rx="12" fill="${i === 5 ? P : "#6FE3A4"}"/>`,
+      )
+      .join("")}
+    ${lines(108, 312, [[0, 150, G]])}
+    <circle cx="396" cy="390" r="70" fill="url(#mint)" ${O}/>
+    ${check("M362 392 L386 416 L430 366", 22)}`,
+  // Smartwatch: the pulse from the wrist, a heart and a pulse line on the display.
+  uwupulse: `<rect x="184" y="34" width="144" height="120" rx="30" fill="url(#back)"/>
+    <rect x="184" y="358" width="144" height="120" rx="30" fill="url(#back)"/>
+    <rect x="368" y="204" width="34" height="70" rx="14" fill="url(#metal)" ${O}/>
+    <rect x="118" y="114" width="264" height="284" rx="80" fill="url(#front)" ${O}/>
+    <rect x="118" y="114" width="264" height="70" rx="35" fill="url(#shine)" opacity="0.4"/>
+    <rect x="146" y="142" width="208" height="228" rx="58" fill="url(#screen)" ${O}/>
+    ${heart(256, 184, 1.35)}
+    <path d="M176 306 H222 L238 274 L258 336 L276 290 L288 306 H326" fill="none" stroke="#FF9DC0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 
 // One or two sparkles or a heart on the tile, arranged differently for every app.
 const PROPS = {
+  uwusuite: spark(440, 92, 1.1) + heart(80, 430, 0.7),
   uwuauth: spark(84, 94, 1.1) + heart(438, 96, 0.7),
   uwudns: spark(438, 92, 1.1) + heart(82, 428, 0.7),
   uwumail: spark(438, 92, 1.2) + spark(78, 102, 0.7) + heart(436, 418, 0.7),
@@ -252,6 +301,8 @@ const PROPS = {
   uwukeygen: spark(436, 94, 1.1) + heart(84, 424, 0.7),
   uwumouse: spark(434, 94, 1.0) + spark(84, 424, 0.8),
   uwusweep: spark(82, 94, 1.1) + heart(438, 432, 0.7),
+  uwustatus: spark(440, 88, 1.0) + heart(80, 440, 0.65),
+  uwupulse: spark(84, 94, 1.1) + heart(436, 430, 0.65),
 };
 
 const wrap = (b) =>
@@ -280,8 +331,8 @@ const bar = (bg, size) =>
   `<div style="background:${bg};padding:10px 16px;display:flex;gap:${size / 2 + 6}px;align-items:center">${names
     .map((n) => `<img width=${size} height=${size} src="${D}${n}-taskbar-icon.svg">`)
     .join("")}</div>`;
-let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1430px">
-  <div style="display:grid;grid-template-columns:repeat(13,1fr);gap:8px;padding:14px">${names
+let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:${names.length * 110}px">
+  <div style="display:grid;grid-template-columns:repeat(${names.length},1fr);gap:8px;padding:14px">${names
     .map(
       (n) =>
         `<div style="text-align:center;font-size:12px"><img width=100 src="${D}${n}-app-icon.svg"><div>${label(n)}</div></div>`,

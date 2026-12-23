@@ -157,6 +157,7 @@ export function Icons() {
 
 /** Drawn by brand/app-icons-v2/generate.mjs. */
 const APPS = [
+  ["uwusuite", "UwUSuite", "App-Kacheln"],
   ["uwumail", "UwUMail", "Umschlag"],
   ["uwufiles", "UwUFiles", "Ordner"],
   ["uwudocs", "UwUDocs", "Dokument"],
@@ -170,9 +171,9 @@ const APPS = [
   ["uwusweep", "UwUSweep", "Mülleimer"],
   ["uwudns", "UwUDNS", "Globus"],
   ["uwuauth", "UwUAuth", "Ausweis"],
+  ["uwustatus", "UwUStatus", "Statusseite"],
+  ["uwupulse", "UwUPulse", "Smartwatch"],
 ] as const;
-/** Still the old icons with the vector Nyu. */
-const OLD_APPS = [["uwusuite", "UwUSuite", "Kiste"]] as const;
 
 function AppGrid({ apps }: { apps: readonly (readonly [file: string, name: string, thing: string])[] }) {
   return (
@@ -218,9 +219,6 @@ export function AppIcons() {
             </div>
           ))}
         </div>
-      </Sub>
-      <Sub title="Noch im alten Stil">
-        <AppGrid apps={OLD_APPS} />
       </Sub>
       <Rules
         items={[

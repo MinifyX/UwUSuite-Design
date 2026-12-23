@@ -87,9 +87,25 @@
     "width": 199,
     "height": 256
   },
+  "ordner": {
+    "width": 172,
+    "height": 256
+  },
   "herz": {
     "width": 204,
     "height": 256
+  },
+  "laser": {
+    "width": 256,
+    "height": 252
+  },
+  "briefkasten": {
+    "width": 256,
+    "height": 236
+  },
+  "tresor": {
+    "width": 256,
+    "height": 186
   },
   "weihnacht": {
     "width": 168,
