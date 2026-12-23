@@ -42,15 +42,15 @@ high_contrast).apply(cx)` switches both this crate and gpui-component.
 
 ## Nyu
 
-The painted poses are private and never go into this crate (docs/nyu.md). The app registers them
+The painted poses (public `MinifyX/Nyu`, all rights reserved) never go into this crate (docs/nyu.md). The app registers them
 once; registering reads nothing, `uwu.json` is read when the first Nyu is drawn and each picture is
 loaded and decoded in the background the first time it is on screen, so start-up stays as it is.
 
 ```rust
 use uwu_gpui::{nyu, NyuPose, NyuPoses};
-// A folder the private build fills with the Nyu repo's assets/ (missing folder: no Nyu at all) …
+// A folder the build fills with the Nyu repo's assets/ (missing folder: no Nyu at all) …
 nyu::set_poses(NyuPoses::dir(exe_dir.join("nyu")).app(NyuPose::Notiz), cx);
-// … or bytes a private crate embeds: fn file(name: &str) -> Option<&'static [u8]>
+// … or bytes a crate embeds: fn file(name: &str) -> Option<&'static [u8]>
 nyu::set_poses(NyuPoses::embedded(nyu_assets::file).app(NyuPose::Notiz), cx);
 nyu::set_mode(saved_mode, cx); // NyuMode::Normal | Ruhig | Aus, stored by the app
 ```
@@ -74,7 +74,7 @@ is a dashed outline with the pose name.
 ```sh
 cargo run -p uwu-gpui --example gallery
 cargo test -p uwu-gpui     # renders the gallery offscreen, light + dark, into target/tmp/*.png
-# with the private poses: UWU_NYU_DIR=<Nyu repo>/assets for the gallery and the Nyu mode test
+# with the poses: UWU_NYU_DIR=<Nyu repo>/assets for the gallery and the Nyu mode test
 ```
 
 The screenshot test needs a Vulkan driver; without a GPU, Mesa's lavapipe (`mesa-vulkan-drivers`)
