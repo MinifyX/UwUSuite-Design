@@ -98,6 +98,9 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
 - **Bar:** fixed 14 px below the top edge, 1240 px wide at most, corners 17 px, white at 78 % over a blur. The ring
   and the name are on the left and lead back up, the links are on the right. A short rainbow line marks the
   section on screen.
+- **Rainbow line:** 20 × 3 px. When the section changes it glides to the next link instead of jumping. The front end
+  leads (0.36 s), the back end catches up (0.56 s), and both swing over a little. It fades in at the first section
+  and out at the top of the page. With reduced motion it changes place at once.
 - **Up to 820 px:** the links fold behind a menu button with three lines that turn into a cross. The open bar is
   94 % white, each link is 54 px high. Choosing a link, Escape or a tap outside closes it.
 - **Welcome:** when somebody opens the page afresh. On a dark ground the dot appears, the ring draws itself, the
