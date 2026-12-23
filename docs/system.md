@@ -76,6 +76,21 @@ The ring and the dot of the NyuOS logo hang on springs. The same motion runs in 
 - **Turn:** a press on the ring sends the colour round once in 600 ms. A press during a turn finishes it faster
   instead of jumping back to the start. With reduced motion nothing moves.
 
+## Logo loading
+
+The NyuOS logo is also the loading symbol of the system. The coloured arc grows once around the ring, then its end
+catches up, and it starts again.
+
+- One round takes 1.25 s, twice as long as after a press. Both ends of the arc only ever move forward, and every
+  round starts and ends with the resting logo.
+- The ring is ink on light ground and white on dark ground. It works from 24 px up.
+- Use it only while something is really waiting: the start of the system (96 px, with "NyuOS startet" below), an
+  address from the router, the time from a server. Put it at the right end of the row, next to a line that says what
+  it is waiting for.
+- Never make anything take longer to show it. If the start takes more than 10 s, the system shows its messages.
+- One at a time. Known progress keeps its bar, the mouse pointer keeps the hourglass.
+- With reduced motion, show the resting logo and the text.
+
 ## Website
 
 nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at the top.

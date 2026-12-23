@@ -4,6 +4,7 @@
 
 - **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
   welcome of nyuos.de with its consent card (docs/system.md → Website).
+- **System look:** the NyuOS logo as the loading symbol (docs/system.md → Logo loading).
 
 ## 2.10.0
 
