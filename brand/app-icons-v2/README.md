@@ -19,6 +19,7 @@ without sparkles. There are no faces.
 | uwukeygen | key, tilted                                  |
 | UwUMouse  | mouse with chevrons left and right           |
 | UwUSweep  | trash can, lid open, an app tile dropping in |
+| UwUDNS    | globe                                        |
 
 - `icons/<app>-taskbar-icon.svg` is the object alone. Use it for the taskbar, the dock and the window icon.
 - `icons/<app>-app-icon.svg` is the object on the tile. Use it for stores, the website and launchers.

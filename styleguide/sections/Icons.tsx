@@ -168,6 +168,7 @@ const APPS = [
   ["uwukeygen", "UwUKeygen", "Schlüssel"],
   ["uwumouse", "UwUMouse", "Maus"],
   ["uwusweep", "UwUSweep", "Mülleimer"],
+  ["uwudns", "UwUDNS", "Globus"],
 ] as const;
 /** Still the old icons with the vector Nyu. */
 const OLD_APPS = [
