@@ -1,17 +1,17 @@
-# Nyu's painted poses for a release build. They come from the private MinifyX/Nyu and
-# are not part of this package (docs/nyu.md): the release workflow fetches them with a read-only token and
-# ships them in its build (docs/nyu.md). Without a token the folder stays empty and the app simply
-# shows no Nyu.
+# Nyu's painted poses for a build. They come from the public MinifyX/Nyu (all rights reserved, Nyu is
+# a mark of MinifyX) and are not part of this package (docs/nyu.md): the workflow fetches them at build
+# time and ships them in its build. Never commit the poses into an app repo. No token needed; if the
+# fetch fails the folder stays empty and the app shows no Nyu, unless `require: true` fails the build.
 #
-#   - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@v2.5.0
+#   - uses: MinifyX/UwUSuite-Design/.github/actions/nyu-assets@vX.Y.Z
 #     with:
-#       token: ${{ secrets.NYU_TOKEN }}   # fine-grained, Contents read-only on MinifyX/Nyu only
 #       path: dist/nyu
+#       require: true   # release builds: fail instead of shipping without Nyu
 name: Nyu assets
-description: Copies Nyu's poses (*.webp and uwu.json) from the private Nyu repo into a folder.
+description: Copies Nyu's poses (*.webp and uwu.json) from the public Nyu repo into a folder.
 inputs:
   token:
-    description: Read-only token for MinifyX/Nyu. Empty means no Nyu.
+    description: Optional token for MinifyX/Nyu. Empty uses the workflow's own token (the repo is public).
     required: false
     default: ""
   path:
@@ -21,6 +21,10 @@ inputs:
     description: The Nyu repo's branch or tag.
     required: false
     default: main
+  require:
+    description: "'true' fails the step when the poses can't be fetched. Otherwise the build just has no Nyu."
+    required: false
+    default: "false"
 outputs:
   found:
     description: "'true' when the poses were copied."
@@ -29,12 +33,12 @@ runs:
   using: composite
   steps:
     - name: Checkout Nyu
-      if: ${{ inputs.token != '' }}
+      continue-on-error: ${{ inputs.require != 'true' }}
       uses: actions/checkout@v5
       with:
         repository: MinifyX/Nyu
         ref: ${{ inputs.ref }}
-        token: ${{ inputs.token }}
+        token: ${{ inputs.token || github.token }}
         path: .nyu-src
         sparse-checkout: assets
         persist-credentials: false
@@ -43,15 +47,20 @@ runs:
       shell: bash
       env:
         DEST: ${{ inputs.path }}
+        REQUIRE: ${{ inputs.require }}
       run: |
         mkdir -p -- "$DEST"
-        if [ ! -d .nyu-src/assets ]; then
-          echo "No Nyu token: the build has no Nyu."
-          echo "found=false" >> "$GITHUB_OUTPUT"
-          exit 0
+        if [ -d .nyu-src/assets ]; then
+          # Regular files only: a symlink in the Nyu repo must not pull a runner file into the build.
+          find .nyu-src/assets -maxdepth 1 -type f \( -name '*.webp' -o -name uwu.json \) -exec cp -- {} "$DEST"/ \;
         fi
-        # Regular files only: a symlink in the Nyu repo must not pull a runner file into the build.
-        find .nyu-src/assets -maxdepth 1 -type f \( -name '*.webp' -o -name uwu.json \) -exec cp -- {} "$DEST"/ \;
         rm -rf .nyu-src
-        test -f "$DEST/uwu.json"
-        echo "found=true" >> "$GITHUB_OUTPUT"
+        if [ -f "$DEST/uwu.json" ]; then
+          echo "found=true" >> "$GITHUB_OUTPUT"
+        elif [ "$REQUIRE" = true ]; then
+          echo "::error::Nyu poses not found (MinifyX/Nyu assets/uwu.json)."
+          exit 1
+        else
+          echo "::warning::Nyu poses not found: the build has no Nyu."
+          echo "found=false" >> "$GITHUB_OUTPUT"
+        fi
