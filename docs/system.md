@@ -50,6 +50,18 @@ Rainbow, in this order and back to the start: `#ff4d8d`, `#ff9a3c`, `#ffd93b`,
 - Don't use it to carry meaning: a warning is `danger` with a symbol and words.
 - Don't let two of them move side by side.
 
+## Tint
+
+The user can put everything into one colour, as on Apple's systems. It is off by default and set under
+Darstellung: eight colours and one of their own.
+
+- **Icons** keep their shape: dark parts become a dark shade of the colour, light parts almost white. The files
+  don't change, only the drawing.
+- **Accent** takes the colour, darkened until white text on it reaches 4.5:1.
+- **Surfaces** take a hint of it: surface 4 %, canvas 9 %, elevated 16 %, hairline 17 %, border 28 %, control
+  59 %. Very dark colours are lightened first, so `muted` text keeps at least 3.9:1 there.
+- **Not tinted:** text, `danger`, the window buttons, wallpapers and the logo.
+
 ## Measures
 
 | What                                   | Size  |

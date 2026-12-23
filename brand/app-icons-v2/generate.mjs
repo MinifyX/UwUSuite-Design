@@ -214,10 +214,17 @@ const APPS = {
       <rect x="84" y="150" width="324" height="50" rx="25" fill="url(#back)" ${O}/>
       <path d="M112 162 H380" stroke="#fff" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round"/>
     </g>`,
+
+  // Globe: a name leads to its place in the net.
+  uwudns: `<circle cx="256" cy="256" r="198" fill="url(#front)" ${O}/>
+    <ellipse cx="256" cy="256" rx="88" ry="190" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="18"/>
+    <path d="M66 256 H446 M94 162 H418 M94 350 H418" fill="none" stroke="#fff" stroke-opacity="0.9" stroke-width="18" stroke-linecap="round"/>
+    <ellipse cx="214" cy="122" rx="104" ry="44" fill="url(#shine)" opacity="0.5"/>`,
 };
 
 // One or two sparkles or a heart on the tile, arranged differently for every app.
 const PROPS = {
+  uwudns: spark(438, 92, 1.1) + heart(82, 428, 0.7),
   uwumail: spark(438, 92, 1.2) + spark(78, 102, 0.7) + heart(436, 418, 0.7),
   uwufiles: spark(84, 92, 1.1) + heart(434, 96, 0.7),
   uwudocs: spark(80, 96, 1.1) + heart(440, 92, 0.65),
@@ -257,8 +264,8 @@ const bar = (bg, size) =>
   `<div style="background:${bg};padding:10px 16px;display:flex;gap:${size / 2 + 6}px;align-items:center">${names
     .map((n) => `<img width=${size} height=${size} src="${D}${n}-taskbar-icon.svg">`)
     .join("")}</div>`;
-let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1210px">
-  <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:8px;padding:14px">${names
+let h = `<html><body style="margin:0;font-family:Segoe UI,sans-serif;background:#fff;width:1320px">
+  <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:8px;padding:14px">${names
     .map(
       (n) =>
         `<div style="text-align:center;font-size:12px"><img width=100 src="${D}${n}-app-icon.svg"><div>${label(n)}</div></div>`,

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.9.2
+
+- **App icons:** UwUDNS has a sticker icon, a globe.
+- **System look:** one colour for app icons and system surfaces when the user wants it, off by default
+  (docs/system.md → Tint).
+
 ## 2.9.1
 
 The app icons are soft pink instead of magenta.
