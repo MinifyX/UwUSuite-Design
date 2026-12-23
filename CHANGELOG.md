@@ -7,7 +7,8 @@
   (docs/system.md → Measures).
 - **Pointers:** finer strokes and a thinner rim, a round question mark, and the turning NyuOS logo instead of the
   hourglass while waiting (docs/cursors.md).
-- **System look:** fields, calendar, list headers, dragging and wizards (docs/system.md → Fields, calendar and wizards).
+- **System look:** fields, calendar, list headers, dragging, selected pictures and wizards (docs/system.md →
+  Fields, calendar and wizards).
 - **System look:** ink never shines through under the coloured arc of the logo (docs/system.md → Logo loading).
 
 ## 2.12.1
