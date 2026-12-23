@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.10.0
+
+One head for every tab on the phone.
+
+- **Tab-Startseiten:** a new rule in docs/mobile.md and DESIGN.md. Every tab's root page is a `<Screen largeTitle>`
+  with the account avatar on the left (on every tab, opens the account sheet), round `NavButton`s on the right
+  (search first, then the primary action), the tab's name as the large title, and a `Segmented` for the tab's
+  sub-areas right under it. No pills or date lines around the title, no search button beside the tab bar, so the tab
+  bar is equally wide on every tab. Android gets the same structure through `Screen`'s Material top app bar. Docs
+  only, no component changed.
+
 ## 2.9.2
 
 - **App icons:** UwUDNS has a sticker icon, a globe.

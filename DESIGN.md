@@ -1194,12 +1194,17 @@ by width alone; the desktop layout does not change.
 
 - **Pattern:** a bottom tab bar with 3–5 tabs (settings last), an overview
   page of grouped lists instead of a drawer, "+" top right on iOS or a FAB on
-  Android, the account avatar top left on iOS or at the end of the search bar
-  on Android, grouped inset lists for detail and edit (tap copies, with a toast
+  Android, the account avatar top left on every tab root page, grouped inset lists for detail and edit (tap copies, with a toast
   and a haptic tick), swipe back, swipe actions, long press for a context
   menu, pull to sync.
-- **iPhone (iOS 26):** a floating Liquid Glass tab bar capsule with a round
-  glass search button; a large title (34 pt, 750) that collapses into a small
+- **Tab-Startseiten** (every tab's root page, iOS and Android alike): `<Screen
+largeTitle>` with the account avatar as `leading` (opens the account sheet),
+  round `NavButton`s as `trailing` (search first, then the primary action),
+  the large title = the tab's name (collapses on scroll), then a `Segmented`
+  for the tab's sub-areas as the first child. No pills or date lines around the
+  title, no title-less root pages, no search button beside the tab bar. Details
+  in docs/mobile.md → Tab-Startseiten.
+- **iPhone (iOS 26):** a floating Liquid Glass tab bar capsule; a large title (34 pt, 750) that collapses into a small
   centred title; 44 px round glass toolbar buttons, the sheet's primary action
   pink; grouped inset lists (radius 26, 16 px from the edges, hairlines that
   start where the text starts, chevrons); bottom sheets with a grabber and
@@ -1208,8 +1213,8 @@ by width alone; the desktop layout does not change.
   sidebar | list | detail, details beside the list (never a pushed page),
   centred 560 px form sheets, ⌘F and ⌘N.
 - **Android (Material 3):** a full-width bottom navigation bar with a 64 × 32
-  pill indicator in `m3-indicator`, a search bar on root pages and a 64 px top
-  app bar on pushed pages, surfaces in pink-derived tones (`m3-surface`
+  pill indicator in `m3-indicator`, the Tab-Startseiten top app bar on root
+  pages and a 64 px top app bar on pushed pages, surfaces in pink-derived tones (`m3-surface`
   #fff8fa, `m3-container` #f9eef3, `m3-container-high` #f4e6ec, `m3-indicator`
   #ffd9e5; dark #191115, #261c21, #31252b, #5c1f39), rows with 2 px gaps and no
   chevrons, pink section headers, a 56 px FAB, full-screen edit dialogs,

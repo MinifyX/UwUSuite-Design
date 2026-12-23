@@ -37,8 +37,9 @@ render.
   lists (all/due, favourites, types, folders, spaces, extras). Phones have no
   sidebar drawer.
 - **New:** "+" top right in the navigation bar on iOS, a FAB on Android.
-- **Account:** the avatar top left on iOS, at the end of the search bar on
-  Android. It opens the account switcher (a sheet).
+- **Account:** the avatar top left on every tab's root page, on iOS and
+  Android. It opens the account sheet (accounts, security/app lock,
+  settings). See [Tab-Startseiten](#tab-startseiten-tab-root-pages).
 - **Detail and edit:** grouped inset lists. Tapping a field copies it, with a
   toast and a haptic tick.
 - **Gestures:** back by swiping from the edge, swipe actions on rows,
@@ -46,10 +47,44 @@ render.
 - **Updates:** no update settings on iOS (the App Store updates). Android keeps
   the update check, because the APK comes from GitHub.
 
+## Tab-Startseiten (tab root pages)
+
+Every tab's root page on a phone has the same head, so switching tabs never
+moves the controls. Mail's "Postfächer" is the model. From top to bottom:
+
+1. **Navigation bar** (`<Screen largeTitle>`): `leading` = the account avatar
+   (a round 44 px button, the same on every tab, opens the account sheet with
+   accounts, "Sicherheit"/app lock and settings). `trailing` = round
+   `NavButton`s, search first, then the tab's primary action ("Verfassen",
+   "+"); at most three.
+2. **Large title** = the tab's name ("Kalender", "Kontakte", "Pakete",
+   "News", "Space"; Mail keeps "Postfächer"). It collapses into the small
+   centred title as the page scrolls (`Screen` does this).
+3. **`Segmented`** for the tab's sub-areas, as the first child of the
+   `Screen`, right under the title, 16 px from the edges (Kontakte: Heute |
+   Alle Kontakte | Kanäle; Space: Heute | Aufgaben | Notizen | Journal). Two
+   to four segments; it scrolls with the page. A tab without sub-areas leaves
+   it out. Picking a segment swaps the content below, never pushes a page.
+4. **Content**: grouped lists or cards.
+
+Not on a tab root page: pills or buttons beside or above the title (a
+"Space" or "Quellen" pill), a date line above the title (put "Mittwoch, 23. Dezember" into the content or the `subtitle` if it matters), a page
+without a large title, a search button beside the tab bar (`TabBar`'s
+`search` prop stays for apps that have not moved yet, new tab roots don't use
+it). So the tab bar is equally wide on every tab and its labels are not cut
+("Kalend…").
+
+**Android:** the same `Screen` with the same props, no `searchBar`: it draws a
+Material 3 top app bar with the avatar at the start, icon buttons (search
+first) at the end, the large title under it that collapses into the 64 px
+bar, then the `Segmented`. The tab's "new" action stays the FAB. No
+hand-built header on either platform.
+
 ## iPhone (iOS 26)
 
-- **Tab bar:** a floating Liquid Glass capsule at the bottom; a round glass
-  search button sits right of it. Searching replaces the bar with a round
+- **Tab bar:** a floating Liquid Glass capsule at the bottom. Search is a
+  `NavButton` top right on tab root pages (older apps: a round glass search
+  button right of the bar). Searching replaces the bar with a round
   back button and the search field in one row, riding on top of the keyboard.
   iOS scrolls the page for the keyboard instead of resizing it, so
   `MobileShell` follows the visible part (`visualViewport`, `data-keyboard`,
@@ -93,8 +128,9 @@ render.
 
 - **Navigation bar:** full width at the bottom, a 64 × 32 pill indicator
   behind the active icon (`m3-indicator`), labels under the icons.
-- **Top:** a search bar with the account avatar at its end on root pages; a
-  64 px top app bar with the title on the left on pushed pages. It takes the
+- **Top:** on tab root pages the top app bar from
+  [Tab-Startseiten](#tab-startseiten-tab-root-pages) (avatar, title, icon
+  buttons); a 64 px top app bar with the title on the left on pushed pages. It takes the
   container tone once the page scrolls.
 - **Surfaces:** tones derived from the suite pink: `m3-surface` (page),
   `m3-container` (rows, navigation bar, sheets), `m3-container-high` (search
