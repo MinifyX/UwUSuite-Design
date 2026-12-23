@@ -62,6 +62,35 @@ Darstellung: eight colours and one of their own.
   59 %. Very dark colours are lightened first, so `muted` text keeps at least 3.9:1 there.
 - **Not tinted:** text, `danger`, the window buttons, wallpapers and the logo.
 
+## Logo press
+
+The ring and the dot of the NyuOS logo hang on springs. The same motion runs in the start button and on nyuos.de.
+
+- **Only what is drawn reacts.** The gaps are not part of the button. On the website the ring and the dot press
+  separately; the small start button is one target.
+- **Held means down.** It gives way on press, stays down while held and swings back on release. A short tap still
+  shows at least 70 ms.
+- **Depth:** 5 % for the big ring, 12 % at button size, 20 % for the dot.
+- **Spring** (stiffness, damping per second): 2600 and 95 going down, 700 and 24 coming back, so it swings over
+  once and rests.
+- **Turn:** a press on the ring sends the colour round once in 600 ms. A press during a turn finishes it faster
+  instead of jumping back to the start. With reduced motion nothing moves.
+
+## Website
+
+nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at the top.
+
+- **Bar:** fixed 14 px below the top edge, 1240 px wide at most, corners 17 px, white at 78 % over a blur. The ring
+  and the name are on the left and lead back up, the links are on the right. A short rainbow line marks the
+  section on screen.
+- **Up to 820 px:** the links fold behind a menu button with three lines that turn into a cross. The open bar is
+  94 % white, each link is 54 px high. Choosing a link, Escape or a tap outside closes it.
+- **Welcome:** when somebody opens the page afresh. On a dark ground the dot appears, the ring draws itself, the
+  rainbow part comes last, then "Willkommen bei NyuOS". After 3.5 s the ring flies onto the big one of the page in
+  about 1 s.
+- **Never in the way:** a click, a key or scrolling skips it. It does not run with reduced motion or on a link to a
+  section, on reload, on going back or when coming from a subpage. Nothing is stored in the browser without consent.
+
 ## Measures
 
 | What                                   | Size  |

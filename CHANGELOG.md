@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **System look:** how the NyuOS logo reacts to a press (docs/system.md → Logo press), and the bar and
+  welcome of nyuos.de (docs/system.md → Website).
+
 ## 2.10.0
 
 One head for every tab on the phone, and the tab's sub-areas in thumb reach.
