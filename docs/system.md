@@ -114,14 +114,30 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
   welcome. It comes only after the text is there. Both answers have the same size and colour. "Merken" stores one
   entry, "Nicht merken" stores nothing. "Speicher-Einstellung" in the footer opens the card again.
 
+## System apps
+
+Settings, system monitor and files share their parts.
+
+- **Sidebar:** on `surface`, the content next to it on `canvas` with a 28 px margin. Below 640 px it goes away.
+- **Page marks:** a white mark on a coloured square, 24 × 24 px, corners 7 px. The current page sits on `elevated`,
+  its mark keeps its colour. The colours only help to find a page, the name always stands next to them.
+- **Titles:** the name of the app is only in the title bar. The page has its own large title, buttons for the page
+  are to the right of it.
+- **Rows:** white cards with hairlines, 44 px per row, 60 px with a second line.
+- **Two views:** both names side by side on `elevated`, the chosen one filled with `accent`.
+- **Amounts:** a bar always comes with text for the amount and the share.
+- **Question for administrator rights:** a white card, 540 px wide, over a dark veil (`#14121a` at 45 %). It names the
+  program, its maker, the file and the task in full. "Nicht erlauben" is preselected, "Erlauben" is filled, and for
+  the first 800 ms the card takes no answer, so nobody agrees by accident.
+
 ## Measures
 
 | What                                   | Size  |
 | -------------------------------------- | ----- |
 | Corner of a window                     | 12 px |
 | Corner of buttons, fields, lists       | 8 px  |
-| Minimise, maximise, close (each, wide) | 46 px |
-| Taskbar                                | 44 px |
+| Minimise, maximise, close (each, wide) | 31 px |
+| Taskbar                                | 50 px |
 | Text                                   | 14 px |
 
 Fonts are UwU Sans and, in the console, UwU Console. Curves, circles and check

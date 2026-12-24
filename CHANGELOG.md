@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Pattern:** search instead of a long list, for settings with dozens of options (DESIGN.md → Inputs and forms).
+- **System look:** the shared parts of the NyuOS system apps (docs/system.md → System apps).
+
 ## 2.12.1
 
 - **Nyu:** `MinifyX/Nyu` is public now (all rights reserved). The `nyu-assets` action fetches the poses without a

@@ -1028,6 +1028,15 @@ and the tooltip.
   options 32 px, `text-meta` 600, `muted`; the chosen one is `surface` with
   `pink-ink` and a small shadow (in high contrast an `ink` outline). Arrow keys
   move the choice.
+- **Search instead of a long list** (pattern, first used for the time zone in
+  NyuOS): when a setting has dozens of options, the card shows only the current
+  choice with "Ändern". Pressing it swaps the choice for a `TextInput` and the
+  button for "Abbrechen", and scrolls the field up so the results have room.
+  At most eight results, two lines each: name in `ink` with its explanation in
+  `muted`, and on the right the value with the difference to the current
+  choice in `muted`. Empty, the list gives examples; without a match it says
+  "Nichts gefunden." Enter takes the first result, arrow down moves into the
+  list, Escape closes it.
 
 ### Selection and status
 
