@@ -30,13 +30,13 @@ const cur = (name, step) =>
       pixels: drawCursor(name, size, step),
     })),
   );
-/** The sand runs at 10 pictures a second, the flip at 20. */
-const WINDOWS_STEPS = Array.from({ length: TURN }, (_, step) => step).filter((step) => step >= 60 || step % 2 === 0);
+/** Windows counts in sixtieths of a second: 20 pictures a second. */
+const WINDOWS_STEPS = Array.from({ length: TURN }, (_, step) => step);
 export const windowsCursor = (name) =>
   isAnimated(name)
     ? writeAni(
         WINDOWS_STEPS.map((step) => cur(name, step)),
-        WINDOWS_STEPS.map((step) => (step >= 60 ? 3 : 6)),
+        WINDOWS_STEPS.map(() => 3),
       )
     : cur(name);
 
@@ -87,8 +87,8 @@ export const MAC_NAMES = {
   "size-nesw": ["cursor.29", "cursor.30", "cursor.37"],
   "size-nwse": ["cursor.33", "cursor.34", "cursor.35"],
 };
-/** macOS allows 24 pictures: 16 for the sand, 8 for the flip. */
-const MAC_STEPS = Array.from({ length: 24 }, (_, i) => (i < 16 ? (i * 60) / 16 : 60 + ((i - 16) * 12) / 8));
+/** macOS allows 24 pictures, one round takes as long as on Windows. */
+const MAC_STEPS = Array.from({ length: 24 }, (_, i) => (i * TURN) / 24);
 const MAC_SCALES = [1, 2, 5];
 
 export function macCape() {
@@ -103,7 +103,7 @@ export function macCape() {
         Buffer.concat(steps.map((step) => Buffer.from(drawCursor(name, size, step)))),
       );
     });
-    const look = { frames: steps.length, seconds: 0.12, spot: hotspot(name, GRID), points: GRID, sheets };
+    const look = { frames: steps.length, seconds: TURN / 20 / 24, spot: hotspot(name, GRID), points: GRID, sheets };
     for (const identifier of identifiers) cursors[`com.apple.${identifier}`] = look;
   }
   return writeCape({ name: "Nyu", identifier: "de.minifyx.nyu.cursors", version: 1, author: "MinifyX", cursors });

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **System look:** a frame for tabs that programs draw themselves, smooth small icons,
+  13 px text in status bars, clean corners, and the current sizes of window buttons and taskbar
+  (docs/system.md → Measures).
+- **Pointers:** finer strokes and a thinner rim, a round question mark, and the turning NyuOS logo instead of the
+  hourglass while waiting (docs/cursors.md).
+- **System look:** fields, calendar, list headers, dragging, selected pictures and wizards (docs/system.md →
+  Fields, calendar and wizards).
+- **System look:** ink never shines through under the coloured arc of the logo (docs/system.md → Logo loading).
+- **System look:** submenus stay open while the pointer is heading for them (docs/system.md → Submenus).
 - **Pattern:** search instead of a long list, for settings with dozens of options (DESIGN.md → Inputs and forms).
 - **Pattern:** many entries go to a sub-view, the page shows only the most important ones (DESIGN.md → Inputs and forms).
 - **Rule:** targets that are easy to hit, after Fitts's law (DESIGN.md → Accessibility).

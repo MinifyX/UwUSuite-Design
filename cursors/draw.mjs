@@ -4,28 +4,29 @@
 
 /** Units of the drawing: a pointer at 100 % is 32 × 32. */
 export const GRID = 32;
-/** One turn of the hourglass: the sand runs, then it flips over. */
-export const TURN = 72;
-const FALL = 60;
+/** Pictures of one round of the logo while waiting, 20 a second. */
+export const TURN = 25;
 
 const INK = [0x1b, 0x1a, 0x1f];
 const RED = [0xd9, 0x2d, 0x44];
 const RIM = [255, 255, 255];
-const RIM_WIDTH = 1.4;
-/** The colours of the sand. They run into each other in a circle. */
+const RIM_WIDTH = 1.1;
+/** The colours of the logo. They run into each other in a circle. */
 export const RAINBOW = ["#ff4d8d", "#ff9a3c", "#ffd93b", "#3ddc84", "#38b6ff", "#9b5cff"];
 const RAINBOW_RGB = RAINBOW.map((hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16)));
 
-// Parts, in units from the spot the pointer points at: strokes with round ends (`half` their width),
-// filled shapes whose corners are rounded outwards, and light gaps cut out of them.
+// Parts, in units from the spot the pointer points at: strokes and arcs with round ends (`half` their
+// width, angles in degrees clockwise from the top), filled shapes whose corners are rounded outwards,
+// and light gaps cut out of them.
 const line = (x1, y1, x2, y2, half) => ({ kind: "line", points: [x1, y1, x2, y2], half });
+const arc = (x, y, radius, half, from, long) => ({ kind: "arc", points: [x, y, radius, from, long], half });
 const gap = (x1, y1, x2, y2, half) => ({ kind: "gap", points: [x1, y1, x2, y2], half });
 const shape = (points, half) => ({ kind: "shape", points, half });
 
 const D = Math.SQRT1_2;
 /** An arrow both ways, `head` is the size of its tips and `turn` places it. */
-function both(head, turn, reach = 9.2) {
-  const stroke = (x1, y1, x2, y2) => line(...turn(x1, y1), ...turn(x2, y2), 1.1);
+function both(head, turn, reach = 8.8) {
+  const stroke = (x1, y1, x2, y2) => line(...turn(x1, y1), ...turn(x2, y2), 0.7);
   return [
     stroke(-reach, 0, reach, 0),
     stroke(-reach, 0, head - reach, -head),
@@ -34,24 +35,20 @@ function both(head, turn, reach = 9.2) {
     stroke(reach, 0, reach - head, head),
   ];
 }
-function ring(x, y, radius, half) {
-  const at = (i) => [x + Math.sin((i * Math.PI) / 16) * radius, y - Math.cos((i * Math.PI) / 16) * radius];
-  return Array.from({ length: 32 }, (_, i) => line(...at(i), ...at(i + 1), half));
-}
 const ARROW = shape(
   [
-    [0.8, 1.2],
-    [0.8, 16.6],
-    [4.9, 12.7],
-    [11.2, 12],
+    [0.7, 1],
+    [0.7, 17.1],
+    [4.3, 13.5],
+    [10.1, 13.3],
   ],
-  1.2,
+  0.7,
 );
 const DOT = (x, y, half) => line(x, y, x, y, half);
 
 /**
  * `spot`: where it points, in the 32 × 32 grid. `ink`: dark parts, `bright`: coloured parts,
- * `glass`: where the hourglass stands and how big it is.
+ * `spinner`: the turning logo, its middle, radius, half its stroke and the radius of its dot.
  */
 export const CURSORS = {
   arrow: { label: "Normal", spot: [3, 3], ink: [ARROW] },
@@ -59,39 +56,40 @@ export const CURSORS = {
     label: "Hilfe",
     spot: [3, 3],
     ink: [ARROW],
-    bright: [
-      line(15.2, 9.8, 16, 8.2, 1.1),
-      line(16, 8.2, 17.8, 7.4, 1.1),
-      line(17.8, 7.4, 19.8, 8.1, 1.1),
-      line(19.8, 8.1, 20.4, 9.8, 1.1),
-      line(20.4, 9.8, 19.6, 11.3, 1.1),
-      line(19.6, 11.3, 18, 12.6, 1.1),
-      line(18, 12.6, 17.8, 14.2, 1.1),
-      DOT(17.8, 17.1, 1.3),
-    ],
+    bright: [arc(15.5, 9.8, 2.2, 0.8, 275, 235), arc(17.7, 13.6, 2.2, 0.8, 270, 60), DOT(15.5, 16.3, 1)],
   },
-  busy: { label: "Arbeitet im Hintergrund", spot: [3, 3], ink: [ARROW], glass: { x: 17.2, y: 17.2, size: 5 / 8 } },
-  wait: { label: "Warten", spot: [16, 16], ink: [], glass: { x: 0, y: 0, size: 1 } },
+  busy: {
+    label: "Arbeitet im Hintergrund",
+    spot: [3, 3],
+    ink: [ARROW],
+    spinner: { x: 15.6, y: 15.6, radius: 4.8, half: 1.1, dot: 1.3 },
+  },
+  wait: {
+    label: "Warten",
+    spot: [16, 16],
+    ink: [],
+    spinner: { x: 0, y: 0, radius: 8, half: 1.5, dot: 1.9 },
+  },
   cross: {
     label: "Genau auswählen",
     spot: [16, 16],
     ink: [
-      line(-9, 0, -3.6, 0, 0.8),
-      line(3.6, 0, 9, 0, 0.8),
-      line(0, -9, 0, -3.6, 0.8),
-      line(0, 3.6, 0, 9, 0.8),
-      DOT(0, 0, 1),
+      line(-8.4, 0, -3, 0, 0.5),
+      line(3, 0, 8.4, 0, 0.5),
+      line(0, -8.4, 0, -3, 0.5),
+      line(0, 3, 0, 8.4, 0.5),
+      DOT(0, 0, 0.7),
     ],
   },
   text: {
     label: "Text",
     spot: [16, 16],
     ink: [
-      line(0, -7.2, 0, 7.2, 0.8),
-      line(0, -7.2, -3.2, -8.8, 0.8),
-      line(0, -7.2, 3.2, -8.8, 0.8),
-      line(0, 7.2, -3.2, 8.8, 0.8),
-      line(0, 7.2, 3.2, 8.8, 0.8),
+      line(0, -6.8, 0, 6.8, 0.5),
+      line(0, -6.8, -2.4, -8.2, 0.5),
+      line(0, -6.8, 2.4, -8.2, 0.5),
+      line(0, 6.8, -2.4, 8.2, 0.5),
+      line(0, 6.8, 2.4, 8.2, 0.5),
     ],
   },
   pen: {
@@ -101,21 +99,21 @@ export const CURSORS = {
       shape(
         [
           [0.6, 0.6],
-          [2.2, 6.4],
-          [14.4, 18.6],
-          [18.6, 14.4],
-          [6.4, 2.2],
+          [2, 5.9],
+          [13.6, 17.5],
+          [17.5, 13.6],
+          [5.9, 2],
         ],
-        0.8,
+        0.7,
       ),
-      gap(6.6, 6.6, 13.6, 13.6, 0.6),
+      gap(6, 6, 12.6, 12.6, 0.45),
     ],
   },
   no: {
     label: "Nicht verfügbar",
     spot: [16, 16],
     ink: [],
-    bright: [...ring(0, 0, 8, 1.4), line(-5.6, -5.6, 5.6, 5.6, 1.4)],
+    bright: [arc(0, 0, 7.4, 1, 0, 360), line(-5.2, -5.2, 5.2, 5.2, 1)],
     red: true,
   },
   "size-ns": { label: "Höhe ändern", spot: [16, 16], ink: both(3.6, (along, across) => [across, along]) },
@@ -133,39 +131,36 @@ export const CURSORS = {
   move: {
     label: "Verschieben",
     spot: [16, 16],
-    ink: [
-      ...both(2.4, (along, across) => [along, across], 10.1),
-      ...both(2.4, (along, across) => [across, along], 10.1),
-    ],
+    ink: [...both(2, (along, across) => [along * 1.1, across]), ...both(2, (along, across) => [across, along * 1.1])],
   },
   up: {
     label: "Alternative Auswahl",
     spot: [16, 2],
-    ink: [line(0, 1.4, 0, 17, 1.3), line(0, 1.4, -4.8, 6.2, 1.3), line(0, 1.4, 4.8, 6.2, 1.3)],
+    ink: [line(0, 1, 0, 16, 0.7), line(0, 1, -3.6, 4.6, 0.7), line(0, 1, 3.6, 4.6, 0.7)],
   },
   hand: {
     label: "Link",
     spot: [9, 3],
     ink: [
-      line(0, 2, 0, 11, 2.1),
-      line(4, 8.4, 4, 13, 2),
-      line(7.8, 9.2, 7.8, 13, 1.9),
-      line(11.3, 10.4, 11.3, 14, 1.7),
-      line(-4.6, 11.2, -1.4, 15, 1.9),
+      line(0, 1.6, 0, 11, 1.5),
+      line(3.2, 8, 3.2, 13, 1.5),
+      line(6.4, 8.7, 6.4, 13, 1.5),
+      line(9.5, 9.8, 9.5, 14, 1.4),
+      line(-4, 10.4, -1.2, 14.2, 1.4),
       shape(
         [
           [0, 11],
-          [10.8, 12],
-          [10.8, 15],
-          [8.6, 20],
-          [2, 20],
-          [-1.4, 15],
+          [9.4, 11.5],
+          [9.4, 14.6],
+          [7.6, 18.6],
+          [2, 18.6],
+          [-1.2, 14.2],
         ],
-        2.1,
+        1.5,
       ),
-      gap(2, 8.8, 2, 12.2, 0.5),
-      gap(5.9, 9.4, 5.9, 12.4, 0.5),
-      gap(9.6, 10.2, 9.6, 12.6, 0.5),
+      gap(1.6, 8.2, 1.6, 11.6, 0.4),
+      gap(4.8, 8.7, 4.8, 11.8, 0.4),
+      gap(8, 9.5, 8, 12, 0.4),
     ],
   },
   pin: {
@@ -205,7 +200,7 @@ export const CURSORS = {
     ],
   },
 };
-export const isAnimated = (name) => Boolean(CURSORS[name].glass);
+export const isAnimated = (name) => Boolean(CURSORS[name].spinner);
 
 // ---- Distances, negative inside ----
 
@@ -215,6 +210,21 @@ function toLine(x, y, x1, y1, x2, y2) {
   const length = dx * dx + dy * dy;
   const along = length ? Math.min(1, Math.max(0, ((x - x1) * dx + (y - y1) * dy) / length)) : 0;
   return Math.hypot(x - x1 - dx * along, y - y1 - dy * along);
+}
+/** Clockwise from the top, in degrees. */
+const angleOf = (x, y) => ((Math.atan2(x, -y) * 180) / Math.PI + 360) % 360;
+const around = (angle, radius) => [
+  Math.sin((angle * Math.PI) / 180) * radius,
+  -Math.cos((angle * Math.PI) / 180) * radius,
+];
+function toArc(x, y, middleX, middleY, radius, from, long) {
+  [x, y] = [x - middleX, y - middleY];
+  if ((angleOf(x, y) - from + 360) % 360 <= long) return Math.abs(Math.hypot(x, y) - radius);
+  const end = (angle) => {
+    const [endX, endY] = around(angle, radius);
+    return Math.hypot(x - endX, y - endY);
+  };
+  return Math.min(end(from), end(from + long));
 }
 function toShape(x, y, points) {
   let nearest = Infinity;
@@ -232,34 +242,39 @@ function toParts(x, y, parts) {
   for (const { kind, points, half } of parts) {
     if (kind === "shape") form = Math.min(form, toShape(x, y, points) - half);
     else if (kind === "line") form = Math.min(form, toLine(x, y, ...points) - half);
+    else if (kind === "arc") form = Math.min(form, toArc(x, y, ...points) - half);
     else cut = Math.min(cut, toLine(x, y, ...points) - half);
   }
   return Math.max(form, -cut);
 }
-const UPPER = [
-  [-4.3, -9.6],
-  [4.3, -9.6],
-  [4.3, -6.2],
-  [0.5, 0],
-  [-0.5, 0],
-  [-4.3, -6.2],
-];
-const LOWER = UPPER.map(([x, y]) => [x, -y]);
-/** Distances to the hourglass's outline, its sand and its whole silhouette. */
-function hourglass(x, y, step) {
-  const angle = (Math.max(0, step - FALL) / (TURN - FALL)) * Math.PI;
-  [x, y] = [x * Math.cos(angle) + y * Math.sin(angle), y * Math.cos(angle) - x * Math.sin(angle)];
-  const caps = Math.min(toLine(x, y, -5.4, -10, 5.4, -10), toLine(x, y, -5.4, 10, 5.4, 10)) - 0.9;
-  const glass = Math.min(toShape(x, y, UPPER), toShape(x, y, LOWER));
-  // The sand sinks above while a heap grows below.
-  const gone = Math.min(step, FALL) / FALL;
-  const upper = Math.max(-7.4 + 7.4 * gone - y, y);
-  const lower = Math.max(9.6 - 7.4 * gone + Math.abs(x) / 3 - y, -y);
-  const stream = step > 0 && step < FALL ? toLine(x, y, 0, 0, 0, 9) - 0.5 : Infinity;
+/** The resting logo: the ink arc leaves the top right open, the coloured one fills it. In degrees. */
+const INK_ARC = [94, 262];
+const REST = { from: 30, long: 30 };
+const ease = (time) => {
+  const at = Math.min(1, Math.max(0, time));
+  return at < 0.5 ? 4 * at ** 3 : 1 - 4 * (1 - at) ** 3;
+};
+/**
+ * The logo while waiting, `turn` runs from 0 to 1: the front end of the coloured arc goes round in the
+ * first three fifths, the back end follows in the last three. Distances to both arcs and the colour there.
+ */
+function logo(x, y, { radius, half, dot }, turn) {
+  const front = ease((turn * 5) / 3) * 360;
+  const back = ease(((turn - 0.4) * 5) / 3) * 360;
+  const from = REST.from + back;
+  const long = Math.min(360, REST.long + front - back);
+  // Five colours lie on the short arc. All six close the full ring without an edge.
+  const colors = 5 + (long - REST.long) / (360 - REST.long);
+  const along = (((angleOf(x, y) - from) % 360) + 360) % 360;
+  // Past the arc's end its cap keeps the colour of that end.
+  const place = along <= long ? along / long : along - long < 360 - along ? 1 : 0;
+  const middle = Math.hypot(x, y);
   return {
-    ink: Math.min(caps, Math.abs(glass) - 0.6),
-    sand: Math.max(glass, Math.min(upper, lower, stream)),
-    whole: Math.min(caps, glass - 0.6),
+    ink: Math.min(toArc(x, y, 0, 0, radius, ...INK_ARC) - half, middle - dot),
+    colored: toArc(x, y, 0, 0, radius, from % 360, long) - half,
+    // White inside, or only outlines would be left on dark ground.
+    plate: middle - radius,
+    color: rainbow(place * colors),
   };
 }
 function rainbow(place) {
@@ -277,7 +292,7 @@ export const hotspot = (name, size) => CURSORS[name].spot.map((at) => Math.floor
  * to TURN and only matters for the animated ones.
  */
 export function drawCursor(name, size, step = 0) {
-  const { spot, ink, bright = [], glass, red } = CURSORS[name];
+  const { spot, ink, bright = [], spinner, red } = CURSORS[name];
   const scale = size / GRID;
   const pixels = new Uint8ClampedArray(size * size * 4);
   const cover = (distance) => Math.min(1, Math.max(0, 0.5 - distance * scale));
@@ -288,19 +303,27 @@ export function drawCursor(name, size, step = 0) {
       let dark = toParts(x, y, ink);
       let colored = toParts(x, y, bright);
       let whole = Math.min(dark, colored);
-      if (glass) {
-        const found = hourglass((x - glass.x) / glass.size, (y - glass.y) / glass.size, step);
-        dark = Math.min(dark, found.ink * glass.size);
-        colored = found.sand * glass.size;
-        whole = Math.min(whole, found.whole * glass.size);
+      let color = red ? RED : rainbow((x + 2 * y) / 8);
+      if (spinner) {
+        const found = logo(x - spinner.x, y - spinner.y, spinner, step / TURN);
+        dark = Math.min(dark, found.ink);
+        colored = found.colored;
+        color = found.color;
+        whole = Math.min(whole, dark, colored, found.plate);
       }
-      const color = red ? RED : rainbow((x + 2 * y) / 8 + (step * 6) / TURN);
+      let inked = cover(dark);
+      let tinted = cover(colored);
+      if (spinner) {
+        // Ink only shows what the coloured arc leaves free, or it would shine through at the smooth edges.
+        inked = Math.max(0, inked - tinted);
+        tinted = inked < 1 ? Math.min(1, tinted / (1 - inked)) : 0;
+      }
       // Rim, colour and ink lie on top of each other.
       let mixed = RIM;
       let alpha = cover(whole - RIM_WIDTH);
       for (const [paint, amount] of [
-        [color, cover(colored)],
-        [INK, cover(dark)],
+        [color, tinted],
+        [INK, inked],
       ]) {
         if (amount === 0) continue;
         const total = amount + alpha * (1 - amount);

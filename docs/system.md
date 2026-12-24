@@ -9,7 +9,7 @@ window frames, file manager, settings, dialogs of the system. Apps use
 - **Neutral base:** greys without a pink tint. The system stays in the
   background; the apps bring the colour.
 - **Small colourful touches:** a bit of rainbow where the system waits or helps,
-  such as the sand in the hourglass. Small, rare, and never needed to understand
+  such as the arc of the turning logo. Small, rare, and never needed to understand
   something.
 - **No mascot:** names and symbols are plain ("Dateien", not a brand name). Nyu
   doesn't appear by herself. Who wants it more playful can choose that.
@@ -88,7 +88,9 @@ catches up, and it starts again.
   address from the router, the time from a server. Put it at the right end of the row, next to a line that says what
   it is waiting for.
 - Never make anything take longer to show it. If the start takes more than 10 s, the system shows its messages.
-- One at a time. Known progress keeps its bar, the mouse pointer keeps the hourglass.
+- One at a time. Known progress keeps its bar. The mouse pointer turns the same logo.
+- Ink and colour never lie on top of each other: draw ink only where the coloured arc leaves the ring free. Otherwise
+  a dark line shines through at the smooth edges.
 - With reduced motion, show the resting logo and the text.
 
 ## Website
@@ -113,6 +115,39 @@ nyuos.de uses the same greys, the same ring and a bar like the taskbar, but at t
 - **Consent:** a small card at the bottom right, full width on phones, asks whether the browser may remember the
   welcome. It comes only after the text is there. Both answers have the same size and colour. "Merken" stores one
   entry, "Nicht merken" stores nothing. "Speicher-Einstellung" in the footer opens the card again.
+
+## Fields, calendar and wizards
+
+For the controls that the system draws for programs. A `DatePicker` in the package should look the same.
+
+- **Fields:** 32 px high with a `control` outline. With focus the outline is 2 px in `accent`, and the selected part
+  is filled with white text on it.
+- **Chevrons** for opening, paging and counting: 1.4 px, round ends, smooth edges, `muted`, and `faint` when disabled.
+- **Calendar:** a card with 12 px corners, each day 33 × 28 px. The chosen day is filled with `accent`, today has an
+  outline, days of the neighbouring months are `muted`. Week numbers are optional, on the left behind a hairline.
+  The last line leads back to today. Opened from a field, it sits 4 px below it.
+- **List headers** can be resized and reordered. Titles line up with their values, on the right as well. The sort
+  arrow is the same fine chevron.
+- **Dragging:** a white card hangs below the pointer, 14 px right and 12 px down from its tip: 30 px high, 8 px corners,
+  a `border` outline, a soft shadow, 92 % opaque. It shows the name, and the icon if there is one. Only the target is
+  filled, the dragged item turns pale. Pictures that a program brings stay as they are, at 75 %.
+- **Selected picture in text:** a 2 px `accent` frame and a 19 % `accent` tint. The picture stays recognisable, so it is
+  never filled.
+- **Wizard:** a white head with the title (16 px, semibold) and one grey line, then the content with 18 px around it.
+  At the bottom right: back, next (filled) and, a little apart, cancel. On the last page "Fertig" takes the place of
+  next.
+
+## Submenus
+
+An open submenu stays open while the pointer is heading for it. Lines from the pointer to all four corners of the
+submenu span an invisible area, and every move of the pointer spans it anew from where the pointer is now.
+
+- **Inside the area** the submenu stays, even while the pointer crosses other items.
+- **Outside, on another item,** the menu switches at once.
+- **Next to the menu** nothing closes, so a small slip costs nothing.
+- **The first 4 px** decide nothing: single steps of a mouse always go straight.
+
+This holds for every menu: menu bars, context menus and menus inside menus.
 
 ## System apps
 
@@ -155,10 +190,19 @@ Approved on 2026-12-24 and being built. The full description is in the private r
 | Minimise, maximise, close (each, wide) | 31 px |
 | Taskbar                                | 50 px |
 | Text                                   | 14 px |
+| Text in title bars and status bars     | 13 px |
 
 Fonts are UwU Sans and, in the console, UwU Console. Curves, circles and check
 marks are always drawn with smooth edges, also in old programs that draw
-themselves.
+themselves. Icons are averaged when they shrink, pixels are never just dropped.
+
+When a program draws its own tabs, the system draws their frame: the active tab
+stands out by 2 px on every side, with a `control` border, a light inner edge
+and 4 px corners at the top. The other tabs get a `border` frame.
+
+Behind a rounded corner sits the colour of whatever lies there, never a white
+rest. A combo box is one line of text plus 8 px tall. The menu is only pale
+while its window is in the background.
 
 ## Pointers
 
