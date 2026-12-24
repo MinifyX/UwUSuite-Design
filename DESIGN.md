@@ -1028,6 +1028,24 @@ and the tooltip.
   options 32 px, `text-meta` 600, `muted`; the chosen one is `surface` with
   `pink-ink` and a small shadow (in high contrast an `ink` outline). Arrow keys
   move the choice.
+- **Search instead of a long list** (pattern, first used for the time zone in
+  NyuOS): when a setting has dozens of options, the card shows only the current
+  choice with "Ändern". Pressing it swaps the choice for a `TextInput` and the
+  button for "Abbrechen", and scrolls the field up so the results have room.
+  At most eight results, two lines each: name in `ink` with its explanation in
+  `muted`, and on the right the value with the difference to the current
+  choice in `muted`. Empty, the list gives examples; without a match it says
+  "Nichts gefunden." Enter takes the first result, arrow down moves into the
+  list, Escape closes it.
+- **Many entries go to a sub-view** (rule for every app and list): a page
+  never shows an endless list, grid or menu. Above about eight entries it
+  shows only the ones that matter most, followed by a row "Alle anzeigen"
+  with the number of entries, which opens a sub-view with all of them. What
+  matters most depends on the content: always the current choice, then the
+  newest, the most used or the largest. The sub-view has a way back, the same
+  title as the row, groups, and a search field when there are many. The only
+  exception is a view whose purpose is the list itself, such as an inbox or a
+  file list.
 
 ### Selection and status
 
@@ -1286,6 +1304,13 @@ The suite targets **WCAG 2.2 AA** everywhere, and 7:1 in high contrast.
   `aria-hidden` (the default of `<Icon>`); a standalone icon gets a `label`.
 - **Targets:** at least 32 px on the desktop (`IconButton size="sm"`), 36 px by
   default, 44 px on touch.
+- **Easy to hit (Fitts's law):** size and distance decide how fast a target is
+  hit. The whole row or cell takes the click, not only its text or icon. The
+  primary button sits right where the person just finished, such as below the
+  last field. What lies at a screen edge reacts up to the last pixel, because
+  the pointer stops there by itself. Destructive actions keep a distance from
+  the ones used all the time, and they ask first or can be undone. They are
+  never hidden or made tiny on purpose.
 - **Keyboard:** menus, segmented controls, dialogs and steppers work with
   arrows, Enter and Escape; Escape closes only the innermost dialog.
 - **Text size:** sizes follow the system's text size and Darstellung →
@@ -1349,6 +1374,7 @@ Rules:
 - Do keep one primary button per view, and put it last in a dialog footer.
 - Do use `success` for "online", "ok" and "saved"; keep pink for selection and
   focus.
+- Do let the hit area of a control at the edge of the screen reach the edge.
 - Do use `canvas` behind, `surface` cards with a `hairline` on top, `elevated`
   for hover rows and popovers.
 - Do pick icons by meaning from `ICONS`, at the `<Icon>` sizes.
@@ -1380,7 +1406,8 @@ Rules:
   the mobile components is the one exception), endless loops outside Nyu
   scenes, connecting dots and spinners, or animations `data-motion` can't turn
   off.
-- Don't put body text on Liquid Glass.
+- Don't put body text on Liquid Glass, and never glass on glass.
+- Don't place a destructive action right next to one people use all the time.
 
 ## For Agents
 
