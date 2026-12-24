@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Pattern:** search instead of a long list, for settings with dozens of options (DESIGN.md → Inputs and forms).
+- **Pattern:** many entries go to a sub-view, the page shows only the most important ones (DESIGN.md → Inputs and forms).
 - **System look:** the shared parts of the NyuOS system apps (docs/system.md → System apps).
 
 ## 2.12.1

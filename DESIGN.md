@@ -1037,6 +1037,15 @@ and the tooltip.
   choice in `muted`. Empty, the list gives examples; without a match it says
   "Nichts gefunden." Enter takes the first result, arrow down moves into the
   list, Escape closes it.
+- **Many entries go to a sub-view** (rule for every app and list): a page
+  never shows an endless list, grid or menu. Above about eight entries it
+  shows only the ones that matter most, followed by a row "Alle anzeigen"
+  with the number of entries, which opens a sub-view with all of them. What
+  matters most depends on the content: always the current choice, then the
+  newest, the most used or the largest. The sub-view has a way back, the same
+  title as the row, groups, and a search field when there are many. The only
+  exception is a view whose purpose is the list itself, such as an inbox or a
+  file list.
 
 ### Selection and status
 
