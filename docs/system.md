@@ -130,6 +130,22 @@ Settings, system monitor and files share their parts.
   program, its maker, the file and the task in full. "Nicht erlauben" is preselected, "Erlauben" is filled, and for
   the first 800 ms the card takes no answer, so nobody agrees by accident.
 
+## Approved designs
+
+Approved on 2026-12-24 and being built. The full description is in the private repo `NyuOS-Design`.
+
+- **Taskbar:** a bar or a centred dock, frosted or glass. Bar and frosted are the default. Glass is only for controls
+  above the content, never on other glass. On dark ground it turns dark and its text light.
+- **Start menu and calendar:** they open "one after another". The panel grows from 94 % in 200 ms, the rows follow from
+  below, 13 ms apart, about 330 ms in total. Settings also offer unfold, slide up, circle and off.
+- **Clock to sign-in:** clock, ring, picture, name and field follow each other on springs with a small overshoot. A
+  wrong password shakes the field and says why in text.
+- **Desktop:** the bin is at the top left. Dragged files hang on the pointer as a stack with their number.
+- **Light, muted, dark, by time of day:** muted turns white into a calm grey. The way to dark is first muted, then a
+  swap in under half a second, because halfway text and surface would have the same grey. The swap waits while someone
+  types or a program is in full screen.
+- **Edges:** logo, programs and clock react up to the last pixel of the screen, although the bar floats.
+
 ## Measures
 
 | What                                   | Size  |

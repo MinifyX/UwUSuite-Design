@@ -4,7 +4,10 @@
 
 - **Pattern:** search instead of a long list, for settings with dozens of options (DESIGN.md → Inputs and forms).
 - **Pattern:** many entries go to a sub-view, the page shows only the most important ones (DESIGN.md → Inputs and forms).
+- **Rule:** targets that are easy to hit, after Fitts's law (DESIGN.md → Accessibility).
 - **System look:** the shared parts of the NyuOS system apps (docs/system.md → System apps).
+- **System look:** approved designs for the taskbar, start menu, desktop, motion and dark look of NyuOS
+  (docs/system.md → Approved designs).
 
 ## 2.12.1
 
