@@ -60,8 +60,9 @@ const DEFS =
     [0, "#FFE9A6"],
     [1, "#FFC94A"],
   ]) +
-  // Drop shadow under the white die-cut edge.
-  `<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+  // Drop shadow under the white die-cut edge. The region is fixed and covers the whole canvas at every scale used
+  // below: percentages count from the shape without its stroke, which cut the edge and shadow off flat shapes.
+  `<filter id="shadow" filterUnits="userSpaceOnUse" x="-128" y="-128" width="768" height="768">
     <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#3A2B45" flood-opacity="0.25"/></filter>` +
   // The hearts on the tile are a stronger pink than the objects, or they would get lost.
   lg("heart", [
