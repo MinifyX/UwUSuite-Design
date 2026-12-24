@@ -17,6 +17,20 @@ says when to use which. UI copy is German, as everywhere.
 - Keep what is already on screen while refreshing; a skeleton only replaces nothing.
 - The container gets `aria-busy="true"`; announce the result, not the waiting.
 
+## Pictures
+
+A picture never moves what is around it. This holds for apps and websites.
+
+- **The place is there first.** Every `<img>` and `<video>` has `width` and `height` (or its box a fixed
+  `aspect-ratio`), so the page is laid out before the first byte arrives.
+- **A soft shimmer fills the place** in the shape and corner radius of the picture: the neutral of `uwu-skeleton` with a
+  gentle sheen passing over it. No spinner, no loading bar, no percentage, no half-drawn picture.
+- **Then the picture fades in** over 350 ms. A picture from the cache is simply there, without shimmer or fade.
+- Only pictures near the screen shimmer; it stops as soon as they are loaded or fail. A failed picture keeps its place
+  and shows its `alt` text.
+- Cutouts, logos and icons keep their place too, but without a visible box.
+- With reduced motion the place is a still, quiet tint.
+
 ## Lists that change
 
 - A row that arrives on its own (sync, a new mail) gets `data-uwu-new` for one render. Don't move

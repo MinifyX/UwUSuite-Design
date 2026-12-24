@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Rule:** pictures reserve their place, shimmer softly while they load, then fade in (docs/states.md → Pictures).
 - **App icons:** the shadow and white edge of the hearts and sparkles are no longer cut off at the top and bottom
   (UwUAuth, UwUDocs, UwUFiles, UwULock, UwUNotes). Copy the SVGs again and regenerate the platform files.
 - **System look:** a frame for tabs that programs draw themselves, smooth small icons,
