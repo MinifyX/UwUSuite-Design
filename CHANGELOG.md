@@ -20,6 +20,8 @@
 - **System look:** the shared parts of the NyuOS system apps (docs/system.md → System apps).
 - **System look:** approved designs for the taskbar, start menu, desktop, motion and dark look of NyuOS
   (docs/system.md → Approved designs).
+- **System look:** start menu with categories, clear glass, storage, choosing a default program, tabs in the title bar
+  and bars with round ends (docs/system.md).
 
 ## 2.12.1
 

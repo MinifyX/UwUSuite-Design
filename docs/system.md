@@ -160,17 +160,32 @@ Settings, system monitor and files share their parts.
   are to the right of it.
 - **Rows:** white cards with hairlines, 44 px per row, 60 px with a second line.
 - **Two views:** both names side by side on `elevated`, the chosen one filled with `accent`.
-- **Amounts:** a bar always comes with text for the amount and the share.
+- **Sub-pages:** the title names the way: an arrow back, the parent page in `muted`, then the page itself.
+- **Tabs:** they sit in the title bar next to the window buttons, 42 px high. The active one has the colour of the
+  content.
+- **Amounts:** a bar always comes with text for the amount and the share. Both ends are round, on the filled part and
+  on the rest. A very small share becomes a dot.
+- **Preview:** a choice about looks or motion shows a small preview. It only runs under the pointer or with focus.
+- **Choosing a program:** one row per task with the current program, the choice is one level deeper. Each program names
+  its source and says "Installiert" or "Nicht installiert". A missing one downloads when chosen, with bar, percent and
+  "Abbrechen", and a note below always says that it comes from the official site of its maker.
 - **Question for administrator rights:** a white card, 540 px wide, over a dark veil (`#14121a` at 45 %). It names the
   program, its maker, the file and the task in full. "Nicht erlauben" is preselected, "Erlauben" is filled, and for
   the first 800 ms the card takes no answer, so nobody agrees by accident.
 
 ## Approved designs
 
-Approved on 2026-12-24 and being built. The full description is in the private repo `NyuOS-Design`.
+Approved on 2026-12-24 and 2026-12-25. Everything here is built except the muted and dark look. The full
+description is in the private repo `NyuOS-Design`.
 
-- **Taskbar:** a bar or a centred dock, frosted or glass. Bar and frosted are the default. Glass is only for controls
-  above the content, never on other glass. On dark ground it turns dark and its text light.
+- **Taskbar:** a bar or a centred dock, in one of three materials: solid, frosted or glass. Bar and frosted are the
+  default. Glass is clear instead of milky: windows show through, the edge bends the picture with a trace of colour,
+  and a light tint keeps text readable. It is only for controls above the content, never on other glass. On dark
+  ground it turns dark and its text light.
+- **Start menu:** search on top, then pinned programs, recently used ones and all programs as tiles per category. A
+  category opens one level deeper, "A bis Z" lists everything.
+- **Storage:** two halves. Folders by size on the left, the same as tiles, file types or largest files on the right. A
+  click marks both sides, and a folder keeps its colour on both.
 - **Start menu and calendar:** they open "one after another". The panel grows from 94 % in 200 ms, the rows follow from
   below, 13 ms apart, about 330 ms in total. Settings also offer unfold, slide up, circle and off.
 - **Clock to sign-in:** clock, ring, picture, name and field follow each other on springs with a small overshoot. A
