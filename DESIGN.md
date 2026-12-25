@@ -1037,6 +1037,13 @@ and the tooltip.
   choice in `muted`. Empty, the list gives examples; without a match it says
   "Nichts gefunden." Enter takes the first result, arrow down moves into the
   list, Escape closes it.
+- **Settings are compact rows** (rule for every app): the name on the left, the
+  choice on the right, related rows in one card with `hairline` dividers. Two
+  to four short options are a `Segmented`, more or longer ones a `Select`; if
+  the choice does not fit beside the name, it moves below it. Never give each
+  option a wide box for a single word. Preview pictures only where people
+  cannot see the effect otherwise: when the real thing changes at once, it is
+  the preview.
 - **Many entries go to a sub-view** (rule for every app and list): a page
   never shows an endless list, grid or menu. Above about eight entries it
   shows only the ones that matter most, followed by a row "Alle anzeigen"
