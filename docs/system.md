@@ -175,7 +175,8 @@ Settings, system monitor and files share their parts.
 
 ## Approved designs
 
-Approved on 2026-12-24 and 2026-12-25. Everything here is built except the muted and dark look. The full description is in the private repo `NyuOS-Design`.
+Approved on 2026-12-24 and 2026-12-25. Everything here is built except the muted and dark look. The full
+description is in the private repo `NyuOS-Design`.
 
 - **Taskbar:** a bar or a centred dock, in one of three materials: solid, frosted or glass. Bar and frosted are the
   default. Glass is clear instead of milky: windows show through, the edge bends the picture with a trace of colour,
