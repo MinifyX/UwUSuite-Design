@@ -2,7 +2,7 @@
   "name": "@uwusuite/design",
   "version": "2.12.1",
   "description": "The UwUSuite design package: tokens, Tailwind theme, UwU Sans, icon rules, React components, Nyu and the app icon tool.",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "type": "module",
   "repository": "github:MinifyX/UwUSuite-Design",
   "packageManager": "pnpm@11.3.0",
@@ -20,6 +20,7 @@
     "brand",
     "bin",
     "docs",
+    "NOTICE",
     "CHANGELOG.md",
     "DESIGN.md"
   ],

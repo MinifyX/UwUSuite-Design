@@ -68,7 +68,7 @@ setNyuPoses(UWU_POSEN, { app: "brief" }); // einmal beim Start
           ],
           [
             false,
-            "Die Bilder gehören MinifyX. Sie sind hier zu sehen, stehen aber nicht unter der MIT-Lizenz und gehören nicht in andere Produkte.",
+            "Die Bilder gehören MinifyX. Sie sind hier zu sehen, stehen aber nicht unter der GPL und gehören nicht in andere Produkte.",
           ],
         ]}
       />

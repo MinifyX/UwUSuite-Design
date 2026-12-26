@@ -37,12 +37,12 @@
 
 ## Licence
 
-| Part                                 | Licence         |
-| ------------------------------------ | --------------- |
-| Code                                 | MIT             |
-| UwU Sans                             | SIL OFL 1.1     |
-| Pointers (`cursors/`)                | MIT             |
-| Nyu, the app icons and the wordmarks | MinifyX's marks |
+| Part                                 | Licence          |
+| ------------------------------------ | ---------------- |
+| Code                                 | GPL-3.0-or-later |
+| UwU Sans                             | SIL OFL 1.1      |
+| Pointers (`cursors/`)                | GPL-3.0-or-later |
+| Nyu, the app icons and the wordmarks | MinifyX's marks  |
 
 That includes Nyu's pictures in `styleguide/public/nyu/`.
 

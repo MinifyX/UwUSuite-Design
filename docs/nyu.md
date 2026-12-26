@@ -9,7 +9,7 @@ edge, so she looks the same on light and dark ground.
 The painted poses are made in the repo `MinifyX/Nyu` (`@minifyx/nyu`, installed from Git). The
 repo is public since 2026-12-23 so it can be viewed and the official apps can fetch the poses at build
 time, but Nyu is **not** free to use: all rights reserved, Nyu is a mark of MinifyX and **not** under
-the MIT licence ([brand.md](brand.md)). Her [LICENSE](https://github.com/MinifyX/Nyu/blob/main/LICENSE)
+the GPL licence ([brand.md](brand.md)). Her [LICENSE](https://github.com/MinifyX/Nyu/blob/main/LICENSE)
 allows viewing and building the official MinifyX apps only; using Nyu in your own projects (apps,
 sites, videos, avatars, merch), changing or tracing her, or training AI on her needs written permission. No token is needed to fetch them. Copies of the
 finished poses are in `styleguide/public/nyu/`, for the styleguide (Lorin approved this on

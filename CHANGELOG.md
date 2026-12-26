@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **License:** GPL-3.0-or-later instead of MIT. Releases published so far stay under MIT.
 - **Rule:** settings are compact rows, with previews only where the effect is not visible anyway (DESIGN.md → Inputs and forms).
 - **Rule:** pictures reserve their place, shimmer softly while they load, then fade in (docs/states.md → Pictures).
 - **App icons:** the shadow and white edge of the hearts and sparkles are no longer cut off at the top and bottom

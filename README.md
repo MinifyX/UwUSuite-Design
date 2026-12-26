@@ -104,7 +104,7 @@ deploy.
 
 | Part                                 | Licence                                             |
 | ------------------------------------ | --------------------------------------------------- |
-| Code                                 | MIT ([LICENSE](LICENSE))                            |
+| Code                                 | GPL-3.0-or-later ([LICENSE](LICENSE))               |
 | UwU Sans                             | SIL OFL 1.1 ([fonts/OFL.txt](fonts/OFL.txt))        |
 | Nyu, the app icons and the wordmarks | MinifyX's marks, see [docs/brand.md](docs/brand.md) |
 
