@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 2.13.0
 
+- **Button:** a busy button keeps the focus. It is `aria-disabled` instead of `disabled` and ignores clicks; tests that
+  look for `disabled` on a busy button need `aria-disabled`.
+- **Dialog:** a long text without controls can be scrolled by keyboard.
 - **License:** GPL-3.0-or-later instead of MIT. Releases published so far stay under MIT.
 - **Rule:** settings are compact rows, with previews only where the effect is not visible anyway (DESIGN.md → Inputs and forms).
 - **Rule:** pictures reserve their place, shimmer softly while they load, then fade in (docs/states.md → Pictures).

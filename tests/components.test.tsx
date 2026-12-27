@@ -37,8 +37,32 @@ describe("Button", () => {
     render(<Button busy>Senden</Button>);
     const button = screen.getByRole("button", { name: "Senden" });
     expect(button.getAttribute("type")).toBe("button");
-    expect(button.hasAttribute("disabled")).toBe(true);
+    expect(button.getAttribute("aria-disabled")).toBe("true");
     expect(button.getAttribute("aria-busy")).toBe("true");
+  });
+
+  it("keeps the focus while busy and does nothing when clicked", () => {
+    const click = vi.fn();
+    const submit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    const form = (busy: boolean) => (
+      <form onSubmit={submit}>
+        <Button type="submit" busy={busy} onClick={click}>
+          Senden
+        </Button>
+      </form>
+    );
+    const { rerender } = render(form(false));
+    const button = screen.getByRole("button", { name: "Senden" });
+    button.focus();
+    rerender(form(true));
+    expect(document.activeElement).toBe(button);
+    fireEvent.click(button);
+    expect(click).not.toHaveBeenCalled();
+    expect(submit).not.toHaveBeenCalled();
+    rerender(form(false));
+    fireEvent.click(button);
+    expect(click).toHaveBeenCalledOnce();
+    expect(submit).toHaveBeenCalledOnce();
   });
 
   it("gives an icon button its label as name and tooltip", () => {
@@ -471,6 +495,30 @@ describe("Dialog", () => {
     );
     fireEvent.click(dialog);
     expect(close).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("Dialog body", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("takes the focus for scrolling only when it is long and holds no control", () => {
+    vi.spyOn(Element.prototype, "scrollHeight", "get").mockReturnValue(900);
+    vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(300);
+    const dialog = (content: React.ReactNode) => (
+      <Dialog open onClose={() => {}} title="Kürzel">
+        {content}
+      </Dialog>
+    );
+    const { rerender } = render(dialog(<p>Lang</p>));
+    expect(screen.getByText("Lang").parentElement?.tabIndex).toBe(0);
+    rerender(
+      dialog(
+        <p>
+          Lang <button>Mehr</button>
+        </p>,
+      ),
+    );
+    expect(screen.getByText("Lang").parentElement?.hasAttribute("tabindex")).toBe(false);
   });
 });
 

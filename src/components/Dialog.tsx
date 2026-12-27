@@ -61,6 +61,7 @@ export function Dialog({
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const header = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const labels = useLabels();
   const titleId = useId();
   const shown = open && !held;
@@ -95,6 +96,15 @@ export function Dialog({
         before.focus?.();
     };
   }, [shown]);
+
+  // A long text without any control in it must still scroll by keyboard.
+  // shortcut: measured when the dialog renders, not on resize; use a ResizeObserver if that is missed.
+  useLayoutEffect(() => {
+    const el = body.current;
+    if (!el) return;
+    if (el.scrollHeight > el.clientHeight && !el.querySelector(FOCUSABLE)) el.tabIndex = 0;
+    else el.removeAttribute("tabindex");
+  });
 
   return (
     <dialog
@@ -145,7 +155,13 @@ export function Dialog({
               <IconButton icon={X} label={labels.close} onClick={onClose} />
             </header>
           )}
-          <div className={clsx("min-h-0 flex-auto overflow-y-auto", padded && "px-6 pt-2 pb-5 phone:px-4")}>
+          <div
+            ref={body}
+            className={clsx(
+              "min-h-0 flex-auto overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent",
+              padded && "px-6 pt-2 pb-5 phone:px-4",
+            )}
+          >
             {children}
           </div>
           {/* Phones: the buttons share the row and grow to fill it. What doesn't fit wraps onto a

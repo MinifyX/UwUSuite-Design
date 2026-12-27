@@ -52,6 +52,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     className,
     children,
     disabled,
+    onClick,
     type = "button",
     ...rest
   },
@@ -62,7 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       className={clsx(
-        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-[background,box-shadow,transform,border-color] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55",
+        "inline-flex shrink-0 items-center justify-center rounded-full font-semibold whitespace-nowrap transition-[background,box-shadow,transform,border-color] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55 aria-disabled:pointer-events-none aria-disabled:opacity-55",
         // The ring replaces the primary pill's own shadow while focused; otherwise that shadow hides it.
         "focus-visible:shadow-focus",
         // Long German words wrap on a phone instead of pushing the button off the screen.
@@ -71,8 +72,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         BUTTON_SIZES[size],
         className,
       )}
-      disabled={disabled || busy}
+      disabled={disabled}
+      // Not `disabled` while busy: that would drop the focus to the top of the page. Cancelling the
+      // click also stops Enter in a form from submitting twice.
+      aria-disabled={busy || undefined}
       aria-busy={busy || undefined}
+      onClick={
+        busy
+          ? (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          : onClick
+      }
       {...rest}
     >
       {busy ? (busyIndicator ?? <Spinner />) : icon && <Icon icon={icon} strokeWidth={2.2} />}
